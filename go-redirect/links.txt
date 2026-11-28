@@ -19,3 +19,5 @@ scamwatch https://australianbusinessstartup.com.au/#signup active
 ray-youtube https://youtu.be/ZZVNS4819Mo active
 # Talking Returns podcast (Ray 5 in 25 FB post first comment)
 talking-returns https://talkingreturns.com/ active
+# Startup Show Ep 3 YouTube (FB group post first comment)
+ep3-youtube https://www.youtube.com/watch?v=bnXobOF6dC0 active
