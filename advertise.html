@@ -173,7 +173,7 @@ a{color:var(--navy)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 .narrow{max-width:820px}
 header.top{border-bottom:1px solid var(--line);background:#fff}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;height:auto;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;font-size:1.05rem;flex:none}
 .logo{display:block;width:212px;height:40px;max-width:100%;object-fit:contain;object-position:left center;flex:none;border:0}
 nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-size:.95rem}
@@ -257,6 +257,8 @@ footer .wrap.legal{display:block}
   .booking .choices{grid-template-columns:1fr}
 }
 
+nav[aria-label="Main"]{display:flex;flex-wrap:wrap;justify-content:flex-end;flex:1 1 auto;min-width:0;row-gap:2px}
+nav[aria-label="Main"] a{white-space:nowrap}
 .menu-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:10px;background:transparent;color:var(--navy,#0b4f6c);font-size:1.45rem;line-height:1;cursor:pointer;flex:none}
 .menu-toggle:hover{background:var(--soft,#f4f7f9)}
 .menu-toggle:focus-visible{outline:3px solid #cfe3ee;outline-offset:2px}
@@ -268,7 +270,7 @@ footer .wrap.legal{display:block}
   html.js .logo{flex:none}
   html.js .brand-name{min-width:0}
   html.js header.top .wrap,html.js header .wrap{gap:8px}
-  header nav[aria-label="Main"]{display:none;flex-direction:column;margin:0;padding:6px 0 8px;background:#fff;border-bottom:1px solid var(--line,#dfe6eb);box-shadow:0 12px 28px rgba(8,58,80,.12)}
+  header nav[aria-label="Main"]{display:none;flex-direction:column;align-items:stretch;justify-content:flex-start;margin:0;padding:6px 0 8px;background:#fff;border-bottom:1px solid var(--line,#dfe6eb);box-shadow:0 12px 28px rgba(8,58,80,.12)}
   header nav[aria-label="Main"] a{display:flex;align-items:center;box-sizing:border-box;min-height:44px;margin:0;padding:0 22px}
   header nav[aria-label="Main"] a[aria-current="page"]{color:var(--navy,#0b4f6c);background:var(--soft,#f4f7f9);font-weight:700}
   html.js header nav[aria-label="Main"]{position:absolute;left:0;right:0;top:100%}
@@ -293,6 +295,7 @@ footer .wrap.legal{display:block}
       <a href="/tools.html">Tools</a>
       <a href="/scam-watch.html">Scam Watch</a>
       <a href="/show.html">The Show</a>
+      <a href="/5-in-25.html">5 in 25</a>
       <a href="/about.html">About</a>
       <a href="/#signup">Sign up</a>
     </nav>
@@ -458,6 +461,7 @@ footer .wrap.legal{display:block}
       <p><a href="/guides/">Guides</a></p>
       <p><a href="/articles/">Articles</a></p>
       <p><a href="/show.html">The Show</a></p>
+      <p><a href="/5-in-25.html">5 in 25</a></p>
       <p><a href="/tools.html">Tools we recommend</a></p>
       <p><a href="/scam-watch-summary.html">Scam Watch</a></p>
       <p><a href="/advertise.html">Advertise with us</a></p>
