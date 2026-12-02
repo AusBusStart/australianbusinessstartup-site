@@ -15,7 +15,8 @@
  *  - On submit, if there is an unresolved warning, the first submit is held
  *    once so they can see it; pressing the button again sends anyway.
  *  - After a successful sign-up we add "We've sent a confirmation email to
- *    X. Not right? Fix it" to Sender's success view. "Fix it" reloads the
+ *    X. Confirm it and we'll send the guide. Not right? Fix it" to Sender's
+ *    success view. "Fix it" reloads the
  *    form with their details pre-filled (Sender only allows one submit per
  *    page load).
  *  - If Sender changes its markup, every step silently does nothing and the
@@ -243,7 +244,7 @@
         var p = doc.createElement('p');
         p.className = 'abs-sent';
         p.innerHTML = 'We\'ve sent a confirmation email to<br><strong>' + esc(used) +
-          '</strong>.<br>Not right? <button type="button">Fix it</button>';
+          '</strong>.<br>Confirm it and we\'ll send the guide.<br>Not right? <button type="button">Fix it</button>';
         success.appendChild(p);
         p.querySelector('button').addEventListener('click', function () {
           try { sessionStorage.setItem(PREFILL_KEY + '_go', '1'); } catch (err) {}
