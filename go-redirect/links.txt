@@ -43,3 +43,7 @@ guide-abn-qsb https://australianbusinessstartup.com.au/guides/how-to-apply-for-a
 guide-pdf-bbc https://australianbusinessstartup.com.au/guides/how-to-start-a-business-in-australia.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_pdf_bbc active
 # Small Businesses of Brisbane, structure guide
 guide-structure-sbob https://australianbusinessstartup.com.au/guides/sole-trader-partnership-or-company.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_structure_sbob active
+# Christmas shutdown checklist, ABS Facebook group post first comment
+christmas-checklist https://australianbusinessstartup.com.au/checklists/christmas-shutdown.html?utm_source=facebook&utm_medium=group_post&utm_campaign=christmas_checklist active
+# Christmas shutdown checklist, newsletter mention
+christmas-checklist-newsletter https://australianbusinessstartup.com.au/checklists/christmas-shutdown.html?utm_source=newsletter&utm_medium=email&utm_campaign=christmas_checklist active

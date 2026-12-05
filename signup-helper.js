@@ -1,7 +1,7 @@
 /*
  * signup-helper.js  (DRAFT - not deployed)
  * Australian Business Startup - helps subscribers catch email typos on the
- * embedded Sender.net form (form aM83XG).
+ * embedded Sender.net forms (forms aM83XG and erkQzp).
  *
  * How it works:
  *  - Sender's universal.js renders the form inside a SAME-ORIGIN iframe
@@ -15,7 +15,7 @@
  *  - On submit, if there is an unresolved warning, the first submit is held
  *    once so they can see it; pressing the button again sends anyway.
  *  - After a successful sign-up we add "We've sent a confirmation email to
- *    X. Confirm it and we'll send the guide. Not right? Fix it" to Sender's
+ *    X. Confirm it and we'll send it. Not right? Fix it" to Sender's
  *    success view. "Fix it" reloads the
  *    form with their details pre-filled (Sender only allows one submit per
  *    page load).
@@ -25,7 +25,7 @@
 (function () {
   'use strict';
 
-  var FORM_ID = 'aM83XG';
+  var FORM_IDS = ['aM83XG', 'erkQzp'];
   var HOLD_SUBMIT_ON_WARNING = true;   // set false to only show hints
   var DNS_URL = 'https://dns.google/resolve';
   var DNS_TIMEOUT_MS = 3000;
@@ -244,7 +244,7 @@
         var p = doc.createElement('p');
         p.className = 'abs-sent';
         p.innerHTML = 'We\'ve sent a confirmation email to<br><strong>' + esc(used) +
-          '</strong>.<br>Confirm it and we\'ll send the guide.<br>Not right? <button type="button">Fix it</button>';
+          '</strong>.<br>Confirm it and we\'ll send it.<br>Not right? <button type="button">Fix it</button>';
         success.appendChild(p);
         p.querySelector('button').addEventListener('click', function () {
           try { sessionStorage.setItem(PREFILL_KEY + '_go', '1'); } catch (err) {}
@@ -271,11 +271,13 @@
 
   /* ---------- wait for Sender to render the iframe ---------- */
   function scan() {
-    var host = document.querySelector('[data-sender-form-id="' + FORM_ID + '"]');
-    if (!host) return;
-    var frames = host.querySelectorAll('iframe');
-    for (var i = 0; i < frames.length; i++) {
-      try { attach(frames[i]); } catch (err) { /* cross-origin or markup changed: do nothing */ }
+    for (var f = 0; f < FORM_IDS.length; f++) {
+      var host = document.querySelector('[data-sender-form-id="' + FORM_IDS[f] + '"]');
+      if (!host) continue;
+      var frames = host.querySelectorAll('iframe');
+      for (var i = 0; i < frames.length; i++) {
+        try { attach(frames[i]); } catch (err) { /* cross-origin or markup changed: do nothing */ }
+      }
     }
   }
   function start() {
