@@ -33,9 +33,13 @@ guide-abn-sbn https://australianbusinessstartup.com.au/guides/how-to-apply-for-a
 guide-pdf-sbbcc https://australianbusinessstartup.com.au/guides/how-to-start-a-business-in-australia.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_pdf_sbbcc active
 # Australian Small Business Owners, how-to-start guide
 guide-pdf-asbo https://australianbusinessstartup.com.au/guides/how-to-start-a-business-in-australia.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_pdf_asbo active
-# ESBWA community, business name guide
-guide-bizname-esbwa https://australianbusinessstartup.com.au/guides/register-a-business-name.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_bizname_esbwa active
 # Sunshine Coast Small Business Network, grants guide
 guide-grants-scsbn https://australianbusinessstartup.com.au/guides/small-business-grants-australia.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_grants_scsbn active
-# Brisbane Girls in Business, grants guide
-guide-grants-bgib https://australianbusinessstartup.com.au/guides/small-business-grants-australia.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_grants_bgib active
+# Let's Support Small Australian Business, business name guide
+guide-bizname-lssab https://australianbusinessstartup.com.au/guides/register-a-business-name.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_bizname_lssab active
+# Queensland Small Business, ABN guide
+guide-abn-qsb https://australianbusinessstartup.com.au/guides/how-to-apply-for-an-abn.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_abn_qsb active
+# Brisbane Business Community, how-to-start guide
+guide-pdf-bbc https://australianbusinessstartup.com.au/guides/how-to-start-a-business-in-australia.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_pdf_bbc active
+# Small Businesses of Brisbane, structure guide
+guide-structure-sbob https://australianbusinessstartup.com.au/guides/sole-trader-partnership-or-company.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_structure_sbob active
