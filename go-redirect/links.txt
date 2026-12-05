@@ -23,3 +23,19 @@ talking-returns https://talkingreturns.com/ active
 ep3-youtube https://www.youtube.com/watch?v=bnXobOF6dC0 active
 # How to start a business guide PDF, Facebook group file post
 guide-pdf https://australianbusinessstartup.com.au/guides/how-to-start-a-business-in-australia.html?utm_source=facebook&utm_medium=group_file&utm_campaign=guide_pdf active
+# Australian Small Business Network, how-to-start guide
+guide-pdf-asbn https://australianbusinessstartup.com.au/guides/how-to-start-a-business-in-australia.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_pdf_asbn active
+# Networking Small Business Australia, structure guide
+guide-structure-nsba https://australianbusinessstartup.com.au/guides/sole-trader-partnership-or-company.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_structure_nsba active
+# Sydney Business Network, ABN guide
+guide-abn-sbn https://australianbusinessstartup.com.au/guides/how-to-apply-for-an-abn.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_abn_sbn active
+# Small Business Brisbane Community Collective, how-to-start guide
+guide-pdf-sbbcc https://australianbusinessstartup.com.au/guides/how-to-start-a-business-in-australia.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_pdf_sbbcc active
+# Australian Small Business Owners, how-to-start guide
+guide-pdf-asbo https://australianbusinessstartup.com.au/guides/how-to-start-a-business-in-australia.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_pdf_asbo active
+# ESBWA community, business name guide
+guide-bizname-esbwa https://australianbusinessstartup.com.au/guides/register-a-business-name.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_bizname_esbwa active
+# Sunshine Coast Small Business Network, grants guide
+guide-grants-scsbn https://australianbusinessstartup.com.au/guides/small-business-grants-australia.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_grants_scsbn active
+# Brisbane Girls in Business, grants guide
+guide-grants-bgib https://australianbusinessstartup.com.au/guides/small-business-grants-australia.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_grants_bgib active
