@@ -157,6 +157,29 @@ test("ep4-youtube redirects to the YouTube video with the same tags as ep3-youtu
   assert.equal(ep4.deps.events[0].kind, "click");
 });
 
+test("bio links return 302 with their own utm_medium=bio, not facebook_group", async () => {
+  const text = readFileSync(new URL("./links.txt", import.meta.url), "utf8");
+  const expected = [
+    ["bio-instagram", "https://australianbusinessstartup.com.au/?utm_source=instagram&utm_medium=bio&utm_campaign=bio_instagram#signup"],
+    ["bio-threads", "https://australianbusinessstartup.com.au/?utm_source=threads&utm_medium=bio&utm_campaign=bio_threads#signup"],
+    ["bio-tiktok", "https://australianbusinessstartup.com.au/?utm_source=tiktok&utm_medium=bio&utm_campaign=bio_tiktok#signup"],
+    ["bio-linkedin", "https://australianbusinessstartup.com.au/?utm_source=linkedin&utm_medium=bio&utm_campaign=bio_linkedin#signup"],
+  ];
+
+  for (const [slug, location] of expected) {
+    const deps = memory();
+    deps.loadLinks = async () => text;
+    const { response } = await go("/" + slug, { deps });
+    assert.equal(response.status, 302);
+    const resolved = response.headers.get("location");
+    assert.equal(resolved, location);
+    const url = new URL(resolved);
+    assert.equal(url.searchParams.get("utm_medium"), "bio");
+    assert.notEqual(url.searchParams.get("utm_medium"), "facebook_group");
+    assert.equal(url.hash, "#signup");
+  }
+});
+
 test("preview bots are redirected to the same place and are not counted as clicks", async () => {
   const human = await go("/acme", { ua: "Mozilla/5.0" });
   const bot = await go("/acme", {
