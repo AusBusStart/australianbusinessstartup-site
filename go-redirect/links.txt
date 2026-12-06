@@ -31,6 +31,8 @@ ray-youtube https://youtu.be/ZZVNS4819Mo active
 talking-returns https://talkingreturns.com/ active
 # Startup Show Ep 3 YouTube (FB group post first comment)
 ep3-youtube https://www.youtube.com/watch?v=bnXobOF6dC0 active
+# Startup Show Ep 4 YouTube (FB group post first comment)
+ep4-youtube https://youtu.be/kKiCGW2mwro active
 # How to start a business guide PDF, Facebook group file post
 guide-pdf https://australianbusinessstartup.com.au/guides/how-to-start-a-business-in-australia.html?utm_source=facebook&utm_medium=group_file&utm_campaign=guide_pdf active
 # Australian Small Business Network, how-to-start guide
