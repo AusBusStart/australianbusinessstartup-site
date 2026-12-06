@@ -168,6 +168,8 @@ npx --yes wrangler@4 deploy
 
 Deploy that before the website change is merged. Until the deploy, a sign-up has nowhere to go.
 
+The call to Sender uses `redirect: "manual"`. Cloudflare Workers reject `redirect: "error"` unless the compatibility flag `fetch_redirect_error` is turned on. This Worker's compatibility date does not turn that flag on. A redirect response from Sender is still treated as a failure.
+
 ## Check the redirect logic on a computer
 
 From `go-redirect`:

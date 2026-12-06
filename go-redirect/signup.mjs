@@ -301,7 +301,7 @@ export async function handleSignup(request, deps) {
         Accept: "application/json",
       },
       body: JSON.stringify(built.body),
-      redirect: "error",
+      redirect: "manual",
       cache: "no-store",
     });
   } catch (err) {
