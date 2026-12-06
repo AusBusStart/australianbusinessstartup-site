@@ -151,12 +151,29 @@ Until that second deploy, the Worker is still reading the branch file. After it,
 
 Do not merge before step 6 succeeds. The merge is what publishes the updated advertise page, advertising terms, and the other pages that say we report reach, engagement and link clicks.
 
+## Newsletter sign-up
+
+The sign-up forms on the website post to:
+
+https://go.australianbusinessstartup.com.au/signup
+
+That address is this same Worker. It passes the details to the existing Sender form: the Scam Watch form, or the Christmas checklist form. Sender still sends the confirmation email. The person still joins the group that form already uses, and the welcome automation still waits until they confirm. There is no API token to add.
+
+This starts working when the Worker is deployed again from the `go-redirect` folder:
+
+```
+cd go-redirect
+npx --yes wrangler@4 deploy
+```
+
+Deploy that before the website change is merged. Until the deploy, a sign-up has nowhere to go.
+
 ## Check the redirect logic on a computer
 
 From `go-redirect`:
 
 ```
-node --test redirect.test.mjs
+node --test
 ```
 
-That does not call Cloudflare. It checks the 302, the fixed destination list, preview bots, test clicks, retired links, and the report totals.
+That does not call Cloudflare or Sender. It checks the 302, the fixed destination list, preview bots, test clicks, retired links, the report totals, and the sign-up form.

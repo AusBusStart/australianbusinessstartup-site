@@ -231,7 +231,14 @@ a.cardlink:hover .card{border-color:var(--navy)}
 .signup-cta p{margin:0 0 16px;color:var(--muted)}
 .disclaimer{font-size:.88rem;color:var(--muted);padding:0 4px}
 #sender-form{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-top:8px;text-align:left}
-.consent{font-size:.85rem;color:var(--muted);margin:16px 0 0}
+.abs-signup label{display:block;font-weight:600;font-size:.92rem;margin:0 0 6px}
+.abs-signup input[type=text],.abs-signup input[type=email],.abs-signup select{width:100%;padding:13px 14px;border:1px solid #c5d2db;border-radius:10px;font-size:1rem;font-family:inherit;background:#fff;color:inherit}
+.abs-signup input:focus,.abs-signup select:focus{outline:3px solid #cfe3ee;border-color:var(--navy)}
+.abs-signup .field{margin:0 0 14px}
+.abs-signup .hp,.abs-signup .hp input,.abs-signup .hp label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;min-width:0}
+.abs-signup .btn{width:100%;font-family:inherit}
+.form-status{margin:14px 0 0;font-size:.95rem}
+.consent{font-size:.85rem;color:var(--muted);margin:16px 0 18px}
 .video{position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;background:#000;margin:0 0 16px}
 .video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 .ep-meta{color:var(--muted);font-size:.95rem;margin:0 0 16px}
@@ -293,24 +300,6 @@ nav[aria-label="Main"] a{white-space:nowrap}
   html.js .brand{font-size:.98rem}
 }
 </style>
-<script>
-  (function (s, e, n, d, er) {
-    s['Sender'] = er;
-    s[er] = s[er] || function () {
-      (s[er].q = s[er].q || []).push(arguments)
-    }, s[er].l = 1 * new Date();
-    s[er].on = function(event, callback) {
-      s[er].listeners = s[er].listeners || {};
-      (s[er].listeners[event] = s[er].listeners[event] || []).push(callback);
-    };
-    var a = e.createElement(n),
-        m = e.getElementsByTagName(n)[0];
-    a.async = 1;
-    a.src = d;
-    m.parentNode.insertBefore(a, m)
-  })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
-  sender('0cab174b9d5859')
-</script>
 </head>
 <body>
 <header class="top">
@@ -504,9 +493,41 @@ nav[aria-label="Main"] a{white-space:nowrap}
       <h2>Get the newsletter, and the full Scam Watch guide</h2>
       <p>Sign up, confirm your email and we'll send the full Scam Watch guide, then the newsletter. Unsubscribe any time.</p>
       <div id="sender-form">
-        <div style="text-align: left" class="sender-form-field" data-sender-form-id="aM83XG"></div>
-        <p class="consent">By signing up, you agree to receive emails from Australian Business Startup (Enviga Pty Ltd). We'll never sell your email address. We use Sender.net to send our emails, and every email has an unsubscribe link. See our <a href="/privacy.html">privacy policy</a>.</p>
-        <noscript><p class="consent"><a href="https://stats.sender.net/forms/aM83XG/view">Open the sign-up form</a></p></noscript>
+        <form class="abs-signup" method="post" action="https://go.australianbusinessstartup.com.au/signup" data-success="Check your inbox to confirm your email and get the Scam Watch guide. Can't see it? Check your Updates, Promotions or Spam folder.">
+          <input type="hidden" name="form" value="scam-watch">
+          <input type="hidden" name="page" value="">
+          <div class="hp" aria-hidden="true">
+            <label for="show-signup-company">Company website</label>
+            <input id="show-signup-company" type="text" name="company_website" tabindex="-1" autocomplete="off" value="">
+          </div>
+          <div class="field">
+            <label for="show-signup-email">Email</label>
+            <input id="show-signup-email" type="email" name="email" required maxlength="320" autocomplete="email" placeholder="your.email@example.com" inputmode="email">
+          </div>
+          <div class="field">
+            <label for="show-signup-name">First name</label>
+            <input id="show-signup-name" type="text" name="firstname" required maxlength="255" autocomplete="given-name" placeholder="Your first name">
+          </div>
+          <div class="field">
+            <label for="show-signup-state">State (or choose Prefer not to say)</label>
+            <select id="show-signup-state" name="state">
+              <option value="">Select item</option>
+              <option value="Prefer not to say">Prefer not to say</option>
+              <option value="QLD">QLD</option>
+              <option value="NSW">NSW</option>
+              <option value="VIC">VIC</option>
+              <option value="WA">WA</option>
+              <option value="SA">SA</option>
+              <option value="TAS">TAS</option>
+              <option value="ACT">ACT</option>
+              <option value="NT">NT</option>
+              <option value="Outside Australia">Outside Australia</option>
+            </select>
+          </div>
+          <p class="consent">By signing up, you agree to receive the Scam Watch guide and our free newsletter from Australian Business Startup (Enviga Pty Ltd). We'll never sell your email, and you can unsubscribe any time. See our <a href="/privacy.html">privacy policy</a> for how we handle your details.</p>
+          <button class="btn" type="submit">Send me the guide</button>
+          <p class="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
       </div>
     </section>
 

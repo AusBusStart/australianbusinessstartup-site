@@ -1,3 +1,5 @@
+import { handleSignup } from "./signup.mjs";
+
 export const HOME = "https://australianbusinessstartup.com.au/";
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -436,6 +438,9 @@ export async function handleRequest(request, deps) {
   const today = brisbaneDate(now);
   const url = new URL(request.url);
   const path = routeOf(url.pathname);
+
+  // Before the link list. "signup" must not be treated as a tracked link.
+  if (path === "/signup") return handleSignup(request, deps);
 
   if (path === "/_test-on") {
     return adminPage(
