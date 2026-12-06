@@ -15,6 +15,16 @@
 
 example https://australianbusinessstartup.com.au/ active
 scamwatch https://australianbusinessstartup.com.au/#signup active
+# Scam Watch signup, Facebook Page post
+scamwatch-fbpage https://australianbusinessstartup.com.au/?utm_source=facebook&utm_medium=page_post&utm_campaign=scamwatch_fbpage#signup active
+# Scam Watch signup, Instagram post
+scamwatch-instagram https://australianbusinessstartup.com.au/?utm_source=instagram&utm_medium=social_post&utm_campaign=scamwatch_instagram#signup active
+# Scam Watch signup, LinkedIn post
+scamwatch-linkedin https://australianbusinessstartup.com.au/?utm_source=linkedin&utm_medium=social_post&utm_campaign=scamwatch_linkedin#signup active
+# Scam Watch signup, TikTok post
+scamwatch-tiktok https://australianbusinessstartup.com.au/?utm_source=tiktok&utm_medium=social_post&utm_campaign=scamwatch_tiktok#signup active
+# Scam Watch signup, Threads post
+scamwatch-threads https://australianbusinessstartup.com.au/?utm_source=threads&utm_medium=social_post&utm_campaign=scamwatch_threads#signup active
 5in25-ray https://youtu.be/ZZVNS4819Mo active
 ray-youtube https://youtu.be/ZZVNS4819Mo active
 # Talking Returns podcast (Ray 5 in 25 FB post first comment)
