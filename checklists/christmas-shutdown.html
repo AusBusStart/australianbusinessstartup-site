@@ -90,6 +90,13 @@ a.cardlink:hover .card{border-color:var(--navy)}
 .disclaimer{font-size:.88rem;color:var(--muted);padding:0 4px}
 .signup{max-width:640px;margin:0 auto;text-align:center}
 #sender-form{background:#fff;border:1px solid #dbe5ec;border-radius:var(--radius);padding:30px;margin-top:24px;text-align:left}
+.abs-signup label{display:block;font-weight:600;font-size:.92rem;margin:0 0 6px}
+.abs-signup input[type=text],.abs-signup input[type=email],.abs-signup select{width:100%;padding:13px 14px;border:1px solid #c5d2db;border-radius:10px;font-size:1rem;font-family:inherit;background:#fff;color:inherit}
+.abs-signup input:focus,.abs-signup select:focus{outline:3px solid #cfe3ee;border-color:var(--navy)}
+.abs-signup .field{margin:0 0 14px}
+.abs-signup .hp,.abs-signup .hp input,.abs-signup .hp label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;min-width:0}
+#sender-form .btn{width:100%;font-family:inherit}
+.form-status{margin:14px 0 0;font-size:.95rem}
 .consent{font-size:.85rem;color:var(--muted);margin:16px 0 18px}
 footer{background:#0f1c24;color:#b7c4cc;padding:40px 0;font-size:.92rem}
 footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
@@ -159,24 +166,6 @@ nav[aria-label="Main"] a{white-space:nowrap}
   }
 }
 </script>
-<script>
-  (function (s, e, n, d, er) {
-    s['Sender'] = er;
-    s[er] = s[er] || function () {
-      (s[er].q = s[er].q || []).push(arguments)
-    }, s[er].l = 1 * new Date();
-    s[er].on = function(event, callback) {
-      s[er].listeners = s[er].listeners || {};
-      (s[er].listeners[event] = s[er].listeners[event] || []).push(callback);
-    };
-    var a = e.createElement(n),
-        m = e.getElementsByTagName(n)[0];
-    a.async = 1;
-    a.src = d;
-    m.parentNode.insertBefore(a, m)
-  })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
-  sender('0cab174b9d5859')
-</script>
 </head>
 <body>
 <header class="top">
@@ -224,9 +213,25 @@ nav[aria-label="Main"] a{white-space:nowrap}
       <h2>Get the checklist</h2>
       <p>Enter your details, confirm your email and we'll send the PDF straight away. You'll also get our newsletter. Unsubscribe any time with one click.</p>
       <div id="sender-form">
-        <div style="text-align: left" class="sender-form-field" data-sender-form-id="erkQzp"></div>
-        <p class="consent">By signing up, you agree to receive the checklist and our free newsletter and other emails from Australian Business Startup (Enviga Pty Ltd). We'll never sell your email address. We use Sender.net, based in the EU, to store your details and send our emails. Every email has an unsubscribe link. See our <a href="/privacy.html">privacy policy</a>.</p>
-        <noscript><p class="consent"><a href="https://stats.sender.net/forms/erkQzp/view">Open the sign-up form</a></p></noscript>
+        <form class="abs-signup" method="post" action="https://go.australianbusinessstartup.com.au/signup" data-success="Check your inbox to confirm your email and we'll send the checklist straight away.">
+          <input type="hidden" name="form" value="christmas-checklist">
+          <input type="hidden" name="page" value="">
+          <div class="hp" aria-hidden="true">
+            <label for="xmas-signup-company">Company website</label>
+            <input id="xmas-signup-company" type="text" name="company_website" tabindex="-1" autocomplete="off" value="">
+          </div>
+          <div class="field">
+            <label for="xmas-signup-name">First name</label>
+            <input id="xmas-signup-name" type="text" name="firstname" maxlength="255" autocomplete="given-name" placeholder="Your first name">
+          </div>
+          <div class="field">
+            <label for="xmas-signup-email">Email</label>
+            <input id="xmas-signup-email" type="email" name="email" required maxlength="320" autocomplete="email" placeholder="you@example.com" inputmode="email">
+          </div>
+          <p class="consent">By signing up, you agree to receive the checklist and our free newsletter from Australian Business Startup (Enviga Pty Ltd). We'll never sell your email, and you can unsubscribe any time. See our <a href="/privacy.html">privacy policy</a> for how we handle your details.</p>
+          <button class="btn" type="submit">Send me the checklist</button>
+          <p class="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
       </div>
     </section>
     <section class="block" id="sources">
