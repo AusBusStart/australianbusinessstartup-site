@@ -119,6 +119,18 @@ test("a sign-up is posted to the matching Sender form and the success message is
   assert.equal(JSON.stringify(body).includes("hidden"), false);
 });
 
+test("the Sender fetch uses redirect manual, which Workers allow", async () => {
+  let redirectMode;
+  await handleSignup(post("form=scam-watch&email=ada@example.com&firstname=Ada"), {
+    fetch(url, init) {
+      redirectMode = init.redirect;
+      return new Response(JSON.stringify({ success: true }), { status: 200 });
+    },
+  });
+  assert.equal(redirectMode, "manual");
+  assert.notEqual(redirectMode, "error");
+});
+
 test("another website cannot use the sign-up address", async () => {
   let called = false;
   const response = await handleSignup(
