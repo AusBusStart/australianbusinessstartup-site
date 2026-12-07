@@ -67,3 +67,4 @@ bio-threads https://australianbusinessstartup.com.au/?utm_source=threads&utm_med
 bio-tiktok https://australianbusinessstartup.com.au/?utm_source=tiktok&utm_medium=bio&utm_campaign=bio_tiktok#signup active
 # Profile bio, LinkedIn
 bio-linkedin https://australianbusinessstartup.com.au/?utm_source=linkedin&utm_medium=bio&utm_campaign=bio_linkedin#signup active
+jamesbelts https://www.jamesbeltsvo.com.au/pricing#packages active
