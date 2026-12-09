@@ -157,6 +157,24 @@ test("ep4-youtube redirects to the YouTube video with the same tags as ep3-youtu
   assert.equal(ep4.deps.events[0].kind, "click");
 });
 
+test("advertise-promo-friday redirects to the advertise page with Facebook group post tags", async () => {
+  const text = readFileSync(new URL("./links.txt", import.meta.url), "utf8");
+  const deps = memory();
+  deps.loadLinks = async () => text;
+  const { response } = await go("/advertise-promo-friday", { deps });
+  assert.equal(response.status, 302);
+  const location = response.headers.get("location");
+  assert.equal(
+    location,
+    "https://australianbusinessstartup.com.au/advertise.html?utm_source=facebook&utm_medium=group_post&utm_campaign=advertise_promo_friday"
+  );
+  const url = new URL(location);
+  assert.equal(url.searchParams.get("utm_source"), "facebook");
+  assert.equal(url.searchParams.get("utm_medium"), "group_post");
+  assert.equal(url.searchParams.get("utm_campaign"), "advertise_promo_friday");
+  assert.equal(deps.events[0].kind, "click");
+});
+
 test("bio links return 302 with their own utm_medium=bio, not facebook_group", async () => {
   const text = readFileSync(new URL("./links.txt", import.meta.url), "utf8");
   const expected = [
