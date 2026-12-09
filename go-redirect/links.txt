@@ -59,6 +59,8 @@ guide-structure-sbob https://australianbusinessstartup.com.au/guides/sole-trader
 christmas-checklist https://australianbusinessstartup.com.au/checklists/christmas-shutdown.html?utm_source=facebook&utm_medium=group_post&utm_campaign=christmas_checklist active
 # Christmas shutdown checklist, newsletter mention
 christmas-checklist-newsletter https://australianbusinessstartup.com.au/checklists/christmas-shutdown.html?utm_source=newsletter&utm_medium=email&utm_campaign=christmas_checklist active
+# Advertise page, Facebook group Promo Friday thread (11 Dec 2026)
+advertise-promo-friday https://australianbusinessstartup.com.au/advertise.html?utm_source=facebook&utm_medium=group_post&utm_campaign=advertise_promo_friday active
 # Profile bio, Instagram
 bio-instagram https://australianbusinessstartup.com.au/?utm_source=instagram&utm_medium=bio&utm_campaign=bio_instagram#signup active
 # Profile bio, Threads
