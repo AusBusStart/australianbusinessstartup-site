@@ -126,10 +126,11 @@ A free 3-page Christmas and New Year shutdown checklist for Australian small bus
 ## Scams aimed at new businesses
 
 Public summary: https://australianbusinessstartup.com.au/scam-watch-summary.html
+Gift card scam from the boss, and the "your Facebook Page will be disabled" message: https://australianbusinessstartup.com.au/gift-card-scam-from-the-boss.html (general information only, checked 11 December 2026).
 
 The habit the page repeats: do not use the phone number, link or QR code in a message you were not expecting. Look the organisation up yourself.
 
-An ABN does not have a renewal fee. A business name does renew, with ASIC, at ASIC's fee. Fake or unsolicited "renewal" invoices are a common approach. Payment-redirection emails that change bank details should be confirmed by a phone call to a number you already had. business.gov.au says grant information is free and grants are not guaranteed because you paid a fee.
+An ABN does not expire and does not have a renewal fee, although the ABR can cancel an ABN that looks inactive and details must be updated within 28 days of a change. A business name does renew, with ASIC, at ASIC's fee ($47 for one year or $108 for three years, checked on asic.gov.au on 11 December 2026). On 26 November 2026 the ACCC issued a public warning notice about letters from Registration Pty Ltd that appear to be invoices for company annual review and business name renewal fees; the ACCC alleges they are misleading and the company denies the allegations (ABC News, 3 December 2026). Check by logging in to ASIC or the ABR directly. Fake or unsolicited "renewal" invoices are a common approach. Payment-redirection emails that change bank details should be confirmed by a phone call to a number you already had. business.gov.au says grant information is free and grants are not guaranteed because you paid a fee.
 
 If money has left the account, call the bank first. The summary also lists Scamwatch, ReportCyber, the ATO impersonation line published in the site's full guide (1800 008 540), ASIC, and IDCARE. It says to use the number on the agency's own website if the numbers ever disagree. Those contacts were checked for the full guide in October 2026.
 

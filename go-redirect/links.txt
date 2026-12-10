@@ -70,3 +70,9 @@ bio-tiktok https://australianbusinessstartup.com.au/?utm_source=tiktok&utm_mediu
 # Profile bio, LinkedIn
 bio-linkedin https://australianbusinessstartup.com.au/?utm_source=linkedin&utm_medium=bio&utm_campaign=bio_linkedin#signup active
 jamesbelts https://www.jamesbeltsvo.com.au/pricing#packages active
+# Scams after an ABN or business name registration guide, Facebook group post
+guide-scams-after-abn https://australianbusinessstartup.com.au/scam-watch-summary.html?utm_source=facebook&utm_medium=group_post&utm_campaign=guide_scams_after_abn active
+# Does an ABN expire guide section, Facebook group post
+guide-abn-renewal https://australianbusinessstartup.com.au/guides/how-to-apply-for-an-abn.html?utm_source=facebook&utm_medium=group_post&utm_campaign=guide_abn_renewal#abn-expire active
+# Gift card scam from the boss guide, Facebook group post
+guide-boss-gift-card-scam https://australianbusinessstartup.com.au/gift-card-scam-from-the-boss.html?utm_source=facebook&utm_medium=group_post&utm_campaign=guide_boss_gift_card_scam active
