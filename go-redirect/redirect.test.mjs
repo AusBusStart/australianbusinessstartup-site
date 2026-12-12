@@ -157,6 +157,40 @@ test("ep4-youtube redirects to the YouTube video with the same tags as ep3-youtu
   assert.equal(ep4.deps.events[0].kind, "click");
 });
 
+test("ep5-youtube redirects to the YouTube video with the same tags as ep4-youtube", async () => {
+  const text = readFileSync(new URL("./links.txt", import.meta.url), "utf8");
+  const depsFor = () => {
+    const deps = memory();
+    deps.loadLinks = async () => text;
+    return deps;
+  };
+
+  const ep4 = await go("/ep4-youtube", { deps: depsFor() });
+  const ep5 = await go("/ep5-youtube", { deps: depsFor() });
+
+  assert.equal(ep4.response.status, 302);
+  assert.equal(ep5.response.status, 302);
+
+  const ep4Location = ep4.response.headers.get("location");
+  const ep5Location = ep5.response.headers.get("location");
+  const ep4Url = new URL(ep4Location);
+  const ep5Url = new URL(ep5Location);
+
+  assert.equal(
+    ep4Location,
+    "https://youtu.be/kKiCGW2mwro?utm_source=abs&utm_medium=facebook_group&utm_campaign=ep4-youtube"
+  );
+  assert.equal(
+    ep5Location,
+    "https://youtu.be/7QsaYaDHyEs?utm_source=abs&utm_medium=facebook_group&utm_campaign=ep5-youtube"
+  );
+  assert.equal(ep5Url.searchParams.get("utm_source"), ep4Url.searchParams.get("utm_source"));
+  assert.equal(ep5Url.searchParams.get("utm_medium"), ep4Url.searchParams.get("utm_medium"));
+  assert.equal(ep4Url.searchParams.get("utm_campaign"), "ep4-youtube");
+  assert.equal(ep5Url.searchParams.get("utm_campaign"), "ep5-youtube");
+  assert.equal(ep5.deps.events[0].kind, "click");
+});
+
 test("advertise-promo-friday redirects to the advertise page with Facebook group post tags", async () => {
   const text = readFileSync(new URL("./links.txt", import.meta.url), "utf8");
   const deps = memory();
