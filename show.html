@@ -238,6 +238,7 @@ a.cardlink:hover .card{border-color:var(--navy)}
 .abs-signup .hp,.abs-signup .hp input,.abs-signup .hp label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;min-width:0}
 .abs-signup .btn{width:100%;font-family:inherit}
 .form-status{margin:14px 0 0;font-size:.95rem}
+.cf-turnstile{margin:0 0 8px}
 .consent{font-size:.85rem;color:var(--muted);margin:16px 0 18px}
 .video{position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;background:#000;margin:0 0 16px}
 .video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
@@ -439,9 +440,9 @@ nav[aria-label="Main"] a{white-space:nowrap}
 
     <section class="block" id="signup">
       <h2>Get the newsletter, and the full Scam Watch guide</h2>
-      <p>Sign up, confirm your email and we'll send the full Scam Watch guide, then the newsletter. Unsubscribe any time.</p>
+      <p>Sign up and we'll send the full Scam Watch guide, then the newsletter. Unsubscribe any time.</p>
       <div id="sender-form">
-        <form class="abs-signup" method="post" action="https://go.australianbusinessstartup.com.au/signup" data-success="Check your inbox to confirm your email and get the Scam Watch guide. Can't see it? Check your Updates, Promotions or Spam folder.">
+        <form class="abs-signup" method="post" action="https://go.australianbusinessstartup.com.au/signup" data-success="You're subscribed! Your Scam Watch guide is on its way to your inbox.">
           <input type="hidden" name="form" value="scam-watch">
           <input type="hidden" name="page" value="">
           <div class="hp" aria-hidden="true">
@@ -472,7 +473,8 @@ nav[aria-label="Main"] a{white-space:nowrap}
               <option value="Outside Australia">Outside Australia</option>
             </select>
           </div>
-          <p class="consent">By signing up, you agree to receive the Scam Watch guide and our free newsletter from Australian Business Startup (Enviga Pty Ltd). We'll never sell your email, and you can unsubscribe any time. See our <a href="/privacy.html">privacy policy</a> for how we handle your details.</p>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGstx1k8kZ0bWl0H" data-theme="light"></div>
+          <p class="consent">By signing up, you agree to receive the Scam Watch guide and our free newsletter from Australian Business Startup (Enviga Pty Ltd). We'll never sell your email, and you can unsubscribe any time. <a href="/privacy.html">Privacy policy</a>.</p>
           <button class="btn" type="submit">Send me the guide</button>
           <p class="form-status" role="status" aria-live="polite" hidden></p>
         </form>
@@ -529,6 +531,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
     &copy; 2026 Enviga Pty Ltd (ABN 43 115 695 568). Australian Business Startup is a registered business name of Enviga Pty Ltd (ABN 43 115 695 568).
   </div>
 </footer>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="signup-helper.js" defer></script>
 <script>
 (function(){

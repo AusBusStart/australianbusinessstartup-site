@@ -1,12 +1,13 @@
 /*
  * signup-helper.js
  * Australian Business Startup - email typo hints on the native sign-up forms,
- * then a fetch to our own sign-up address so the page can show a confirmation
+ * then a fetch to our own sign-up address so the page can show the result
  * without leaving the form.
  *
  * The address check only sends the domain (the part after @) to Google Public
  * DNS. It fails open if DNS is unreachable. A warning holds the first submit
- * once; pressing the button again sends anyway.
+ * once and offers a one-click fix ("Did you mean name@domain?"). Pressing the
+ * button again sends anyway. The server checks the domain again.
  */
 (function () {
   'use strict';
@@ -28,9 +29,16 @@
   ];
   var DIRECT = {
     'gmail.com.au': 'gmail.com', 'gmail.co': 'gmail.com', 'gmai.com': 'gmail.com',
-    'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com', 'hotmail.co': 'hotmail.com',
-    'hotmial.com': 'hotmail.com', 'outlook.co': 'outlook.com', 'icloud.co': 'icloud.com',
-    'bigpond.co': 'bigpond.com', 'bigpond.net': 'bigpond.net.au'
+    'gamil.com': 'gmail.com', 'gmial.com': 'gmail.com', 'gmal.com': 'gmail.com',
+    'gnail.com': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.con.au': 'gmail.com',
+    'hotmail.co': 'hotmail.com', 'hotmial.com': 'hotmail.com', 'hotmal.com': 'hotmail.com',
+    'hotmail.con': 'hotmail.com', 'hotmail.con.au': 'hotmail.com.au',
+    'outlook.co': 'outlook.com', 'outlok.com': 'outlook.com', 'outllok.com': 'outlook.com',
+    'outlook.con': 'outlook.com', 'outlook.com.a': 'outlook.com.au',
+    'yahoo.con': 'yahoo.com', 'yaho.com': 'yahoo.com', 'yahoo.con.au': 'yahoo.com.au',
+    'icloud.co': 'icloud.com', 'icloud.con': 'icloud.com',
+    'bigpond.co': 'bigpond.com', 'bigpond.con': 'bigpond.com',
+    'bigpond.con.au': 'bigpond.com.au', 'bigpond.net': 'bigpond.net.au'
   };
   var TLD_FIXES = [
     [/\.con$/, '.com'], [/\.cmo$/, '.com'], [/\.ocm$/, '.com'], [/\.vom$/, '.com'],
@@ -62,6 +70,7 @@
     if (DIRECT[domain]) return DIRECT[domain];
     var fixed = domain, k;
     for (k = 0; k < TLD_FIXES.length; k++) fixed = fixed.replace(TLD_FIXES[k][0], TLD_FIXES[k][1]);
+    if (fixed !== domain && DIRECT[fixed]) return DIRECT[fixed];
     if (DOMAINS.indexOf(fixed) !== -1) return fixed;
     if (DOMAINS.indexOf(fixed + '.au') !== -1 && !/^(tpg|live|yahoo|hotmail|outlook)\.com$/.test(fixed)) return fixed + '.au';
     var best = null, bestD = 99;
@@ -120,7 +129,7 @@
     form.__absHelper = true;
     var first = named(form, 'firstname');
     var page = named(form, 'page');
-    var fallback = form.getAttribute('data-success') || 'Check your inbox to confirm.';
+    var fallback = form.getAttribute('data-success') || 'You\'re subscribed.';
     var buttonText = button.textContent;
     var sending = false;
 
@@ -131,7 +140,7 @@
       '.abs-hint.bad{background:#fdecec;color:#8a1c1c;border:1px solid #f2b8b8}' +
       '.abs-hint button,.form-status button{font:inherit;background:none;border:0;padding:0;color:#0b5cad;text-decoration:underline;cursor:pointer}' +
       '.form-status.is-error{color:#8a1c1c}' +
-      '.abs-signup [hidden],.abs-signup.is-done .field,.abs-signup.is-done .consent,.abs-signup.is-done button[type="submit"]{display:none !important}';
+      '.abs-signup [hidden],.abs-signup.is-done .field,.abs-signup.is-done .consent,.abs-signup.is-done .cf-turnstile,.abs-signup.is-done button[type="submit"]{display:none !important}';
     document.head.appendChild(style);
 
     var hint = document.createElement('div');
@@ -195,26 +204,29 @@
       button.disabled = busy;
       button.textContent = busy ? 'Sending...' : buttonText;
     }
+    function resetTurnstile() {
+      var widget = form.querySelector('.cf-turnstile');
+      try {
+        if (window.turnstile && typeof window.turnstile.reset === 'function') {
+          window.turnstile.reset(widget || undefined);
+        }
+      } catch (err) {
+        // A failed reset should not hide the error message.
+      }
+    }
     function showError(message) {
+      resetTurnstile();
       status.hidden = false;
       status.className = 'form-status is-error';
       status.textContent = message;
     }
-    function showDone(message, used) {
+    function showDone(message) {
       setBusy(false);
       form.classList.add('is-done');
       hint.style.display = 'none';
       status.hidden = false;
       status.className = 'form-status';
-      status.innerHTML = esc(message) + '<br>We\'ve sent a confirmation email to <strong>' + esc(used) +
-        '</strong>. Not right? <button type="button">Fix it</button>';
-      var fix = status.querySelector('button');
-      fix.addEventListener('click', function () {
-        form.classList.remove('is-done');
-        status.hidden = true;
-        status.innerHTML = '';
-        email.focus();
-      });
+      status.textContent = message;
     }
 
     form.addEventListener('submit', function (e) {
@@ -223,7 +235,7 @@
       if (page) page.value = window.location.href;
       var honey = named(form, 'company_website');
       if (honey && honey.value.trim()) {
-        showDone(fallback, email.value.trim());
+        showDone(fallback);
         return;
       }
       evaluate();
@@ -235,16 +247,25 @@
         return;
       }
       if (!form.reportValidity()) return;
+      var widget = form.querySelector('.cf-turnstile');
+      var tokenEl = form.querySelector('[name="cf-turnstile-response"]');
+      if (!tokenEl) tokenEl = form.querySelector('[name="cf_turnstile_response"]');
+      if (widget && (!tokenEl || !tokenEl.value)) {
+        showError('Please complete the security check and try again.');
+        return;
+      }
       setBusy(true);
       status.hidden = true;
-      var used = email.value.trim();
+      var params = new URLSearchParams(new FormData(form));
+      params.set('page_url', window.location.href);
+      if (tokenEl) params.set('cf_turnstile_response', tokenEl.value);
       fetch(form.action, {
         method: 'POST',
         headers: {
           accept: 'application/json',
           'content-type': 'application/x-www-form-urlencoded'
         },
-        body: new URLSearchParams(new FormData(form)).toString()
+        body: params.toString()
       }).then(function (r) {
         return r.json().then(function (data) {
           return { ok: r.ok, data: data || {} };
@@ -255,7 +276,7 @@
           showError(result.data.message || 'Something went wrong. Please try again in a minute.');
           return;
         }
-        showDone(result.data.message || fallback, used);
+        showDone(result.data.message || fallback);
       }).catch(function () {
         setBusy(false);
         showError('Something went wrong. Please try again in a minute, or email admin@australianbusinessstartup.com.au.');

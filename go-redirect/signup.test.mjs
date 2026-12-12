@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { handleRequest } from "./redirect.mjs";
-import { FORMS, buildSignupPayload, handleSignup } from "./signup.mjs";
+import { FORMS, buildSignupPayload, emailDomainDelivers, handleSignup, isDisposableEmail } from "./signup.mjs";
+import worker from "./worker.mjs";
 
 const HOST = "https://go.australianbusinessstartup.com.au";
 
@@ -14,7 +17,7 @@ function post(body, options = {}) {
   return new Request(HOST + "/signup", { method: "POST", headers, body });
 }
 
-test("each form posts to its own Sender form, with double opt-in left to that form", () => {
+test("each form posts to its own Sender form", () => {
   assert.equal(FORMS["scam-watch"].senderFormId, "aM83XG");
   assert.equal(FORMS["scam-watch"].subscribeUrl, "https://stats.sender.net/forms/aM83XG/subscribe");
   assert.equal(FORMS["christmas-checklist"].senderFormId, "erkQzp");
@@ -83,10 +86,22 @@ test("a honeypot submission is accepted and is not sent to Sender", async () => 
   assert.equal(response.status, 200);
   const body = await response.json();
   assert.equal(body.success, true);
-  assert.match(body.message, /Check your inbox/);
+  assert.match(body.message, /You're subscribed/);
+  assert.match(body.message, /Scam Watch guide/);
+  assert.equal(/confirm/i.test(body.message), false);
 });
 
-test("a sign-up is posted to the matching Sender form and the success message is the confirmation", async () => {
+test("success copy is single opt-in", () => {
+  assert.equal(FORMS["scam-watch"].success, "You're subscribed! Your Scam Watch guide is on its way to your inbox.");
+  assert.equal(
+    FORMS["christmas-checklist"].success,
+    "You're subscribed! Your Christmas shutdown checklist is on its way to your inbox."
+  );
+  assert.equal(/confirm/i.test(FORMS["scam-watch"].success), false);
+  assert.equal(/confirm/i.test(FORMS["christmas-checklist"].success), false);
+});
+
+test("a sign-up is posted to the matching Sender form and the success message is single opt-in", async () => {
   const seen = [];
   const response = await handleSignup(
     post(
@@ -115,7 +130,8 @@ test("a sign-up is posted to the matching Sender form and the success message is
   assert.equal("subscriber_id" in seen[0].body, false);
   const body = await response.json();
   assert.equal(body.success, true);
-  assert.match(body.message, /checklist/);
+  assert.equal(body.message, "You're subscribed! Your Christmas shutdown checklist is on its way to your inbox.");
+  assert.equal(/confirm/i.test(body.message), false);
   assert.equal(JSON.stringify(body).includes("hidden"), false);
 });
 
@@ -159,7 +175,7 @@ test("the website origin is allowed to read the JSON response", async () => {
   assert.equal(response.headers.get("access-control-allow-origin"), "https://www.australianbusinessstartup.com.au");
 });
 
-test("without JavaScript the form gets an HTML confirmation page", async () => {
+test("without JavaScript the form gets an HTML success page", async () => {
   const response = await handleSignup(
     new Request(HOST + "/signup", {
       method: "POST",
@@ -184,7 +200,8 @@ test("without JavaScript the form gets an HTML confirmation page", async () => {
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type"), /text\/html/);
   const html = await response.text();
-  assert.match(html, /Check your inbox/);
+  assert.match(html, /You're subscribed/);
+  assert.equal(/confirm your email/i.test(html), false);
   assert.equal(html.includes("ada@example.com"), false);
 });
 
@@ -228,23 +245,28 @@ test("the pages no longer load Sender's embed, and the consent lines are the sho
     assert.equal(html.includes("stats.sender.net"), false);
     assert.equal(html.includes("universal.js"), false);
     assert.match(html, /We'll never sell your email/);
-    assert.match(html, /See our <a href="[^"]*privacy\.html">privacy policy<\/a> for how we handle your details\./);
+    assert.match(html, /<a href="\/privacy\.html">Privacy policy<\/a>/);
+    assert.match(html, /class="cf-turnstile" data-sitekey="0x4AAAAAAGstx1k8kZ0bWl0H" data-theme="light"/);
+    assert.match(html, /<script src="https:\/\/challenges\.cloudflare\.com\/turnstile\/v0\/api\.js" async defer><\/script>/);
     assert.equal(html.includes("name=\"company_website\""), true);
     assert.match(html, /action="https:\/\/go\.australianbusinessstartup\.com\.au\/signup"/);
+    assert.equal(/confirm your email/i.test(html), false);
+    const widget = html.indexOf('class="cf-turnstile"');
+    const consent = html.indexOf('class="consent"');
+    const button = html.indexOf('type="submit"');
+    assert.equal(widget < consent && consent < button, true);
   }
   assert.match(
     home,
     /receive the Scam Watch guide and our free newsletter from Australian Business Startup \(Enviga Pty Ltd\)/
   );
-  assert.match(home, /href="privacy\.html"/);
   assert.match(
     show,
     /receive the Scam Watch guide and our free newsletter from Australian Business Startup \(Enviga Pty Ltd\)/
   );
-  assert.match(show, /href="\/privacy\.html"/);
   assert.match(
     christmas,
-    /receive the checklist and our free newsletter from Australian Business Startup \(Enviga Pty Ltd\)/
+    /receive the Christmas checklist and our free newsletter from Australian Business Startup \(Enviga Pty Ltd\)/
   );
   assert.equal(christmas.includes("Scam Watch guide"), false);
   assert.equal(home.includes("Sender.net"), false);
@@ -262,4 +284,457 @@ test("the privacy policy still says where subscriber details are stored, and sti
   assert.match(html, /unsubscribe link/);
   assert.match(html, /admin@australianbusinessstartup\.com\.au/);
   assert.match(html, /Office of the Australian Information Commissioner/);
+  assert.match(html, /Cloudflare Turnstile/);
+  assert.match(html, /Cloudflare D1/);
+  assert.match(html, /Spam Act 2003/);
+  assert.match(html, /IP address/);
+  assert.match(html, /wording version/);
+  assert.match(html, /page URL/);
+});
+
+const WORDING = "2026-12-13-single-opt-in";
+const SCAM = "form=scam-watch&email=ada@example.com&firstname=Ada";
+
+function senderOk(seen = []) {
+  return (url, init) => {
+    seen.push({ url: String(url), body: JSON.parse(init.body), redirect: init.redirect });
+    return new Response(JSON.stringify({ success: true }), { status: 200 });
+  };
+}
+
+function dnsOk(calls = []) {
+  return (url, init) => {
+    calls.push({ url: String(url), accept: init.headers.Accept || init.headers.accept });
+    const type = new URL(String(url)).searchParams.get("type");
+    const answers = type === "MX" ? [{ type: 15, data: "10 mx.example.com." }] : [];
+    return new Response(JSON.stringify({ Status: 0, Answer: answers }), { status: 200 });
+  };
+}
+
+function turnstileOk(calls = [], success = true) {
+  return (url, init) => {
+    calls.push({ url: String(url), body: String(init.body) });
+    return new Response(JSON.stringify({ success }), { status: 200 });
+  };
+}
+
+function consentDb({ count = 0, readError = false, writeError = false, calls = [] } = {}) {
+  return {
+    prepare(sql) {
+      return {
+        bind(...args) {
+          return {
+            async first() {
+              calls.push({ sql, args, op: "first" });
+              if (readError) throw new Error("read failed for ada@example.com");
+              return { n: count };
+            },
+            async run() {
+              calls.push({ sql, args, op: "run" });
+              if (writeError) throw new Error("write failed for ada@example.com");
+              return { success: true };
+            },
+          };
+        },
+      };
+    },
+  };
+}
+
+function withIp(body, extra = {}) {
+  const headers = new Headers(extra.headers || {});
+  if (!headers.has("CF-Connecting-IP")) headers.set("CF-Connecting-IP", "203.0.113.9");
+  return post(body, { ...extra, headers });
+}
+
+test("disposable domains are rejected and real domains are kept", () => {
+  const blocked = [
+    "mailinator.com",
+    "guerrillamail.com",
+    "tempmail.com",
+    "10minutemail.com",
+    "yopmail.com",
+    "sharklasers.com",
+    "trashmail.com",
+    "throwaway.email",
+    "fakeinbox.com",
+    "getnada.com",
+    "dispostable.com",
+    "maildrop.cc",
+  ];
+  for (const domain of blocked) {
+    assert.equal(isDisposableEmail(`ada@${domain}`), true, domain);
+    assert.equal(isDisposableEmail(`ada@inbox.${domain}`), true, domain);
+  }
+  assert.equal(isDisposableEmail("ada@gmail.com"), false);
+  assert.equal(isDisposableEmail("ada@bigpond.com.au"), false);
+  assert.equal(isDisposableEmail("ada@example.com"), false);
+});
+
+test("a disposable address is rejected before Sender is called", async () => {
+  let called = false;
+  const response = await handleSignup(post("form=scam-watch&email=Ada@mailinator.com&firstname=Ada"), {
+    fetch() {
+      called = true;
+      throw new Error("Sender should not be called");
+    },
+  });
+  assert.equal(called, false);
+  assert.equal(response.status, 400);
+  const body = await response.json();
+  assert.match(body.message, /real email address/);
+});
+
+test("DNS accepts a domain with MX, an A record when there is no MX, and an AAAA record", async () => {
+  const mx = await emailDomainDelivers("example.com", (url) => {
+    assert.match(String(url), /^https:\/\/cloudflare-dns\.com\/dns-query\?name=example\.com&type=MX$/);
+    return new Response(JSON.stringify({ Status: 0, Answer: [{ type: 15, data: "10 mx.example.com." }] }), { status: 200 });
+  });
+  assert.equal(mx, "ok");
+
+  const types = [];
+  const aOnly = await emailDomainDelivers("example.com", (url, init) => {
+    assert.equal(init.headers.Accept, "application/dns-json");
+    const type = new URL(String(url)).searchParams.get("type");
+    types.push(type);
+    const answers = type === "A" ? [{ type: 1, data: "93.184.216.34" }] : [];
+    return new Response(JSON.stringify({ Status: 0, Answer: answers }), { status: 200 });
+  });
+  assert.equal(aOnly, "ok");
+  assert.deepEqual(types, ["MX", "A"]);
+
+  const aaaaTypes = [];
+  const aaaaOnly = await emailDomainDelivers("example.com", (url) => {
+    const type = new URL(String(url)).searchParams.get("type");
+    aaaaTypes.push(type);
+    const answers = type === "AAAA" ? [{ type: 28, data: "2606:2800:220:1:248:1893:25c8:1946" }] : [];
+    return new Response(JSON.stringify({ Status: 0, Answer: answers }), { status: 200 });
+  });
+  assert.equal(aaaaOnly, "ok");
+  assert.deepEqual(aaaaTypes, ["MX", "A", "AAAA"]);
+});
+
+test("DNS rejects NXDOMAIN, a null MX, and a domain with no MX and no address", async () => {
+  const nx = await emailDomainDelivers("missing.test", () => {
+    return new Response(JSON.stringify({ Status: 3, Answer: [] }), { status: 200 });
+  });
+  assert.equal(nx, "nxdomain");
+
+  const nullMx = await emailDomainDelivers("nomail.test", (url) => {
+    const type = new URL(String(url)).searchParams.get("type");
+    assert.equal(type, "MX");
+    return new Response(JSON.stringify({ Status: 0, Answer: [{ type: 15, data: "0 ." }] }), { status: 200 });
+  });
+  assert.equal(nullMx, "nomail");
+
+  const empty = await emailDomainDelivers("empty.test", () => {
+    return new Response(JSON.stringify({ Status: 0, Answer: [] }), { status: 200 });
+  });
+  assert.equal(empty, "nomail");
+});
+
+test("DNS fails open on a network error, a timeout, and a DoH HTTP error", async () => {
+  assert.equal(await emailDomainDelivers("example.com", () => { throw new Error("network down"); }), "unknown");
+  assert.equal(
+    await emailDomainDelivers("example.com", () => new Response("nope", { status: 500 })),
+    "unknown"
+  );
+  const timed = await emailDomainDelivers("example.com", (url, init) => {
+    return new Promise((resolve, reject) => {
+      if (init.signal) init.signal.addEventListener("abort", () => reject(new Error("aborted")));
+    });
+  }, 20);
+  assert.equal(timed, "unknown");
+});
+
+test("a nonexistent email domain is rejected and a DNS failure still signs the person up", async () => {
+  let senderCalled = false;
+  const rejected = await handleSignup(post(SCAM), {
+    fetch() {
+      senderCalled = true;
+      throw new Error("Sender should not be called");
+    },
+    dnsFetch() {
+      return new Response(JSON.stringify({ Status: 3, Answer: [] }), { status: 200 });
+    },
+  });
+  assert.equal(senderCalled, false);
+  assert.equal(rejected.status, 400);
+  const rejectedBody = await rejected.json();
+  assert.match(rejectedBody.message, /check the spelling/i);
+
+  const seen = [];
+  const accepted = await handleSignup(post(SCAM), {
+    fetch: senderOk(seen),
+    dnsFetch() {
+      throw new Error("doh timeout");
+    },
+  });
+  assert.equal(accepted.status, 200);
+  assert.equal(seen.length, 1);
+  const body = await accepted.json();
+  assert.equal(body.message, FORMS["scam-watch"].success);
+});
+
+test("Turnstile passes a valid token, and rejects a missing or invalid token", async () => {
+  const seen = [];
+  const turnstileCalls = [];
+  const dnsCalls = [];
+  const response = await handleSignup(
+    withIp(SCAM + "&cf_turnstile_response=token-ok"),
+    {
+      fetch: senderOk(seen),
+      dnsFetch: dnsOk(dnsCalls),
+      turnstileFetch: turnstileOk(turnstileCalls, true),
+    },
+    { TURNSTILE_SECRET_KEY: "test-secret" }
+  );
+  assert.equal(response.status, 200);
+  assert.equal(turnstileCalls.length, 1);
+  assert.match(turnstileCalls[0].url, /challenges\.cloudflare\.com\/turnstile\/v0\/siteverify$/);
+  const params = new URLSearchParams(turnstileCalls[0].body);
+  assert.equal(params.get("secret"), "test-secret");
+  assert.equal(params.get("response"), "token-ok");
+  assert.equal(params.get("remoteip"), "203.0.113.9");
+  assert.equal(seen.length, 1);
+  assert.equal(dnsCalls.length >= 1, true);
+
+  let senderCalled = false;
+  const missing = await handleSignup(post(SCAM), {
+    fetch() {
+      senderCalled = true;
+    },
+    turnstileFetch() {
+      throw new Error("siteverify should not be called without a token");
+    },
+  }, { TURNSTILE_SECRET_KEY: "test-secret" });
+  assert.equal(senderCalled, false);
+  assert.equal(missing.status, 400);
+  const missingBody = await missing.json();
+  assert.match(missingBody.message, /security check/);
+
+  const invalidCalls = [];
+  const invalid = await handleSignup(withIp("form=scam-watch&email=ada@example.com&firstname=Ada&cf-turnstile-response=bad-token"), {
+    fetch() {
+      throw new Error("Sender should not be called");
+    },
+    turnstileFetch: turnstileOk(invalidCalls, false),
+  }, { TURNSTILE_SECRET_KEY: "test-secret" });
+  assert.equal(invalid.status, 400);
+  assert.equal(invalidCalls.length, 1);
+  assert.equal(new URLSearchParams(invalidCalls[0].body).get("response"), "bad-token");
+  const invalidBody = await invalid.json();
+  assert.match(invalidBody.message, /didn't pass/);
+});
+
+test("Turnstile is skipped when the secret is unset, and a siteverify network error does not sign the person up", async () => {
+  const seen = [];
+  const open = await handleSignup(post(SCAM), { fetch: senderOk(seen) });
+  assert.equal(open.status, 200);
+  assert.equal(seen.length, 1);
+
+  let senderCalled = false;
+  const down = await handleSignup(withIp(SCAM + "&cf_turnstile_response=token-ok"), {
+    fetch() {
+      senderCalled = true;
+    },
+    turnstileFetch() {
+      throw new Error("siteverify down");
+    },
+  }, { TURNSTILE_SECRET_KEY: "test-secret" });
+  assert.equal(senderCalled, false);
+  assert.equal(down.status, 503);
+  const body = await down.json();
+  assert.match(body.message, /didn't complete/);
+});
+
+test("the same IP can sign up five times an hour, and the sixth is told to wait", async () => {
+  const allowedCalls = [];
+  const allowed = await handleSignup(withIp(SCAM), {
+    fetch: senderOk(),
+    env: { CONSENT_DB: consentDb({ count: 4, calls: allowedCalls }) },
+  });
+  assert.equal(allowed.status, 200);
+  assert.equal(allowedCalls.some((call) => call.op === "first" && call.args[0] === "203.0.113.9"), true);
+  const since = allowedCalls.find((call) => call.op === "first").args[1];
+  const age = Date.now() - new Date(since).getTime();
+  assert.equal(age > 59 * 60 * 1000 && age < 61 * 60 * 1000, true);
+
+  let senderCalled = false;
+  const limited = await handleSignup(withIp(SCAM), {
+    fetch() {
+      senderCalled = true;
+    },
+    env: { CONSENT_DB: consentDb({ count: 5 }) },
+  });
+  assert.equal(senderCalled, false);
+  assert.equal(limited.status, 429);
+  assert.equal(limited.headers.get("retry-after"), "3600");
+  const body = await limited.json();
+  assert.equal(body.success, false);
+  assert.match(body.message, /past hour/);
+});
+
+test("a D1 outage fails open for the rate limit and for the consent log", async () => {
+  const logs = [];
+  const seen = [];
+  const response = await handleSignup(withIp(SCAM), {
+    fetch: senderOk(seen),
+    log(line) { logs.push(line); },
+    env: { CONSENT_DB: consentDb({ readError: true, writeError: true }), WORDING_VERSION: WORDING },
+  });
+  assert.equal(response.status, 200);
+  assert.equal(seen.length, 1);
+  const joined = logs.join("\n");
+  assert.match(joined, /rate-limit-unavailable/);
+  assert.match(joined, /consent-log-failed/);
+  assert.equal(joined.includes("ada@example.com"), false);
+  assert.equal(joined.includes("203.0.113.9"), false);
+  const body = await response.json();
+  assert.equal(body.message, FORMS["scam-watch"].success);
+});
+
+test("an accepted sign-up writes a consent row and does not log the email or IP", async () => {
+  const calls = [];
+  const logs = [];
+  const seen = [];
+  const page = "https://www.australianbusinessstartup.com.au/checklists/christmas-shutdown.html?utm_campaign=christmas_checklist";
+  const response = await handleSignup(
+    withIp(
+      "form=christmas-checklist&email=Ada@Example.com&firstname=Ada&page=" +
+        encodeURIComponent("https://australianbusinessstartup.com.au/other") +
+        "&page_url=" + encodeURIComponent(page) +
+        "&cf_turnstile_response=token-ok"
+    ),
+    {
+      fetch: senderOk(seen),
+      dnsFetch: dnsOk(),
+      turnstileFetch: turnstileOk(),
+      log(line) { logs.push(line); },
+    },
+    {
+      TURNSTILE_SECRET_KEY: "test-secret",
+      WORDING_VERSION: WORDING,
+      CONSENT_DB: consentDb({ calls }),
+    }
+  );
+  assert.equal(response.status, 200);
+  assert.equal(seen[0].body.url, page);
+  const write = calls.find((call) => call.op === "run");
+  assert.equal(write.sql.includes("INSERT INTO signup_consent"), true);
+  assert.equal(write.args[1], "ada@example.com");
+  assert.equal(write.args[2], "Ada");
+  assert.equal(write.args[3], "christmas-checklist");
+  assert.equal(write.args[4], page);
+  assert.equal(write.args[5], "203.0.113.9");
+  assert.equal(write.args[6], WORDING);
+  assert.equal(write.args[7], 200);
+  assert.equal(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(write.args[0]), true);
+  const joined = logs.join("\n");
+  assert.match(joined, /"result":"ok"/);
+  assert.equal(joined.includes("ada@example.com"), false);
+  assert.equal(joined.includes("203.0.113.9"), false);
+  assert.equal(joined.includes("Ada"), false);
+});
+
+test("a sign-up with no IP address is not rate limited, and the consent row stores a null IP", async () => {
+  const calls = [];
+  const response = await handleSignup(post(SCAM), {
+    fetch: senderOk(),
+    env: { CONSENT_DB: consentDb({ count: 9, calls }), WORDING_VERSION: WORDING },
+  });
+  assert.equal(response.status, 200);
+  assert.equal(calls.some((call) => call.op === "first"), false);
+  const write = calls.find((call) => call.op === "run");
+  assert.equal(write.args[5], null);
+  assert.equal(write.args[2], "Ada");
+});
+
+test("the page URL falls back to Referer, and an X-Forwarded-For address is not stored", async () => {
+  const calls = [];
+  const response = await handleSignup(
+    post(SCAM, {
+      headers: {
+        "CF-Connecting-IP": "203.0.113.9",
+        "X-Forwarded-For": "198.51.100.2",
+        referer: "https://australianbusinessstartup.com.au/?utm_source=facebook&utm_campaign=scamwatch_fbpage",
+      },
+    }),
+    { fetch: senderOk(), env: { CONSENT_DB: consentDb({ calls }), WORDING_VERSION: WORDING } }
+  );
+  assert.equal(response.status, 200);
+  const write = calls.find((call) => call.op === "run");
+  assert.match(write.args[4], /utm_campaign=scamwatch_fbpage/);
+  assert.equal(write.args[5], "203.0.113.9");
+});
+
+test("handleRequest and the Worker both pass env into the sign-up check", async () => {
+  const viaRedirect = await handleRequest(post(SCAM), {
+    env: { TURNSTILE_SECRET_KEY: "secret" },
+    fetch() {
+      throw new Error("Sender should not be called");
+    },
+  });
+  assert.equal(viaRedirect.status, 400);
+
+  const viaWorker = await worker.fetch(
+    post(SCAM),
+    { TURNSTILE_SECRET_KEY: "secret", REPORT_KEY: "" },
+    { waitUntil() {} }
+  );
+  assert.equal(viaWorker.status, 400);
+  const body = await viaWorker.json();
+  assert.match(body.message, /security check/);
+});
+
+test("wrangler binds the consent database and the wording version, and the secret stays out of the file", () => {
+  const toml = readFileSync(new URL("./wrangler.toml", import.meta.url), "utf8");
+  assert.match(toml, /binding = "CONSENT_DB"/);
+  assert.match(toml, /database_name = "abs-signup-consent"/);
+  assert.match(toml, /database_id = "4444f186-6d35-4924-b77b-104f5ee35d85"/);
+  assert.match(toml, /WORDING_VERSION = "2026-12-13-single-opt-in"/);
+  assert.match(toml, /TURNSTILE_SECRET_KEY is a Worker secret/);
+  assert.equal(toml.includes("TURNSTILE_SECRET_KEY ="), false);
+});
+
+test("the sign-up helper offers a one-click typo fix and posts the Turnstile token and page URL", () => {
+  const helper = readFileSync(new URL("../signup-helper.js", import.meta.url), "utf8");
+  for (const domain of [
+    "gmial.com", "gmal.com", "gamil.com", "gmail.con", "hotmial.com", "hotmal.com",
+    "outlok.com", "outllok.com", "yahoo.con", "yaho.com", "icloud.con", "bigpond.con",
+  ]) {
+    assert.equal(helper.includes("'" + domain + "'"), true, domain);
+  }
+  assert.match(helper, /gmail\.con\.au/);
+  assert.match(helper, /Did you mean/);
+  assert.match(helper, /cf_turnstile_response/);
+  assert.match(helper, /page_url/);
+  assert.match(helper, /turnstile\.reset/);
+  assert.equal(helper.includes("confirmation email"), false);
+  assert.equal(/confirm your email/i.test(helper), false);
+});
+
+test("newsletter and guide pages do not ask anyone to confirm their email", () => {
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  const hits = [];
+  function walk(dir) {
+    for (const name of readdirSync(dir)) {
+      if (name === ".git" || name === "node_modules") continue;
+      const path = join(dir, name);
+      if (statSync(path).isDirectory()) {
+        walk(path);
+        continue;
+      }
+      if (!/\.(html|js|mjs)$/.test(name)) continue;
+      if (name.endsWith(".test.mjs")) continue;
+      if (name === "advertise.html" || name === "advertising-terms.html") continue;
+      const text = readFileSync(path, "utf8");
+      if (/confirm your email/i.test(text)) hits.push(path.slice(root.length));
+    }
+  }
+  walk(root);
+  assert.deepEqual(hits, []);
+  const advertise = readFileSync(new URL("../advertise.html", import.meta.url), "utf8");
+  assert.equal(advertise.includes("0x4AAAAAAGstx1k8kZ0bWl0H"), false);
+  assert.equal(advertise.includes("cf-turnstile"), false);
 });

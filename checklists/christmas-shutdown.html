@@ -97,6 +97,7 @@ a.cardlink:hover .card{border-color:var(--navy)}
 .abs-signup .hp,.abs-signup .hp input,.abs-signup .hp label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;min-width:0}
 #sender-form .btn{width:100%;font-family:inherit}
 .form-status{margin:14px 0 0;font-size:.95rem}
+.cf-turnstile{margin:0 0 8px}
 .consent{font-size:.85rem;color:var(--muted);margin:16px 0 18px}
 footer{background:#0f1c24;color:#b7c4cc;padding:40px 0;font-size:.92rem}
 footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
@@ -211,9 +212,9 @@ nav[aria-label="Main"] a{white-space:nowrap}
     </section>
     <section class="block signup" id="signup">
       <h2>Get the checklist</h2>
-      <p>Enter your details, confirm your email and we'll send the PDF straight away. You'll also get our newsletter. Unsubscribe any time with one click.</p>
+      <p>Enter your details and we'll send the PDF straight away. You'll also get our newsletter. Unsubscribe any time with one click.</p>
       <div id="sender-form">
-        <form class="abs-signup" method="post" action="https://go.australianbusinessstartup.com.au/signup" data-success="Check your inbox to confirm your email and we'll send the checklist straight away.">
+        <form class="abs-signup" method="post" action="https://go.australianbusinessstartup.com.au/signup" data-success="You're subscribed! Your Christmas shutdown checklist is on its way to your inbox.">
           <input type="hidden" name="form" value="christmas-checklist">
           <input type="hidden" name="page" value="">
           <div class="hp" aria-hidden="true">
@@ -228,7 +229,8 @@ nav[aria-label="Main"] a{white-space:nowrap}
             <label for="xmas-signup-email">Email</label>
             <input id="xmas-signup-email" type="email" name="email" required maxlength="320" autocomplete="email" placeholder="you@example.com" inputmode="email">
           </div>
-          <p class="consent">By signing up, you agree to receive the checklist and our free newsletter from Australian Business Startup (Enviga Pty Ltd). We'll never sell your email, and you can unsubscribe any time. See our <a href="/privacy.html">privacy policy</a> for how we handle your details.</p>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGstx1k8kZ0bWl0H" data-theme="light"></div>
+          <p class="consent">By signing up, you agree to receive the Christmas checklist and our free newsletter from Australian Business Startup (Enviga Pty Ltd). We'll never sell your email, and you can unsubscribe any time. <a href="/privacy.html">Privacy policy</a>.</p>
           <button class="btn" type="submit">Send me the checklist</button>
           <p class="form-status" role="status" aria-live="polite" hidden></p>
         </form>
@@ -314,6 +316,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
   nav.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("a"))setOpen(false);});
 })();
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="/signup-helper.js" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "12413b87dc324d2ca47f01b16274190a"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
