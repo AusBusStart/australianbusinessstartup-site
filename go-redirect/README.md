@@ -174,26 +174,25 @@ cd go-redirect
 npx --yes wrangler@4 secret put TURNSTILE_SECRET_KEY
 ```
 
-Each accepted sign-up is written to Cloudflare D1 database `abs-signup-consent` (binding `CONSENT_DB`, id `4444f186-6d35-4924-b77b-104f5ee35d85`) in table `signup_consent`. The row stores the time in UTC, the email, the name, the form key, the page URL, the IP address, the wording version (`WORDING_VERSION`, currently `2026-12-13-single-opt-in`), and the Sender response status. This is the Spam Act 2003 consent record. The email, name and IP address are not written to `console.log`.
+Each accepted sign-up is written to Cloudflare D1 database `abs-signup-consent` (binding `CONSENT_DB`, id `4444f186-6d35-4924-b77b-104f5ee35d85`) in table `signup_consent`. The row stores the time in UTC, the email, the name, the form key, the page URL, the IP address, the wording version (`WORDING_VERSION`, currently `2026-12-13-single-opt-in`), and the Sender response status. This is the Spam Act 2003 consent record. The email, name and IP address are not written to `console.log`. The table definition is `go-redirect/schema.sql`. It includes the index `idx_signup_consent_ip_created` on `(ip_address, created_at)`, which the hourly limit uses.
 
 The Turnstile widget on the website is "ABS Website Signup" (managed mode). The site key is `0x4AAAAAAGstx1k8kZ0bWl0H`. The hostnames are `australianbusinessstartup.com.au` and `www.australianbusinessstartup.com.au`.
 
 ### Rollout order
 
-Do these in order. Do not turn off double opt-in in Sender before this Worker is deployed, and do not merge the website copy until that Worker is live.
+`TURNSTILE_SECRET_KEY` is already set on the `abs-go` Worker. Deploying this Worker before the website shows the Turnstile widget would reject live sign-ups, because those forms do not send a token yet. Do these in order.
 
-1. Deploy the `abs-go` Worker from the `go-redirect` folder. This publishes Turnstile verification, the disposable-domain and DNS checks, the rate limit, the D1 consent log, and the single opt-in success messages.
+1. Merge pull request #56 on James's explicit approval, and wait about a minute for GitHub Pages to publish the updated forms with Turnstile.
+
+2. Deploy the updated `abs-go` Worker from the `go-redirect` folder, and apply the `idx_signup_consent_ip_created` index on D1. `schema.sql` creates that index. The table already exists, so the same file does not rebuild it.
 
 ```
 cd go-redirect
 npx --yes wrangler@4 deploy
+npx --yes wrangler@4 d1 execute abs-signup-consent --remote --file=schema.sql
 ```
 
-2. Merge the website pull request after James approves it. That publishes the Turnstile widget, the consent wording, and the pages that no longer ask people to confirm their email.
-
-3. In Sender, turn double opt-in off on forms `aM83XG` (Scam Watch) and `erkQzp` (Christmas checklist). Until that toggle, Sender may still send a confirmation email even though the website says the person is subscribed.
-
-Until step 1, a sign-up has nowhere to go. Deploy the Worker before the website change is merged.
+3. In Sender, turn `double_opt_in` off on forms `aM83XG` (Scam Watch) and `erkQzp` (Christmas checklist). In Sender's public form JSON, both forms should show `double_opt_in` as `false`. Then run a live test sign-up on each form. Until that toggle, Sender may still send a confirmation email even though the website says the person is subscribed.
 
 The call to Sender uses `redirect: "manual"`. Cloudflare Workers reject `redirect: "error"` unless the compatibility flag `fetch_redirect_error` is turned on. This Worker's compatibility date does not turn that flag on. A redirect response from Sender is still treated as a failure.
 

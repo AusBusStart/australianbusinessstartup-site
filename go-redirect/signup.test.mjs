@@ -290,6 +290,26 @@ test("the privacy policy still says where subscriber details are stored, and sti
   assert.match(html, /IP address/);
   assert.match(html, /wording version/);
   assert.match(html, /page URL/);
+  assert.match(html, /Last updated: 13 December 2026/);
+  assert.match(html, /Cloudflare, Inc\. is based in the United States and may process or store that information outside Australia\./);
+  assert.match(html, /Google's public DNS service/);
+  assert.match(html, /Cloudflare's DNS service/);
+  assert.match(html, /full email address is not sent to Google or to Cloudflare/);
+});
+
+test("schema.sql matches the live consent table and indexes signups by IP and time", () => {
+  const sql = readFileSync(new URL("./schema.sql", import.meta.url), "utf8");
+  assert.match(sql, /CREATE TABLE IF NOT EXISTS signup_consent \(/);
+  assert.match(sql, /id INTEGER PRIMARY KEY AUTOINCREMENT/);
+  assert.match(sql, /created_at TEXT NOT NULL/);
+  assert.match(sql, /email TEXT NOT NULL/);
+  assert.match(sql, /name TEXT/);
+  assert.match(sql, /form_key TEXT NOT NULL/);
+  assert.match(sql, /form_url TEXT/);
+  assert.match(sql, /ip_address TEXT/);
+  assert.match(sql, /wording_commit TEXT/);
+  assert.match(sql, /sender_status INTEGER/);
+  assert.match(sql, /CREATE INDEX IF NOT EXISTS idx_signup_consent_ip_created ON signup_consent \(ip_address, created_at\)/);
 });
 
 const WORDING = "2026-12-13-single-opt-in";
