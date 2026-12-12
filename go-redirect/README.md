@@ -157,16 +157,42 @@ The sign-up forms on the website post to:
 
 https://go.australianbusinessstartup.com.au/signup
 
-That address is this same Worker. It passes the details to the existing Sender form: the Scam Watch form, or the Christmas checklist form. Sender still sends the confirmation email. The person still joins the group that form already uses, and the welcome automation still waits until they confirm. There is no API token to add.
+That address is this same Worker. It checks the form, then passes the details to the existing Sender form: Scam Watch (`aM83XG`, form key `scam-watch`) or the Christmas checklist (`erkQzp`, form key `christmas-checklist`). Sign-up is single opt-in. Sender adds the person to that form's group and can send the guide or checklist straight away. There is no API token to add.
 
-This starts working when the Worker is deployed again from the `go-redirect` folder:
+Before the details are sent to Sender, the Worker:
+
+- keeps the honeypot field `company_website` (a filled honeypot looks like success and is not sent to Sender)
+- checks Cloudflare Turnstile when the Worker secret `TURNSTILE_SECRET_KEY` is set, and rejects a missing or invalid token
+- allows at most 5 sign-ups per IP address per rolling hour, counted in the D1 database below (if D1 cannot be read, the sign-up is still accepted)
+- rejects common disposable email domains
+- checks that the email domain exists, using Cloudflare DNS over HTTPS (an MX record, then an A record if there is no MX, per RFC 5321). If that DNS check times out or the network fails, the sign-up is still accepted
+
+`TURNSTILE_SECRET_KEY` is a Worker secret. It is not in `wrangler.toml`. The secret is already saved on the `abs-go` Worker. Do not print it or commit it. To set it again:
+
+```
+cd go-redirect
+npx --yes wrangler@4 secret put TURNSTILE_SECRET_KEY
+```
+
+Each accepted sign-up is written to Cloudflare D1 database `abs-signup-consent` (binding `CONSENT_DB`, id `4444f186-6d35-4924-b77b-104f5ee35d85`) in table `signup_consent`. The row stores the time in UTC, the email, the name, the form key, the page URL, the IP address, the wording version (`WORDING_VERSION`, currently `2026-12-13-single-opt-in`), and the Sender response status. This is the Spam Act 2003 consent record. The email, name and IP address are not written to `console.log`. The table definition is `go-redirect/schema.sql`. It includes the index `idx_signup_consent_ip_created` on `(ip_address, created_at)`, which the hourly limit uses.
+
+The Turnstile widget on the website is "ABS Website Signup" (managed mode). The site key is `0x4AAAAAAGstx1k8kZ0bWl0H`. The hostnames are `australianbusinessstartup.com.au` and `www.australianbusinessstartup.com.au`.
+
+### Rollout order
+
+`TURNSTILE_SECRET_KEY` is already set on the `abs-go` Worker. Deploying this Worker before the website shows the Turnstile widget would reject live sign-ups, because those forms do not send a token yet. Do these in order.
+
+1. Merge pull request #56 on James's explicit approval, and wait about a minute for GitHub Pages to publish the updated forms with Turnstile.
+
+2. Deploy the updated `abs-go` Worker from the `go-redirect` folder, and apply the `idx_signup_consent_ip_created` index on D1. `schema.sql` creates that index. The table already exists, so the same file does not rebuild it.
 
 ```
 cd go-redirect
 npx --yes wrangler@4 deploy
+npx --yes wrangler@4 d1 execute abs-signup-consent --remote --file=schema.sql
 ```
 
-Deploy that before the website change is merged. Until the deploy, a sign-up has nowhere to go.
+3. In Sender, turn `double_opt_in` off on forms `aM83XG` (Scam Watch) and `erkQzp` (Christmas checklist). In Sender's public form JSON, both forms should show `double_opt_in` as `false`. Then run a live test sign-up on each form. Until that toggle, Sender may still send a confirmation email even though the website says the person is subscribed.
 
 The call to Sender uses `redirect: "manual"`. Cloudflare Workers reject `redirect: "error"` unless the compatibility flag `fetch_redirect_error` is turned on. This Worker's compatibility date does not turn that flag on. A redirect response from Sender is still treated as a failure.
 

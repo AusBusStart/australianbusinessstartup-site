@@ -440,7 +440,8 @@ export async function handleRequest(request, deps) {
   const path = routeOf(url.pathname);
 
   // Before the link list. "signup" must not be treated as a tracked link.
-  if (path === "/signup") return handleSignup(request, deps);
+  // env carries TURNSTILE_SECRET_KEY, CONSENT_DB and WORDING_VERSION.
+  if (path === "/signup") return handleSignup(request, deps, deps.env);
 
   if (path === "/_test-on") {
     return adminPage(

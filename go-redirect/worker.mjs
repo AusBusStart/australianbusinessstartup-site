@@ -95,6 +95,7 @@ export default {
         return queryClicks(env, from, to);
       },
       reportKey: env.REPORT_KEY || "",
+      env,
       waitUntil(promise) {
         ctx.waitUntil(promise);
       },

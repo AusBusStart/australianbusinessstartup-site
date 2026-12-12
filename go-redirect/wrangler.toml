@@ -10,11 +10,19 @@ custom_domain = true
 [vars]
 # Steady state is main. The README explains a one-off branch address for the deploy that happens before this pull request is merged. Do not commit that temporary address.
 LINKS_URL = "https://raw.githubusercontent.com/AusBusStart/australianbusinessstartup-site/main/go-redirect/links.txt"
+# Stored on each signup consent row as wording_commit. TURNSTILE_SECRET_KEY is a Worker secret (npx wrangler secret put TURNSTILE_SECRET_KEY), not a var in this file.
+WORDING_VERSION = "2026-12-13-single-opt-in"
 
 # One point per click. The report reads it back with the SQL binding below.
 [[analytics_engine_datasets]]
 binding = "CLICKS"
 dataset = "abs_link_clicks"
+
+# Spam Act 2003 signup consent log. The table signup_consent already exists.
+[[d1_databases]]
+binding = "CONSENT_DB"
+database_name = "abs-signup-consent"
+database_id = "4444f186-6d35-4924-b77b-104f5ee35d85"
 
 # Wrangler 4.145.0 or newer. No API token: the binding is limited to this account.
 [analytics]
