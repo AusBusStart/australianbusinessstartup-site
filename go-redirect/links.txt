@@ -78,3 +78,4 @@ guide-scams-after-abn https://australianbusinessstartup.com.au/scam-watch-summar
 guide-abn-renewal https://australianbusinessstartup.com.au/guides/how-to-apply-for-an-abn.html?utm_source=facebook&utm_medium=group_post&utm_campaign=guide_abn_renewal#abn-expire active
 # Gift card scam from the boss guide, Facebook group post
 guide-boss-gift-card-scam https://australianbusinessstartup.com.au/gift-card-scam-from-the-boss.html?utm_source=facebook&utm_medium=group_post&utm_campaign=guide_boss_gift_card_scam active
+yamate https://yamate.au/ active
