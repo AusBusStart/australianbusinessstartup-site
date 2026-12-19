@@ -35,6 +35,8 @@ ep3-youtube https://www.youtube.com/watch?v=bnXobOF6dC0 active
 ep4-youtube https://youtu.be/kKiCGW2mwro active
 # Startup Show Ep 5 YouTube (FB group post first comment)
 ep5-youtube https://youtu.be/7QsaYaDHyEs active
+# Startup Show Ep 6 YouTube (FB group post first comment)
+ep6-youtube https://youtu.be/iaSkadDzmMs active
 # How to start a business guide PDF, Facebook group file post
 guide-pdf https://australianbusinessstartup.com.au/guides/how-to-start-a-business-in-australia.html?utm_source=facebook&utm_medium=group_file&utm_campaign=guide_pdf active
 # Australian Small Business Network, how-to-start guide
