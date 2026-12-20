@@ -278,7 +278,7 @@
             '<input class="bec-input" id="bec-chat-input" type="text" maxlength="' + MAX_QUESTION + '" placeholder="Ask a question (no personal details)…" autocomplete="off">' +
             '<button class="bec-send" type="submit">Send</button>' +
           "</form>" +
-          '<p class="bec-disclaimer">Automated AI site guide — general navigation only, not legal, tax or financial advice. Please don\'t enter personal or confidential details. <a href="/privacy.html">Privacy Policy</a></p>' +
+          '<p class="bec-disclaimer">Automated AI site guide — general navigation only, not legal, tax or financial advice. Please don\'t enter personal or confidential details — we keep anonymised topic notes to plan future guides. <a href="/privacy.html">Privacy Policy</a></p>' +
         "</div>" +
       "</div>";
 

@@ -21,14 +21,18 @@ namespace_id = "3101"
   limit = 8
   period = 60
 
+# Anonymised Ask Bec topic notes. Create the D1 database first, then uncomment
+# and paste the database_id. Existing deploys keep working while this is commented
+# because the Worker treats a missing TOPIC_NOTES_DB binding as a no-op.
+# [[d1_databases]]
+# binding = "TOPIC_NOTES_DB"
+# database_name = "abs-bec-topic-notes"
+# database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+# 3:00 AM Australia/Brisbane (UTC+10, no daylight saving). Purges notes older than 90 days.
+[triggers]
+crons = ["0 17 * * *"]
+
+# Match live production: do not keep request logs.
 [observability]
-enabled = true
-
-  [observability.logs]
-  enabled = true
-  invocation_logs = true
-  head_sampling_rate = 1
-
-  [observability.traces]
-  enabled = true
-  head_sampling_rate = 0.05
+enabled = false
