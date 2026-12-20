@@ -17,7 +17,7 @@
   var PAGES = [
     { path: "/", title: "Home", summary: "Start-a-business guides, the newsletter, and the free Scam Watch offer.", keywords: "home start business australia founder newsletter community" },
     { path: "/#signup", title: "Newsletter and free Scam Watch guide", summary: "Sign up for the newsletter and we will send the free Scam Watch guide.", keywords: "newsletter signup sign up subscribe email scam watch guide free guide" },
-    { path: "/guides/", title: "Startup guides", summary: "Practical Australian guides for ABN, business name, trade marks, structure, GST and grants.", keywords: "guides startup start-up how to start trade mark trademark" },
+    { path: "/guides/", title: "Startup guides", summary: "Practical Australian guides for ABN, business name, trade marks, structure, GST, bookkeeping and grants.", keywords: "guides startup start-up how to start trade mark trademark bookkeeping" },
     { path: "/guides/how-to-start-a-business-in-australia.html", title: "How to start a business in Australia", summary: "The usual order, from structure and an ABN through to tax, licences and records.", keywords: "start a business starting business steps licences insurance records hobby" },
     { path: "/guides/how-to-apply-for-an-abn.html", title: "How to apply for an ABN", summary: "Who can get an ABN, how to apply for free, and why there is no renewal fee.", keywords: "abn australian business number apply register renewal expire invoice abr" },
     { path: "/guides/register-a-business-name.html", title: "Register a business name", summary: "When ASIC says you need a name, and what the current fee is.", keywords: "business name asic register trading name renewal fake invoice" },
@@ -25,6 +25,7 @@
     { path: "/guides/sole-trader-partnership-or-company.html", title: "Sole trader, partnership or company", summary: "A plain comparison of tax, liability and the cost of registering.", keywords: "sole trader partnership company pty ltd structure liability" },
     { path: "/guides/small-business-grants-australia.html", title: "Small business grants and support", summary: "Where to look for free, and how to spot a grant scam.", keywords: "grants grant funding support government scam" },
     { path: "/guides/gst-registration-basics.html", title: "GST registration basics", summary: "The $75,000 threshold, and who has to register before they reach it.", keywords: "gst goods services tax threshold 75000 register bas" },
+    { path: "/guides/bookkeeping-basics-australia.html", title: "Bookkeeping basics", summary: "General information on what records to keep, for how long, a simple weekly routine, and when a BAS agent or accountant may help. Not tax advice.", keywords: "bookkeeping receipts records 5 years tax invoice BAS agent bookkeeper Payday Super STP cash vs accrual" },
     { path: "/tools.html", title: "Recommended tools", summary: "Official registers and a few labelled tools. Some links are affiliate links.", keywords: "tools recommend software shopify domain hosting accounting invoice paid on time" },
     { path: "/show.html", title: "The Startup Show", summary: "Weekly video series with Bootstrap Bec and Venture Vinny.", keywords: "show startup show video youtube episode bec bootstrap vinny hosts" },
     { path: "/5-in-25.html", title: "5 in 25", summary: "Short interviews with Australian business owners. Five questions, one founder story.", keywords: "5 in 25 interview guest ray griffin founder story" },
@@ -42,6 +43,7 @@
   var SYNONYMS = {
     abn: ["abn", "australian business number", "business number"],
     gst: ["gst", "goods and services tax"],
+    bookkeeping: ["bookkeeping", "receipts", "records", "5 years", "tax invoice", "bas agent", "bookkeeper", "payday super", "stp", "cash vs accrual"],
     scam: ["scam", "scams", "fraud", "phishing", "scamwatch", "scam watch"],
     newsletter: ["newsletter", "subscribe", "signup", "sign up", "email list"],
     facebook: ["facebook", "fb", "group", "community"],

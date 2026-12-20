@@ -55,6 +55,11 @@ export const PAGES = [
     summary: "The $75,000 threshold, and who has to register before they reach it.",
   },
   {
+    path: "/guides/bookkeeping-basics-australia.html",
+    title: "Bookkeeping basics",
+    summary: "General information on what records an Australian business must keep, for how long, a simple weekly routine, and when a BAS agent or accountant may help. Not tax advice.",
+  },
+  {
     path: "/tools.html",
     title: "Recommended tools",
     summary: "Official registers and a few labelled tools, including affiliate links.",
