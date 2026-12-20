@@ -21,9 +21,13 @@
   align-items: flex-end;
   gap: 10px;
   pointer-events: none;
+  box-sizing: border-box;
+  max-width: 100vw;
 }
 
-#bec-chat-root * {
+#bec-chat-root *,
+#bec-chat-root *::before,
+#bec-chat-root *::after {
   box-sizing: border-box;
 }
 
@@ -33,7 +37,8 @@ body {
 
 #bec-chat-root button,
 #bec-chat-root a,
-#bec-chat-root input {
+#bec-chat-root input,
+#bec-chat-root textarea {
   pointer-events: auto;
 }
 
@@ -88,12 +93,15 @@ body {
   display: none;
   flex-direction: column;
   width: min(400px, calc(100vw - 24px));
+  max-width: 100%;
   max-height: min(640px, calc(100vh - 96px));
+  min-width: 0;
   background: #fff;
   border: 1px solid var(--bec-line);
   border-radius: var(--bec-radius);
   box-shadow: 0 18px 40px rgba(8, 58, 80, 0.22);
   overflow: hidden;
+  overflow-x: hidden;
 }
 
 #bec-chat-root.is-open .bec-panel {
@@ -111,6 +119,8 @@ body {
   padding: 12px 12px 12px 14px;
   background: linear-gradient(160deg, var(--bec-navy) 0%, var(--bec-navy-dark) 100%);
   color: #fff;
+  min-width: 0;
+  flex: none;
 }
 
 .bec-header .bec-avatar {
@@ -160,13 +170,18 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 0;
+  min-width: 0;
   flex: 1 1 auto;
+  overflow-x: hidden;
 }
 
 .bec-messages {
   flex: 1 1 auto;
   min-height: 140px;
+  min-width: 0;
   overflow: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
   padding: 14px;
   background: var(--bec-soft);
 }
@@ -179,6 +194,8 @@ body {
   background: #fff;
   border: 1px solid var(--bec-line);
   font-size: 0.94rem;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
 }
 
 .bec-msg:last-child {
@@ -226,6 +243,9 @@ body {
   gap: 6px;
   padding: 10px 12px 0;
   background: #fff;
+  min-width: 0;
+  max-width: 100%;
+  flex: none;
 }
 
 .bec-quick button {
@@ -239,6 +259,11 @@ body {
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
+  white-space: normal;
+  text-align: left;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
 }
 
 .bec-quick button:hover {
@@ -251,19 +276,28 @@ body {
   gap: 8px;
   padding: 10px 12px 8px;
   background: #fff;
+  min-width: 0;
+  max-width: 100%;
+  flex: none;
 }
 
-.bec-input {
+#bec-chat-root .bec-input,
+#bec-chat-root input.bec-input,
+#bec-chat-root textarea.bec-input {
   flex: 1 1 auto;
   min-width: 0;
+  width: auto;
+  max-width: 100%;
   margin: 0;
   padding: 10px 12px;
   border: 1px solid #c5d2db;
   border-radius: 10px;
   font: inherit;
-  font-size: 0.82rem;
+  font-size: 16px;
+  line-height: 1.35;
   color: inherit;
   background: #fff;
+  box-sizing: border-box;
 }
 
 .bec-send {
@@ -278,6 +312,7 @@ body {
   font-size: 0.92rem;
   cursor: pointer;
   flex: none;
+  max-width: 100%;
 }
 
 .bec-send:hover {
@@ -297,6 +332,11 @@ body {
   color: var(--bec-muted);
   font-size: 0.72rem;
   line-height: 1.4;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  flex: none;
 }
 
 .bec-disclaimer a {
@@ -315,9 +355,15 @@ body {
   border: 0;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 640px) {
   body {
     padding-bottom: 68px;
+  }
+
+  html.bec-chat-open,
+  body.bec-chat-open {
+    overflow: hidden;
+    overscroll-behavior: none;
   }
 
   #bec-chat-root {
@@ -325,6 +371,7 @@ body {
     bottom: max(8px, env(safe-area-inset-bottom));
     left: max(8px, env(safe-area-inset-left));
     align-items: stretch;
+    max-width: 100vw;
   }
 
   .bec-launcher {
@@ -340,9 +387,58 @@ body {
     height: 36px;
   }
 
-  .bec-panel {
+  #bec-chat-root.is-open {
+    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     width: 100%;
-    max-height: min(78vh, calc(100vh - 20px));
+    max-width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    gap: 0;
+    align-items: stretch;
+    overflow: hidden;
+  }
+
+  #bec-chat-root.is-open .bec-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    max-width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .bec-header {
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-left: max(14px, env(safe-area-inset-left));
+  }
+
+  .bec-messages {
+    min-height: 0;
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+  }
+
+  .bec-quick {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
   }
 
   .bec-quick button {
@@ -350,19 +446,28 @@ body {
   }
 
   .bec-form {
-    flex-direction: column;
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
   }
 
-  .bec-input {
-    font-size: 0.86rem;
+  #bec-chat-root .bec-input,
+  #bec-chat-root input.bec-input,
+  #bec-chat-root textarea.bec-input {
+    font-size: 16px;
     padding: 10px 12px;
-    width: 100%;
+    width: auto;
+    max-width: 100%;
   }
 
   .bec-send {
-    width: 100%;
     padding: 10px 12px;
     font-size: 0.92rem;
+  }
+
+  .bec-disclaimer {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
   }
 }
 
