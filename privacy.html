@@ -77,6 +77,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180.png">
+<link rel="stylesheet" href="/assets/bec-chat.css">
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="index.html"><picture><source type="image/svg+xml" srcset="/header-lockup_light-bg.svg"><img class="logo" src="/header-lockup_light-bg_h120.png" width="212" height="40" alt="Australian Business Startup"></picture></a><button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">☰</button><nav id="site-nav" aria-label="Main"><a href="index.html">Home</a><a href="guides/">Guides</a><a href="articles/">Articles</a><a href="tools.html">Tools</a><a href="scam-watch-summary.html">Scam Watch</a><a href="show.html">The Show</a><a href="5-in-25.html">5 in 25</a><a href="about.html">About</a><a href="/#signup">Sign up</a></nav></div></header>
@@ -84,7 +85,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <div class="wrap">
 
 <h1>Privacy policy</h1>
-<p class="updated">Last updated: 13 December 2026</p>
+<p class="updated">Last updated: 20 December 2026</p>
 
 <p>Australian Business Startup is run by Enviga Pty Ltd (ABN 43 115 695 568) ("we", "us"). We respect your privacy and handle personal information in line with the <em>Privacy Act 1988</em> (Cth) and the Australian Privacy Principles (APPs). This policy explains, in plain English, what we collect through australianbusinessstartup.com.au and our newsletter, and what we do with it.</p>
 
@@ -94,6 +95,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <p>If you book a single post on the advertising page, the form collects your name, email address, business name, the words for the post, and the dates you'd like. We use that to review the booking.</p>
 <p>If you apply to be a guest on 5 in 25, you use a Google Form linked from that page. It collects your name, email address and business name, where you are based (an Australian state or territory, or outside Australia), where the business is at (just starting, growing, established, or sold or exited), and a short story you would share. Please don't include sensitive information (such as health details) in your story. Phone number, and a website or social link, are optional. You also agree that Australian Business Startup (Enviga Pty Ltd) can contact you about being a guest. We use those answers to decide whether to invite you and to contact you about an interview. Google provides the guest application form and processes what you submit, which may be outside Australia. To ask about an application, or to ask us to delete it, email <a href="mailto:admin@australianbusinessstartup.com.au">admin@australianbusinessstartup.com.au</a>.</p>
 <p>When someone clicks a tracked advertising link (an address starting with go.australianbusinessstartup.com.au), we count the click so we can report link clicks to the advertiser. The count stores the link name, the date in Brisbane time, and whether it was a real click, a link-preview check, or a test. It does not store the person's name, email address or IP address. The count is kept for about 3 months.</p>
+<p>When you use the "Ask Bec" site-guide widget and type a question, the text of your question is sent to Cloudflare Workers AI to suggest relevant pages on this website. We don't ask for personal details in the widget and we don't store your questions or chat logs. Please don't enter personal, confidential or sensitive information into the widget.</p>
 <p>We don't ask for sensitive information, and we don't collect payment details through this website. You pay on PayPal.</p>
 
 <h2>Why we collect it and how we use it</h2>
@@ -114,6 +116,7 @@ nav[aria-label="Main"] a{white-space:nowrap}
 <p>Sign-up forms on this website use <strong>Cloudflare Turnstile</strong> for bot protection. Turnstile is provided by Cloudflare, Inc. It checks that a person, rather than an automated script, is submitting the form. We use it only for that check, and it runs before we pass your details to Sender.net.</p>
 <p>When a sign-up is accepted, Enviga Pty Ltd stores a timestamped signup consent record in <strong>Cloudflare D1</strong> (a database hosted by Cloudflare). The record includes your name, your email address, the form, the page URL, your IP address, and the wording version you were shown. We keep it so we can show consent under the <em>Spam Act 2003</em> (Cth) and meet our email provider's compliance requirements. We don't sell that record, and we don't use it to advertise to anyone else.</p>
 <p>Cloudflare, Inc. is based in the United States and may process or store that information outside Australia.</p>
+<p>The "Ask Bec" site-guide widget uses Cloudflare Workers AI, provided by Cloudflare, Inc., to match typed questions to pages on this website. We don't store chat logs from the widget, and we only pass the question you type to return relevant site links.</p>
 <p>When you enter your email on our sign-up form, only the domain part (the part after the @, such as gmail.com) is checked, to make sure it can receive email. Your browser checks that domain with Google's public DNS service, and our sign-up server checks the same domain with Cloudflare's DNS service. Your full email address is not sent to Google or to Cloudflare for this check.</p>
 <p>FormSubmit (formsubmit.co) passes the advertising booking form to us by email. That lets this website send the form without a server of its own. We don't ask FormSubmit to use those details for anything else. Its privacy information doesn't say where it is based, so we treat that as outside Australia.</p>
 <p>We may also disclose information if the law requires it.</p>
@@ -165,5 +168,6 @@ Post: Enviga Pty Ltd, PO Box 58, Burleigh Heads QLD 4220, Australia</p>
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "12413b87dc324d2ca47f01b16274190a"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/assets/bec-chat.js" defer></script>
 </body>
 </html>
