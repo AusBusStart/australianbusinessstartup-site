@@ -1,0 +1,34 @@
+name = "abs-bec-chat"
+main = "worker.mjs"
+compatibility_date = "2026-12-20"
+workers_dev = false
+
+# Custom domain for the Ask Bec chat API. Deploy only after James approves.
+[[routes]]
+pattern = "chat.australianbusinessstartup.com.au"
+custom_domain = true
+
+[ai]
+binding = "AI"
+
+# Per-IP limit to protect the free daily Workers AI quota.
+# namespace_id must be unique in the Cloudflare account.
+[[ratelimits]]
+name = "CHAT_RATE_LIMITER"
+namespace_id = "3101"
+
+  [ratelimits.simple]
+  limit = 8
+  period = 60
+
+[observability]
+enabled = true
+
+  [observability.logs]
+  enabled = true
+  invocation_logs = true
+  head_sampling_rate = 1
+
+  [observability.traces]
+  enabled = true
+  head_sampling_rate = 0.05

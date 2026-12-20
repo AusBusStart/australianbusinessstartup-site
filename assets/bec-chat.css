@@ -1,0 +1,374 @@
+/* Ask Bec site-guide widget. Matches the ABS navy / gold palette. */
+#bec-chat-root {
+  --bec-navy: #0b4f6c;
+  --bec-navy-dark: #083a50;
+  --bec-gold: #f2a541;
+  --bec-ink: #1d2731;
+  --bec-muted: #55636f;
+  --bec-soft: #f4f7f9;
+  --bec-line: #dfe6eb;
+  --bec-radius: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--bec-ink);
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+#bec-chat-root * {
+  box-sizing: border-box;
+}
+
+body {
+  padding-bottom: 76px;
+}
+
+#bec-chat-root button,
+#bec-chat-root a,
+#bec-chat-root input {
+  pointer-events: auto;
+}
+
+.bec-launcher {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 14px 6px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bec-navy);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(8, 58, 80, 0.28);
+}
+
+.bec-launcher:hover {
+  background: var(--bec-navy-dark);
+}
+
+.bec-launcher:focus-visible,
+.bec-close:focus-visible,
+.bec-send:focus-visible,
+.bec-quick button:focus-visible,
+.bec-input:focus-visible {
+  outline: 3px solid #cfe3ee;
+  outline-offset: 2px;
+}
+
+.bec-avatar {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e23b8a;
+  flex: none;
+}
+
+.bec-launcher .bec-avatar {
+  width: 40px;
+  height: 40px;
+}
+
+.bec-panel {
+  pointer-events: auto;
+  display: none;
+  flex-direction: column;
+  width: min(400px, calc(100vw - 24px));
+  max-height: min(640px, calc(100vh - 96px));
+  background: #fff;
+  border: 1px solid var(--bec-line);
+  border-radius: var(--bec-radius);
+  box-shadow: 0 18px 40px rgba(8, 58, 80, 0.22);
+  overflow: hidden;
+}
+
+#bec-chat-root.is-open .bec-panel {
+  display: flex;
+}
+
+#bec-chat-root.is-open .bec-launcher {
+  display: none;
+}
+
+.bec-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px 12px 14px;
+  background: linear-gradient(160deg, var(--bec-navy) 0%, var(--bec-navy-dark) 100%);
+  color: #fff;
+}
+
+.bec-header .bec-avatar {
+  width: 42px;
+  height: 42px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+.bec-heading {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.bec-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.bec-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: #dbe8ef;
+}
+
+.bec-close {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  flex: none;
+}
+
+.bec-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.bec-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.bec-messages {
+  flex: 1 1 auto;
+  min-height: 140px;
+  overflow: auto;
+  padding: 14px;
+  background: var(--bec-soft);
+}
+
+.bec-msg {
+  max-width: 100%;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--bec-line);
+  font-size: 0.94rem;
+}
+
+.bec-msg:last-child {
+  margin-bottom: 0;
+}
+
+.bec-msg.bec-user {
+  margin-left: 28px;
+  background: #e6f0f5;
+  border-color: #c5d8e3;
+}
+
+.bec-msg p {
+  margin: 0;
+}
+
+.bec-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bec-links a {
+  display: block;
+  padding: 9px 11px;
+  border: 1px solid var(--bec-line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--bec-navy);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.bec-links a:hover {
+  border-color: var(--bec-navy);
+}
+
+.bec-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px 0;
+  background: #fff;
+}
+
+.bec-quick button {
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--bec-line);
+  border-radius: 999px;
+  background: var(--bec-soft);
+  color: var(--bec-navy-dark);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bec-quick button:hover {
+  border-color: var(--bec-navy);
+  background: #e6f0f5;
+}
+
+.bec-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 8px;
+  background: #fff;
+}
+
+.bec-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #c5d2db;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.82rem;
+  color: inherit;
+  background: #fff;
+}
+
+.bec-send {
+  margin: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--bec-gold);
+  color: var(--bec-ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  flex: none;
+}
+
+.bec-send:hover {
+  filter: brightness(1.05);
+}
+
+.bec-send:disabled,
+.bec-input:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.bec-disclaimer {
+  margin: 0;
+  padding: 0 12px 12px;
+  background: #fff;
+  color: var(--bec-muted);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.bec-disclaimer a {
+  color: var(--bec-navy);
+}
+
+.bec-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 520px) {
+  body {
+    padding-bottom: 68px;
+  }
+
+  #bec-chat-root {
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: max(8px, env(safe-area-inset-left));
+    align-items: stretch;
+  }
+
+  .bec-launcher {
+    align-self: flex-end;
+    padding: 4px 10px 4px 4px;
+    font-size: 0.82rem;
+    gap: 6px;
+  }
+
+  .bec-launcher .bec-avatar,
+  .bec-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .bec-panel {
+    width: 100%;
+    max-height: min(78vh, calc(100vh - 20px));
+  }
+
+  .bec-quick button {
+    font-size: 0.76rem;
+  }
+
+  .bec-form {
+    flex-direction: column;
+  }
+
+  .bec-input {
+    font-size: 0.86rem;
+    padding: 10px 12px;
+    width: 100%;
+  }
+
+  .bec-send {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 0.92rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bec-launcher,
+  .bec-panel {
+    transition: none;
+  }
+}
