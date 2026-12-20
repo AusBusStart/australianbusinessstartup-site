@@ -87,7 +87,7 @@ body {
   pointer-events: auto;
   display: none;
   flex-direction: column;
-  width: min(380px, calc(100vw - 24px));
+  width: min(400px, calc(100vw - 24px));
   max-height: min(640px, calc(100vh - 96px));
   background: #fff;
   border: 1px solid var(--bec-line);
@@ -261,14 +261,14 @@ body {
   border: 1px solid #c5d2db;
   border-radius: 10px;
   font: inherit;
-  font-size: 0.92rem;
+  font-size: 0.82rem;
   color: inherit;
   background: #fff;
 }
 
 .bec-send {
   margin: 0;
-  padding: 10px 14px;
+  padding: 10px 12px;
   border: 0;
   border-radius: 10px;
   background: var(--bec-gold);
@@ -347,6 +347,22 @@ body {
 
   .bec-quick button {
     font-size: 0.76rem;
+  }
+
+  .bec-form {
+    flex-direction: column;
+  }
+
+  .bec-input {
+    font-size: 0.86rem;
+    padding: 10px 12px;
+    width: 100%;
+  }
+
+  .bec-send {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 0.92rem;
   }
 }
 
