@@ -27,6 +27,10 @@
   box-sizing: border-box;
 }
 
+body {
+  padding-bottom: 76px;
+}
+
 #bec-chat-root button,
 #bec-chat-root a,
 #bec-chat-root input {
@@ -312,17 +316,22 @@
 }
 
 @media (max-width: 520px) {
+  body {
+    padding-bottom: 68px;
+  }
+
   #bec-chat-root {
-    right: max(10px, env(safe-area-inset-right));
-    bottom: max(10px, env(safe-area-inset-bottom));
-    left: max(10px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: max(8px, env(safe-area-inset-left));
     align-items: stretch;
   }
 
   .bec-launcher {
     align-self: flex-end;
-    padding: 5px 12px 5px 5px;
-    font-size: 0.9rem;
+    padding: 4px 10px 4px 4px;
+    font-size: 0.82rem;
+    gap: 6px;
   }
 
   .bec-launcher .bec-avatar,

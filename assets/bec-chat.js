@@ -106,8 +106,16 @@
       .trim();
   }
 
+  var STOP = {
+    a: 1, an: 1, the: 1, and: 1, or: 1, to: 1, of: 1, in: 1, on: 1, for: 1,
+    how: 1, do: 1, i: 1, my: 1, me: 1, is: 1, it: 1, what: 1, where: 1,
+    can: 1, with: 1, from: 1, this: 1, that: 1, please: 1, about: 1
+  };
+
   function tokens(text) {
-    return normalise(text).split(/\s+/).filter(Boolean);
+    return normalise(text).split(/\s+/).filter(function (t) {
+      return t && !STOP[t];
+    });
   }
 
   function expandQuery(query) {
@@ -127,7 +135,7 @@
 
   function scorePage(page, query) {
     var hay = normalise(page.title + " " + page.summary + " " + page.keywords + " " + page.path);
-    var qTokens = tokens(expandQuery(query));
+    var qTokens = tokens(query).concat(tokens(expandQuery(query)));
     if (!qTokens.length) return 0;
     var score = 0;
     var seen = {};
