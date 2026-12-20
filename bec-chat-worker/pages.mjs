@@ -35,6 +35,11 @@ export const PAGES = [
     summary: "When ASIC says you need a business name, and the published fee.",
   },
   {
+    path: "/guides/trade-marks-australia.html",
+    title: "Trade marks in Australia",
+    summary: "General information on trade marks, how they differ from a business name or domain, IP Australia fees, and unofficial invoices. This page does not say whether a name is available or whether it infringes.",
+  },
+  {
     path: "/guides/sole-trader-partnership-or-company.html",
     title: "Sole trader, partnership or company",
     summary: "A plain comparison of the three common structures.",
