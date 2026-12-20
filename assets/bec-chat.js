@@ -294,6 +294,59 @@
     var send = root.querySelector(".bec-send");
     var lastFocus = null;
     var busy = false;
+    var mobileMq = window.matchMedia ? window.matchMedia("(max-width: 640px)") : null;
+    var viewportBound = false;
+
+    function isMobileChat() {
+      if (mobileMq) return mobileMq.matches;
+      return window.innerWidth <= 640;
+    }
+
+    function resetPanelViewport() {
+      panel.style.top = "";
+      panel.style.height = "";
+      panel.style.maxHeight = "";
+      panel.style.bottom = "";
+    }
+
+    function syncVisualViewport() {
+      var open = root.classList.contains("is-open");
+      setScrollLock(open);
+      if (!open || !isMobileChat()) {
+        resetPanelViewport();
+        return;
+      }
+      var vv = window.visualViewport;
+      if (!vv) {
+        resetPanelViewport();
+        return;
+      }
+      panel.style.top = vv.offsetTop + "px";
+      panel.style.height = vv.height + "px";
+      panel.style.maxHeight = vv.height + "px";
+      panel.style.bottom = "auto";
+    }
+
+    function setScrollLock(on) {
+      var lock = !!on && isMobileChat();
+      document.documentElement.classList.toggle("bec-chat-open", lock);
+      document.body.classList.toggle("bec-chat-open", lock);
+    }
+
+    function bindViewportListeners() {
+      if (viewportBound) return;
+      viewportBound = true;
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", syncVisualViewport);
+        window.visualViewport.addEventListener("scroll", syncVisualViewport);
+      }
+      window.addEventListener("resize", syncVisualViewport);
+      window.addEventListener("orientationchange", syncVisualViewport);
+      if (mobileMq) {
+        if (mobileMq.addEventListener) mobileMq.addEventListener("change", syncVisualViewport);
+        else if (mobileMq.addListener) mobileMq.addListener(syncVisualViewport);
+      }
+    }
 
     QUICK.forEach(function (item) {
       var btn = document.createElement("button");
@@ -330,11 +383,19 @@
         if (!messages.childNodes.length) {
           addBec("G'day, I'm Bec. Tap a quick button, or type what you're looking for on the site.");
         }
+        bindViewportListeners();
+        setScrollLock(true);
+        syncVisualViewport();
         input.focus();
-      } else if (lastFocus && lastFocus.focus) {
-        lastFocus.focus();
+        syncVisualViewport();
       } else {
-        launcher.focus();
+        setScrollLock(false);
+        resetPanelViewport();
+        if (lastFocus && lastFocus.focus) {
+          lastFocus.focus();
+        } else {
+          launcher.focus();
+        }
       }
     }
 
