@@ -17,7 +17,8 @@
   var PAGES = [
     { path: "/", title: "Home", summary: "Start-a-business guides, the newsletter, and the free Scam Watch offer.", keywords: "home start business australia founder newsletter community" },
     { path: "/#signup", title: "Newsletter and free Scam Watch guide", summary: "Sign up for the newsletter and we will send the free Scam Watch guide.", keywords: "newsletter signup sign up subscribe email scam watch guide free guide" },
-    { path: "/guides/", title: "Startup guides", summary: "Practical Australian guides for ABN, business name, trade marks, structure, GST, bookkeeping and grants.", keywords: "guides startup start-up how to start trade mark trademark bookkeeping" },
+    { path: "/guides/", title: "Startup guides", summary: "Practical Australian guides for idea viability, ABN, business name, trade marks, structure, GST, bookkeeping and grants.", keywords: "guides startup start-up how to start trade mark trademark bookkeeping viable idea" },
+    { path: "/guides/is-my-business-idea-viable.html", title: "Is my business idea viable?", summary: "A short check before you register: business.gov.au's three questions, talking to customers, a small test sale and a rough break-even. General information, not advice.", keywords: "viable viability business idea feasibility market research customers test sale break-even validate" },
     { path: "/guides/how-to-start-a-business-in-australia.html", title: "How to start a business in Australia", summary: "The usual order, from structure and an ABN through to tax, licences and records.", keywords: "start a business starting business steps licences insurance records hobby" },
     { path: "/guides/how-to-apply-for-an-abn.html", title: "How to apply for an ABN", summary: "Who can get an ABN, how to apply for free, and why there is no renewal fee.", keywords: "abn australian business number apply register renewal expire invoice abr" },
     { path: "/guides/register-a-business-name.html", title: "Register a business name", summary: "When ASIC says you need a name, and what the current fee is.", keywords: "business name asic register trading name renewal fake invoice" },
@@ -53,6 +54,7 @@
     grant: ["grant", "grants", "funding"],
     name: ["business name", "trading name", "asic"],
     trademark: ["trade mark", "trademark", "brand protection", "ip australia", "tm headstart", "logo protection"],
+    viable: ["viable", "viability", "business idea", "feasibility", "break-even", "break even", "test sale", "market research"],
     structure: ["sole trader", "partnership", "company", "pty", "structure"],
     christmas: ["christmas", "shutdown", "holiday", "new year"],
     gift: ["gift card", "gift cards", "boss"],
