@@ -65,6 +65,16 @@ export const PAGES = [
     summary: "General information on what records an Australian business must keep, for how long, a simple weekly routine, and when a BAS agent or accountant may help. Not tax advice.",
   },
   {
+    path: "/guides/business-licences-and-permits-australia.html",
+    title: "Business licences and permits in Australia",
+    summary: "General information on finding licences and permits: start with ABLIS, then check council, state and federal rules. This page does not say which licence a particular business needs.",
+  },
+  {
+    path: "/guides/business-insurance-australia.html",
+    title: "Business insurance in Australia",
+    summary: "General information on insurance the law may require, cover that leases and councils often ask for, and how to check a policy. Not insurance advice.",
+  },
+  {
     path: "/tools.html",
     title: "Recommended tools",
     summary: "Official registers and a few labelled tools, including affiliate links.",
