@@ -128,6 +128,8 @@ test("allowlist accepts every verified site path and the Facebook group", () => 
   assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/is-my-business-idea-viable.html"), true);
   assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/trade-marks-australia.html"), true);
   assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/bookkeeping-basics-australia.html"), true);
+  assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/business-licences-and-permits-australia.html"), true);
+  assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/business-insurance-australia.html"), true);
   assert.equal(isAllowedUrl("/privacy.html"), true);
   assert.equal(isAllowedUrl("https://www.facebook.com/groups/AusBusStart"), true);
   assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/made-up.html"), false);
