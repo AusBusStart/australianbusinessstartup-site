@@ -125,6 +125,7 @@ test("AI failure returns 502 so the browser can fall back", async () => {
 
 test("allowlist accepts every verified site path and the Facebook group", () => {
   assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/"), true);
+  assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/is-my-business-idea-viable.html"), true);
   assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/trade-marks-australia.html"), true);
   assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/bookkeeping-basics-australia.html"), true);
   assert.equal(isAllowedUrl("/privacy.html"), true);

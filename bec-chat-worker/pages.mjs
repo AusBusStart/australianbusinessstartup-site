@@ -20,6 +20,11 @@ export const PAGES = [
     summary: "Index of the practical Australian start-up guides.",
   },
   {
+    path: "/guides/is-my-business-idea-viable.html",
+    title: "Is my business idea viable?",
+    summary: "A short check before you register: the three official questions, talking to potential customers, a small test sale and a rough break-even. General information, not advice.",
+  },
+  {
     path: "/guides/how-to-start-a-business-in-australia.html",
     title: "How to start a business in Australia",
     summary: "The usual order of steps, from structure and ABN to tax, licences and records.",
