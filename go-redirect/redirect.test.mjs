@@ -257,6 +257,13 @@ test("handbook go-links keep their destinations, and the newsletter link keeps e
   const url = new URL(location);
   assert.equal(url.searchParams.get("utm_medium"), "email");
   assert.notEqual(url.searchParams.get("utm_medium"), "facebook_group");
+
+  const group = await go("/handbook-group", { deps: depsFor() });
+  assert.equal(group.response.status, 302);
+  assert.equal(
+    group.response.headers.get("location"),
+    "https://www.facebook.com/groups/AusBusStart?utm_source=abs&utm_medium=facebook_group&utm_campaign=handbook-group"
+  );
 });
 
 test("preview bots are redirected to the same place and are not counted as clicks", async () => {
