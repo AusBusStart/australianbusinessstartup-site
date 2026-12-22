@@ -1,4 +1,4 @@
-import { catalogForPrompt, FACEBOOK_GROUP, sanitizeLinks, SITE_ORIGIN } from "./pages.mjs";
+import { catalogForPrompt, FACEBOOK_GROUP, matchPages, sanitizeLinks, SITE_ORIGIN } from "./pages.mjs";
 
 const ALLOWED_ORIGINS = new Set([
   "https://australianbusinessstartup.com.au",
@@ -18,8 +18,12 @@ Your only job is to help visitors find pages on this website.
 
 Rules:
 - Reply with JSON only, matching {"reply":"string","links":[{"title":"string","url":"string"}],"topic_note":"string or null"}.
-- Keep reply to 1 or 2 neutral sentences. Australian English.
+- Keep reply to 1 to 3 short, neutral sentences (about 60 words at most). Australian English.
 - Only recommend URLs from this verified list. Never invent URLs, prices, fees or dates.
+- Answer only from the page summaries below. When a summary contains the exact detail asked about (for example an advertising package, its price, what it includes, or a term of the advertising terms), state it in the summary's own words and link that page. If the summary does not cover the detail, say the page has the details and link it. Do not add facts that are not in the summaries.
+- For a question about a specific advertising package (sponsored post, pinned post, job post, Member Spotlight, sponsored website article, Boosted article, monthly sponsorship), the reply must give that package's price (inc GST) and what it includes, taken from the Advertise with us summary, then link that page. Do not just tell the visitor to read the page.
+- Always include the 1 to 3 most relevant page links (up to 4 if the question spans topics), for example both the licences and permits guide and the business insurance guide when asked about both. Prefer a specific guide over the guides index. Questions about advertising, sponsored posts, pinned posts, job posts, prices or packages go to the Advertise with us page; questions about its conditions, refunds or labelling also go to Advertising Terms.
+- A "Likely best matches" system note may follow the verified pages. It comes from keyword search: use it as a hint, but only link a page if it really fits the question.
 - Never give legal, tax, business-structure, financial, or insurance advice. Point to the relevant guide and say the pages are general information only.
 - If the visitor asks for advice, do not answer the advice question. Direct them to the closest guide pages.
 - If nothing matches, suggest the guides index, Scam Watch summary, and the Facebook group ${FACEBOOK_GROUP}.
@@ -249,13 +253,20 @@ export async function handleChat(request, env, ctx) {
     return json({ error: "rate_limited" }, 429, origin);
   }
 
+  const matches = matchPages(question, 3);
+  const hintMessage = matches.length
+    ? "Likely best matches for this question (keyword search):\n" +
+      matches.map((m) => `- ${m.page.title}: ${SITE_ORIGIN}${m.page.path}`).join("\n")
+    : "";
+
   try {
     const result = await env.AI.run(MODEL, {
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
+        ...(hintMessage ? [{ role: "system", content: hintMessage }] : []),
         { role: "user", content: question },
       ],
-      max_tokens: 320,
+      max_tokens: 400,
       temperature: 0.2,
       response_format: {
         type: "json_schema",
@@ -282,8 +293,12 @@ export async function handleChat(request, env, ctx) {
     });
 
     const parsed = parseModelPayload(result);
-    const reply = parsed && typeof parsed.reply === "string" ? parsed.reply.trim().slice(0, 400) : "";
-    const links = sanitizeLinks(parsed && parsed.links);
+    const reply = parsed && typeof parsed.reply === "string" ? parsed.reply.trim().slice(0, 500) : "";
+    let links = sanitizeLinks(parsed && parsed.links);
+    if (!links.length && matches.length && matches[0].score >= 6) {
+      // Safety net: the model gave no valid link, so offer the best keyword match from the verified list.
+      links = sanitizeLinks(matches.slice(0, 2).map((m) => ({ title: m.page.title, url: m.page.path })));
+    }
     if (!reply) {
       return json({ error: "ai_unavailable" }, 502, origin);
     }
