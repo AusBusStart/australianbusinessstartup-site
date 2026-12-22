@@ -25,7 +25,7 @@ test("each form posts to its own Sender form", () => {
   assert.equal(FORMS["christmas-checklist"].subscribeUrl, "https://stats.sender.net/forms/erkQzp/subscribe");
   assert.equal(FORMS["handbook"].senderFormId, "bk584X");
   assert.equal(FORMS["handbook"].subscribeUrl, "https://stats.sender.net/forms/bk584X/subscribe");
-  assert.equal(FORMS["handbook"].requireFirstName, false);
+  assert.equal(FORMS["handbook"].requireFirstName, true);
   assert.equal(FORMS["handbook"].state, true);
   assert.notEqual(FORMS["scam-watch"].subscribeUrl, FORMS["christmas-checklist"].subscribeUrl);
   assert.notEqual(FORMS["handbook"].subscribeUrl, FORMS["christmas-checklist"].subscribeUrl);
@@ -62,17 +62,25 @@ test("the checklist form does not send a state, and a blank first name is allowe
   assert.equal(built.body.url.includes("utm_campaign=christmas_checklist"), true);
 });
 
-test("the handbook form sends a valid state, and a blank first name is allowed", () => {
+test("the handbook form sends a valid state, and a blank first name is rejected", () => {
   const built = buildSignupPayload(
     "handbook",
-    { email: "ada@example.com", firstname: "  ", state: "QLD" },
+    { email: "ada@example.com", firstname: "Ada", state: "QLD" },
     "https://australianbusinessstartup.com.au/handbook.html?utm_source=newsletter&utm_medium=email&utm_campaign=handbook-newsletter"
   );
   assert.equal(built.error, undefined);
-  assert.equal(built.body.firstname, undefined);
+  assert.equal(built.body.firstname, "Ada");
   assert.equal(built.body["{{state}}"], "QLD");
   assert.equal("state" in built.body, false);
   assert.equal(built.body.url.includes("utm_campaign=handbook-newsletter"), true);
+
+  const blank = buildSignupPayload(
+    "handbook",
+    { email: "ada@example.com", firstname: "  ", state: "QLD" },
+    "https://australianbusinessstartup.com.au/handbook.html"
+  );
+  assert.equal(blank.error, "Enter your first name.");
+  assert.equal(blank.status, 400);
 });
 
 test("the handbook form allows a blank state", () => {
@@ -110,6 +118,11 @@ test("Scam Watch requires a first name and a real email", () => {
   assert.equal(buildSignupPayload("scam-watch", { email: "ada@example.com", firstname: "" }, "").error, "Enter your first name.");
   assert.equal(buildSignupPayload("scam-watch", { email: "not-an-email", firstname: "Ada" }, "").error, "Enter a valid email address.");
   assert.equal(buildSignupPayload("nope", { email: "ada@example.com", firstname: "Ada" }, "").error, "That form is not available.");
+});
+
+test("the handbook form requires a first name", () => {
+  assert.equal(buildSignupPayload("handbook", { email: "ada@example.com", firstname: "" }, "").error, "Enter your first name.");
+  assert.equal(buildSignupPayload("handbook", { email: "ada@example.com", firstname: "  " }, "").status, 400);
 });
 
 test("a honeypot submission is accepted and is not sent to Sender", async () => {
@@ -217,7 +230,7 @@ test("a handbook sign-up is posted to the handbook Sender form", async () => {
 test("a handbook sign-up with a blank state is posted without a state field", async () => {
   const seen = [];
   const response = await handleSignup(
-    post("form=handbook&email=ada@example.com&firstname=&state="),
+    post("form=handbook&email=ada@example.com&firstname=Ada&state="),
     {
       fetch(url, init) {
         seen.push({ url, body: JSON.parse(init.body) });
@@ -228,8 +241,26 @@ test("a handbook sign-up with a blank state is posted without a state field", as
   assert.equal(response.status, 200);
   assert.equal(seen.length, 1);
   assert.equal(seen[0].url, "https://stats.sender.net/forms/bk584X/subscribe");
-  assert.equal(seen[0].body.firstname, undefined);
+  assert.equal(seen[0].body.firstname, "Ada");
   assert.equal(seen[0].body["{{state}}"], undefined);
+});
+
+test("a handbook sign-up with a blank first name is rejected before Sender is called", async () => {
+  let called = false;
+  const response = await handleSignup(
+    post("form=handbook&email=ada@example.com&firstname=&state=QLD"),
+    {
+      fetch() {
+        called = true;
+        throw new Error("Sender should not be called");
+      },
+    }
+  );
+  assert.equal(called, false);
+  assert.equal(response.status, 400);
+  const body = await response.json();
+  assert.equal(body.success, false);
+  assert.equal(body.message, "Enter your first name.");
 });
 
 test("a handbook sign-up with an invalid state is rejected before Sender is called", async () => {
@@ -399,8 +430,9 @@ test("the pages no longer load Sender's embed, and the consent lines are the sho
   assert.match(handbook, /<label for="signup-state">State \(or choose Prefer not to say\)<\/label>/);
   assert.match(handbook, /<select id="signup-state" name="state">/);
   assert.equal(handbook.includes('id="signup-state" name="state" required'), false);
-  assert.match(handbook, /First name \(optional\)/);
-  assert.equal(/handbook-signup-name"[^>]*required/.test(handbook), false);
+  assert.match(handbook, /<label for="handbook-signup-name">First name<\/label>/);
+  assert.equal(handbook.includes("First name (optional)"), false);
+  assert.match(handbook, /id="handbook-signup-name"[^>]*required/);
   assert.equal(/\bfree book\b/i.test(handbook), false);
   assert.equal(/\be-?book\b/i.test(handbook), false);
   assert.equal(home.includes("Sender.net"), false);

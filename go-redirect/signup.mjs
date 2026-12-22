@@ -37,7 +37,7 @@ export const FORMS = {
   "handbook": {
     senderFormId: "bk584X",
     subscribeUrl: "https://stats.sender.net/forms/bk584X/subscribe",
-    requireFirstName: false,
+    requireFirstName: true,
     state: true,
     success: "You're subscribed! Your Complete Starter Guides Handbook is on its way to your inbox.",
   },
