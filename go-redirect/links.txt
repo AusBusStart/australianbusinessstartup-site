@@ -83,3 +83,5 @@ guide-boss-gift-card-scam https://australianbusinessstartup.com.au/gift-card-sca
 yamate https://yamate.au/ active
 january-series https://australianbusinessstartup.com.au/#signup active
 elevaterise-book https://elevaterise.com.au/free-book active
+# ABS website link, YouTube video descriptions
+youtube https://australianbusinessstartup.com.au/?utm_source=youtube&utm_medium=video_description&utm_campaign=youtube active
