@@ -1,4 +1,7 @@
-/** Verified public pages and sections on australianbusinessstartup.com.au. */
+/** Verified public pages and sections on australianbusinessstartup.com.au.
+ *  Every live URL in https://australianbusinessstartup.com.au/sitemap.xml is listed here, plus the
+ *  newsletter sign-up anchor. Summaries were written from the live pages on 22 Dec 2026.
+ *  "keywords" are used only for matching a visitor's question to pages (not shown to visitors). */
 
 export const SITE_ORIGIN = "https://australianbusinessstartup.com.au";
 export const FACEBOOK_GROUP = "https://www.facebook.com/groups/AusBusStart";
@@ -7,132 +10,164 @@ export const PAGES = [
   {
     path: "/",
     title: "Home",
-    summary: "Start-a-business guides, the newsletter, and the free Scam Watch offer.",
+    summary: "Home page: free Australian start-a-business guides, a plain-English newsletter, The Australian Business Startup Show (weekly video with AI-generated cartoon hosts), and the free Scam Watch guide emailed when you sign up. The community began as a Facebook group in December 2015.",
+    keywords: ["home page", "homepage", "what is this site", "who are you", "what do you offer", "newsletter", "sign up", "subscribe"],
   },
   {
     path: "/#signup",
     title: "Newsletter and free Scam Watch guide",
-    summary: "Sign up for the newsletter and the free Scam Watch guide.",
+    summary: "Sign up for the free newsletter (short, practical Australian tips by email) and get the full Scam Watch guide emailed to you. Unsubscribe any time.",
+    keywords: ["newsletter", "sign up", "signup", "subscribe", "email list", "free guide", "scam watch guide", "unsubscribe"],
   },
   {
     path: "/guides/",
     title: "Startup guides",
-    summary: "Index of the practical Australian start-up guides.",
+    summary: "Index of the twelve practical Australian start-up guides: business idea viability, how to start, ABN, business name, trade marks, structure, grants, GST, bookkeeping, licences and permits, insurance, and marketing.",
+    keywords: ["guides", "all guides", "list of guides", "start up guides", "startup guides", "where do i start", "getting started"],
   },
   {
     path: "/guides/is-my-business-idea-viable.html",
     title: "Is my business idea viable?",
-    summary: "A short check before you register: the three official questions, talking to potential customers, a small test sale and a rough break-even. General information, not advice.",
+    summary: "A short check before you register anything: the three official questions (is there a need, how hard to develop, is it financially viable), talking to potential customers, a small test sale, a rough break-even with made-up example figures, and go, pivot or stop. Covers whether you need a full business plan first and where to get free help. General information, not advice.",
+    keywords: ["viable", "viability", "business idea", "validate", "test my idea", "idea", "break even", "break-even", "business plan", "test sale", "customer conversations", "should i start a business"],
   },
   {
     path: "/guides/how-to-start-a-business-in-australia.html",
     title: "How to start a business in Australia",
-    summary: "The usual order of steps, from structure and ABN to tax, licences and records.",
+    summary: "The usual order of decisions (there is no single form): are you ready, structure, ABN, business name, tax, GST and a bank account, licences and insurance, records and hiring, plus where to get free help. Links to the government pages each rule comes from.",
+    keywords: ["start a business", "starting a business", "how to start", "steps to start", "set up a business", "setting up", "checklist to start", "new business", "begin"],
   },
   {
     path: "/guides/how-to-apply-for-an-abn.html",
     title: "How to apply for an ABN",
-    summary: "Who can get an ABN, how to apply for free, and why there is no renewal fee.",
+    summary: "What an Australian Business Number is, who is entitled to one, that applying is free, what you need before you apply, where to apply (Australian Business Register), what happens next, and why an ABN does not expire or need a renewal invoice. Also covers whether an ABN replaces a tax file number and updating your details.",
+    keywords: ["abn", "australian business number", "apply for an abn", "abn renewal", "abn expire", "abn free", "abn cost", "tax file number", "tfn", "abr"],
   },
   {
     path: "/guides/register-a-business-name.html",
     title: "Register a business name",
-    summary: "When ASIC says you need a business name, and the published fee.",
+    summary: "What a business name is, when ASIC says you must register one, how to check a name is available, the current fee and how to register, what to do afterwards, and how renewals and fake renewal invoices work. A business name is not a company or a trade mark and gives no exclusive rights.",
+    keywords: ["business name", "register a name", "trading name", "asic", "name available", "business name fee", "business name cost", "business name renewal", "fictitious name"],
   },
   {
     path: "/guides/trade-marks-australia.html",
     title: "Trade marks in Australia",
-    summary: "General information on trade marks, how they differ from a business name or domain, IP Australia fees, and unofficial invoices. This page does not say whether a name is available or whether it infringes.",
+    summary: "General information on trade marks: how they differ from a business name, company name or domain, how to search a name before paying for branding, classes of goods and services, how to apply and what IP Australia charges, timeframes, renewals, when you can use the TM and R symbols, and unofficial invoices and letters. It does not say whether a name is available or infringes.",
+    keywords: ["trade mark", "trademark", "trade marks", "trademarking", "brand name", "logo protection", "ip australia", "register a brand", "protect my name", "tm symbol", "registered symbol", "class of goods"],
   },
   {
     path: "/guides/sole-trader-partnership-or-company.html",
     title: "Sole trader, partnership or company",
-    summary: "A plain comparison of the three common structures.",
+    summary: "A plain comparison of the three structures people ask about first: what a sole trader, partnership and company each are, how tax, liability and registration costs compare, and whether you can change structure later. Mentions a trust briefly. General information, not advice on which structure to choose.",
+    keywords: ["sole trader", "partnership", "company", "pty ltd", "structure", "business structure", "trust", "limited liability", "incorporate", "register a company", "which structure"],
   },
   {
     path: "/guides/small-business-grants-australia.html",
     title: "Small business grants and support",
-    summary: "Where to look for free grant information, and how to spot a grant scam.",
+    summary: "What a small business grant is and is not (most new businesses will not get one for start-up costs), where to look for grants for free, other free support, how to spot a grant scam (paying for lists, 'already approved'), and what to check before applying.",
+    keywords: ["grant", "grants", "government funding", "funding", "free money", "grant scam", "financial support", "assistance", "business.gov.au"],
   },
   {
     path: "/guides/gst-registration-basics.html",
     title: "GST registration basics",
-    summary: "The $75,000 threshold, and who has to register before they reach it.",
+    summary: "What GST is (10% on most goods and services), the $75,000 registration threshold and how turnover is worked out, who must register even with low turnover, how to register, what changes once registered, and what to do if unsure. Based on ATO rules checked in October 2026.",
+    keywords: ["gst", "goods and services tax", "gst threshold", "75000", "75,000", "register for gst", "gst registration", "turnover", "bas", "gst rate", "10%"],
   },
   {
     path: "/guides/bookkeeping-basics-australia.html",
     title: "Bookkeeping basics",
-    summary: "General information on what records an Australian business must keep, for how long, a simple weekly routine, and when a BAS agent or accountant may help. Not tax advice.",
+    summary: "General information on bookkeeping for Australian startups: a separate business bank account, setting money aside, what records to keep and for how long, tax invoices and receipts, cash vs accrual for GST, a simple weekly and monthly routine, spreadsheet vs accounting software, records if you have employees, and the difference between a bookkeeper, BAS agent, tax agent and accountant. Not tax advice.",
+    keywords: ["bookkeeping", "bookkeeper", "records", "record keeping", "receipts", "tax invoice", "bank account", "accounting software", "bas agent", "tax agent", "accountant", "cash or accrual", "how long keep records", "xero", "myob"],
   },
   {
     path: "/guides/business-licences-and-permits-australia.html",
     title: "Business licences and permits in Australia",
-    summary: "General information on finding licences and permits: start with ABLIS, then check council, state and federal rules. This page does not say which licence a particular business needs.",
+    summary: "General information on finding which licences and permits may apply: registrations vs licences vs permits, start with ABLIS (the government licence finder), the three levels (council, state and territory, federal), what to check before signing a commercial lease or launching from home, renewals and conditions, and common traps. Covers whether an ABN is a licence, selling online, costs, and home-based business council approval. It does not say which licence a particular business needs.",
+    keywords: ["licence", "licences", "license", "licenses", "permit", "permits", "ablis", "council approval", "home based business", "home business", "commercial lease", "food business", "trade licence", "do i need a licence", "regulated"],
   },
   {
     path: "/guides/business-insurance-australia.html",
     title: "Business insurance in Australia",
-    summary: "General information on insurance the law may require, cover that leases and councils often ask for, and how to check a policy. Not insurance advice.",
+    summary: "General information on business insurance: cover the law may require (workers' compensation, compulsory third party motor injury, industry-specific cover), cover that contracts, leases and councils often ask for (such as public liability), other covers worth knowing about (professional indemnity, cyber, income protection), the home and contents trap for home businesses, a founder checklist, reading a PDS and TMD, GST and stamp duty on premiums, and where to complain. Not insurance advice.",
+    keywords: ["insurance", "business insurance", "public liability", "professional indemnity", "workers compensation", "workers' compensation", "cyber insurance", "ctp", "compulsory third party", "home and contents", "pds", "cover", "insured", "product liability", "income protection"],
+  },
+  {
+    path: "/guides/marketing-your-business-australia.html",
+    title: "Marketing your new business in Australia",
+    summary: "General information on marketing a new business on a tight budget: pick one customer and one offer, say why you exist and what changes for your customer (draws on Simon Sinek's Start With Why and Lisa Earle McLeod's Selling with Noble Purpose), free and low-cost foundations (Google Business Profile, simple website, one or two social channels, email capture), getting first customers, what not to spend on in month one, and Australian rules: Spam Act 2003 (email and SMS consent), Australian Consumer Law (honest claims, prices including GST, online reviews and Google reviews, incentives for reviews), state and territory giveaway and competition permits, privacy, plus budget and tax-deduction basics. Not advice.",
+    keywords: ["marketing", "market my business", "advertising my business", "promote my business", "promotion", "customers", "first customers", "find customers", "get customers", "branding", "why", "start with why", "simon sinek", "sinek", "lisa earle mcleod", "mcleod", "noble purpose", "selling with noble purpose", "spam act", "spam", "email marketing", "sms", "google business profile", "google reviews", "reviews", "testimonials", "giveaway", "giveaways", "competition", "competitions", "permit for giveaway", "social media marketing", "marketing budget", "marketing tax deduction", "acl", "consumer law", "misleading"],
   },
   {
     path: "/tools.html",
     title: "Recommended tools",
-    summary: "Official registers and a few labelled tools, including affiliate links.",
+    summary: "Tools members use to get set up, with affiliate links labelled 'Affiliate link' (VentraIP domains, hosting and email; Lawpath company registration and legal documents; Shopify online stores; Tidio live chat and AI customer service; Fiverr freelancers; Xero accounting and BAS), plus free official resources with no affiliate links: Australian Business Register (ABN), ABN Lookup, ASIC business names, the ATO, business.gov.au, the Fair Work Ombudsman, and the free Paid On Time resource for chasing overdue invoices.",
+    keywords: ["tools", "recommended tools", "software", "affiliate", "ventraip", "domain", "hosting", "lawpath", "shopify", "tidio", "fiverr", "xero", "abn lookup", "fair work", "paid on time", "overdue invoices", "late payment", "chase invoices", "resources", "freelancer"],
   },
   {
     path: "/show.html",
     title: "The Australian Business Startup Show",
-    summary: "Weekly video series with AI-generated hosts Bootstrap Bec and Venture Vinny.",
+    summary: "Weekly video series (about 5 minutes) where two AI-generated cartoon hosts, Bootstrap Bec and Venture Vinny, argue both sides of the week's startup news for Australian founders; each headline ends with a practical tip and each episode includes a scam red flag. Episodes are on YouTube with a show playlist. The hosts are AI-generated characters, not real people.",
+    keywords: ["show", "startup show", "the show", "video", "youtube", "episode", "episodes", "bootstrap bec", "venture vinny", "bec", "vinny", "weekly news", "podcast", "watch"],
   },
   {
     path: "/5-in-25.html",
     title: "5 in 25",
-    summary: "Short interviews with Australian business owners.",
+    summary: "Short interview series with Australian business owners: five questions in about 25 minutes about why they took the leap, the first year, how they win customers, and lessons and money mistakes. The current featured episode is with Ray Griffin (Talking Returns). On YouTube; general information, not personal financial advice.",
+    keywords: ["5 in 25", "five in 25", "interview", "interviews", "founder story", "founder stories", "ray griffin", "talking returns", "business owner story", "guest"],
   },
   {
     path: "/articles/",
     title: "Articles",
-    summary: "Articles from Australian Business Startup and, when booked, sponsored partners.",
+    summary: "Articles from Australian Business Startup and, when booked, sponsored partners (paid articles are labelled as sponsored and kept separate from the guides). Currently features an example sponsored-article format on getting first customers.",
+    keywords: ["articles", "article", "blog", "posts", "sponsored article", "read"],
   },
   {
     path: "/articles/first-10-customers.html",
     title: "How to get your first 10 customers",
-    summary: "Practical steps for finding early customers without a large advertising budget.",
+    summary: "Example article (written by Australian Business Startup, not paid for) with practical steps to find early customers without a big ad budget: tell people who already know you, ask for specific introductions, keep messages Spam Act friendly, and other low-cost ways. It shows the sponsored article format advertisers get.",
+    keywords: ["first 10 customers", "first ten customers", "first customers", "early customers", "get customers", "no ad budget", "without advertising", "referrals", "introductions", "example sponsored article", "sample article"],
   },
   {
     path: "/scam-watch-summary.html",
     title: "Scam Watch summary",
-    summary: "Short public notes on scams that follow an ABN or business name registration.",
+    summary: "Public summary of scams aimed at new Australian businesses after an ABN or business name registration: fake ASIC or business-name renewal invoices (including the ACCC warning of 26 November 2026), websites charging to apply for an ABN, ATO impersonation, bank-detail change by email, domain, trade mark and directory invoices, overpayment and up-front money scams, fake 'Facebook Page will be disabled' warnings, gift cards from the boss, fake grants, and cold pitches and fake job ads. Where to report (Scamwatch). The full guide is emailed on sign-up.",
+    keywords: ["scam", "scams", "scam watch", "scamwatch", "fake invoice", "renewal invoice", "phishing", "ato impersonation", "payment redirection", "fake bank details", "facebook page disabled", "fraud", "report a scam", "suspicious", "overpayment"],
   },
   {
     path: "/gift-card-scam-from-the-boss.html",
     title: "Gift card scam from the boss",
-    summary: "What to do if a message from your boss asks you to buy gift cards.",
+    summary: "How the 'gift cards from the boss' scam works (a message that seems to come from your manager asking you to buy gift cards and send the codes), the red flags, what to do (check with them on a number you already have, do not reply), the related 'your Facebook Page will be disabled' scam, and where to report to Scamwatch.",
+    keywords: ["gift card", "gift cards", "boss", "manager asks", "gift card scam", "impersonating", "urgent request", "send codes", "facebook page will be disabled"],
   },
   {
     path: "/checklists/christmas-shutdown.html",
     title: "Christmas shutdown checklist",
-    summary: "Free Christmas and New Year shutdown checklist for Australian small businesses.",
+    summary: "Free 3-page Christmas and New Year shutdown checklist for Australian small businesses: public holidays by state for 25 Dec 2026 to 26 Jan 2027, who to tell and what to update (customers, suppliers, website, Google Business Profile), Payday Super timing, BAS dates around Christmas, staff leave and public holiday pay under Fair Work, scam, security and insurance checks, cash flow and a January restart plan. General information, not advice.",
+    keywords: ["christmas", "shutdown", "christmas shutdown", "holiday", "holidays", "public holiday", "new year", "closing for christmas", "festive", "boxing day", "checklist", "payday super", "bas dates", "staff leave"],
   },
   {
     path: "/advertise.html",
     title: "Advertise with us",
-    summary: "Sponsored posts, job posts and website articles for Australian businesses.",
+    summary: "Advertising options and prices (Australian dollars, all inc GST): Sponsored post in the group $55; Sponsored post pinned to the top of the group for 7 days $110; Paid job post $55 (Australian businesses with an ABN, pay rate or range required, no commission-only roles, labelled as a paid job post, up for at least 30 days); Member Spotlight $110 (short Q&A, labelled Sponsored, pinned for 7 days); Sponsored website article $220 per article (1,000+ words, up to 2 links with rel=\"sponsored\", labelled sponsored, published within 5 business days of approval and payment); Boosted sponsored website article $330 (the article plus one labelled Facebook group post, one mention in the next newsletter labelled 'Sponsored by', and a report about 7 days after the post); Monthly sponsorship in Bronze, Silver and Gold levels (email for what is included and prices). A report on views or reach, engagement and tracked link clicks is emailed about a week after a group post. Book with Buy now (pay with PayPal or send for review first) or email for an invoice. Every paid post is labelled Sponsored; scams, get-rich-quick offers and misleading claims are not accepted; no results are guaranteed. The page also shows recent audience figures with dates.",
+    keywords: ["advertise", "advertising", "sponsor", "sponsored", "sponsored post", "pinned post", "pinned", "7 day", "7-day", "seven day", "7 day pinned post", "pin a post", "boosted", "boosted article", "sponsored article", "paid job post", "job post", "job ad", "member spotlight", "spotlight", "monthly sponsorship", "bronze", "silver", "gold", "advertising price", "advertising prices", "advertising cost", "how much to advertise", "price of a sponsored post", "buy now", "media kit", "promote in the group", "reach", "audience", "members", "newsletter sponsorship", "newsletter mention", "paypal"],
   },
   {
     path: "/advertising-terms.html",
     title: "Advertising Terms",
-    summary: "Terms for advertising and sponsorship with Australian Business Startup.",
+    summary: "The terms that apply to advertising and sponsorship (including free or prize sponsored posts), version 6 December 2026, from Enviga Pty Ltd: how a contract is formed; what each product includes (sponsored post, pinned post for 7 days, paid job post, Member Spotlight, sponsored website article, Boosted sponsored website article, monthly Bronze/Silver/Gold); content standards and labelling (everything paid is labelled sponsored); sponsored website articles are guaranteed to stay live at least 12 months, with links tagged rel=\"sponsored\" and no dofollow links; we review and may request edits before publishing; payment is due before publishing; refunds and cancellations (full refund before publication); monthly sponsorships have a 3-month minimum then 30 days' written notice; no guaranteed results; liability, changes to terms, and Queensland governing law. Does not cover ordinary free member promotion such as Promo Friday.",
+    keywords: ["advertising terms", "terms", "terms and conditions", "t&c", "conditions", "refund", "refunds", "cancel", "cancellation", "12 months", "twelve months", "guarantee", "live for 12 months", "rel sponsored", "dofollow", "nofollow", "pre-publication review", "payment before publishing", "indemnity", "liability", "labelling", "prize post", "complimentary post", "minimum term", "gold category", "exclusivity", "promo friday"],
   },
   {
     path: "/about.html",
     title: "About",
-    summary: "Who runs the website and newsletter, and how to contact them.",
+    summary: "Who runs what: the website and newsletter are run by Enviga Pty Ltd, and the Facebook group and Page are operated by James McMahon. The group started in December 2015 and the site states 80,000+ members. Explains what the website is for (short Australian guides, a public Scam Watch summary, the weekly Show) and that the guides are general information, not advice. Has the group join link and contact details.",
+    keywords: ["about", "about us", "who runs", "who are you", "who is behind", "james mcmahon", "james", "enviga", "contact", "contact us", "email us", "po box", "address", "facebook group", "join the group", "how many members", "founded", "history"],
   },
   {
     path: "/privacy.html",
     title: "Privacy Policy",
-    summary: "How Australian Business Startup collects, uses and protects personal information.",
+    summary: "Privacy policy under the Privacy Act 1988 and the Australian Privacy Principles: what is collected when you sign up to the newsletter (first name, email, optional state, consent record, IP address, Cloudflare Turnstile bot check), advertising booking forms, what is done with the information, and how to contact us about your information.",
+    keywords: ["privacy", "privacy policy", "personal information", "data", "my data", "collect", "cookies", "unsubscribe", "turnstile", "ip address", "consent", "delete my data"],
   },
 ];
 
@@ -142,6 +177,48 @@ export function catalogForPrompt() {
   return PAGES.map(
     (page) => `- ${page.title}: ${SITE_ORIGIN}${page.path} — ${page.summary}`,
   ).join("\n");
+}
+
+const STOPWORDS = new Set(["the", "and", "for", "you", "are", "can", "how", "what", "who", "does", "have", "has", "with", "about", "your", "from", "this", "that", "any", "all", "get", "need", "want", "tell", "more", "detail", "details", "info", "information", "please", "there", "page", "site", "website", "guide", "guides", "business", "australia", "australian", "my", "do", "i", "a", "an", "of", "to", "in", "on", "is", "it", "me", "we", "or", "be", "if", "up", "out", "know", "show", "should"]);
+
+function stem(word) {
+  return word.length > 4 ? word.replace(/(ing|ed|es|s)$/, "") : word.replace(/s$/, "");
+}
+
+function tokens(text) {
+  return String(text || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9$%\s'-]/g, " ")
+    .split(/\s+/)
+    .map((w) => w.replace(/^['-]+|['-]+$/g, ""))
+    .filter((w) => w && !STOPWORDS.has(w))
+    .map(stem);
+}
+
+/** Keyword search over the catalog. Returns up to "limit" pages with a score, best first. */
+export function matchPages(question, limit = 3) {
+  const q = String(question || "").toLowerCase();
+  const qTokens = new Set(tokens(q));
+  if (!qTokens.size) return [];
+  const scored = PAGES.map((page) => {
+    let score = 0;
+    for (const phrase of page.keywords || []) {
+      const p = phrase.toLowerCase();
+      if (p.length >= 3 && q.includes(p)) score += 4 + Math.min(p.length / 8, 3);
+    }
+    const kwTokens = new Set((page.keywords || []).flatMap((k) => tokens(k)));
+    const titleTokens = new Set(tokens(page.title));
+    const sumTokens = new Set(tokens(page.summary));
+    for (const t of qTokens) {
+      if (kwTokens.has(t)) score += 2;
+      if (titleTokens.has(t)) score += 2;
+      if (sumTokens.has(t)) score += 0.5;
+    }
+    return { page, score };
+  })
+    .filter((x) => x.score >= 3)
+    .sort((a, b) => b.score - a.score);
+  return scored.slice(0, limit);
 }
 
 export function isAllowedUrl(url) {

@@ -12,7 +12,15 @@ import {
   scheduled,
 } from "./worker.mjs";
 import worker from "./worker.mjs";
-import { isAllowedUrl, sanitizeLinks } from "./pages.mjs";
+import {
+  ALLOWED_PATHS,
+  catalogForPrompt,
+  isAllowedUrl,
+  matchPages,
+  PAGES,
+  sanitizeLinks,
+  SITE_ORIGIN,
+} from "./pages.mjs";
 
 const ORIGIN = "https://australianbusinessstartup.com.au";
 
@@ -130,6 +138,9 @@ test("allowlist accepts every verified site path and the Facebook group", () => 
   assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/bookkeeping-basics-australia.html"), true);
   assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/business-licences-and-permits-australia.html"), true);
   assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/business-insurance-australia.html"), true);
+  assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/marketing-your-business-australia.html"), true);
+  assert.equal(isAllowedUrl("/advertise.html"), true);
+  assert.equal(isAllowedUrl("/advertising-terms.html"), true);
   assert.equal(isAllowedUrl("/privacy.html"), true);
   assert.equal(isAllowedUrl("https://www.facebook.com/groups/AusBusStart"), true);
   assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/made-up.html"), false);
@@ -137,6 +148,136 @@ test("allowlist accepts every verified site path and the Facebook group", () => 
     sanitizeLinks([{ title: "Guides", url: "/guides/" }]),
     [{ title: "Guides", url: "https://australianbusinessstartup.com.au/guides/" }],
   );
+});
+
+test("catalog lists all 26 live sitemap URLs plus the newsletter signup anchor", () => {
+  const sitemap = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
+  const sitemapPaths = [...sitemap.matchAll(/<loc>https:\/\/australianbusinessstartup\.com\.au([^<]*)<\/loc>/g)].map(
+    (match) => match[1] || "/",
+  );
+  assert.equal(sitemapPaths.length, 26);
+  assert.equal(PAGES.length, 27);
+  assert.deepEqual(
+    [...ALLOWED_PATHS].sort(),
+    [...sitemapPaths, "/#signup"].sort(),
+  );
+  for (const path of [
+    "/guides/marketing-your-business-australia.html",
+    "/advertise.html",
+    "/advertising-terms.html",
+    "/#signup",
+  ]) {
+    assert.equal(ALLOWED_PATHS.has(path), true, path);
+    assert.equal(PAGES.some((page) => page.path === path), true, path);
+  }
+  const catalog = catalogForPrompt();
+  assert.match(catalog, /marketing-your-business-australia\.html/);
+  assert.match(catalog, /\/advertise\.html/);
+  assert.match(catalog, /\/advertising-terms\.html/);
+  assert.match(catalog, /Marketing your new business in Australia/);
+  assert.match(catalog, /Advertise with us/);
+  assert.match(catalog, /Advertising Terms/);
+});
+
+test("matchPages ranks the marketing, advertising and terms pages for matching questions", () => {
+  const marketing = matchPages("Spam Act email marketing");
+  assert.equal(marketing[0].page.path, "/guides/marketing-your-business-australia.html");
+  assert.equal(marketing[0].score >= 6, true);
+
+  const sinek = matchPages("Simon Sinek start with why");
+  assert.equal(sinek[0].page.path, "/guides/marketing-your-business-australia.html");
+
+  const advertise = matchPages("How much is a sponsored post?");
+  assert.equal(advertise[0].page.path, "/advertise.html");
+
+  const pinned = matchPages("7 day pinned post price");
+  assert.equal(pinned[0].page.path, "/advertise.html");
+
+  const terms = matchPages("advertising terms refund");
+  assert.equal(terms[0].page.path, "/advertising-terms.html");
+
+  const refund = matchPages("What is the refund policy for advertising?");
+  assert.equal(refund[0].page.path, "/advertising-terms.html");
+});
+
+test("matchPages returns the ABN guide, respects the limit, and ignores empty or stopword-only questions", () => {
+  const abn = matchPages("How do I get an ABN?", 3);
+  assert.equal(abn[0].page.path, "/guides/how-to-apply-for-an-abn.html");
+  assert.equal(abn.length <= 3, true);
+  assert.equal(abn.every((row, index) => index === 0 || abn[index - 1].score >= row.score), true);
+
+  const limited = matchPages("How much is a sponsored post?", 1);
+  assert.equal(limited.length, 1);
+  assert.equal(limited[0].page.path, "/advertise.html");
+
+  assert.deepEqual(matchPages(""), []);
+  assert.deepEqual(matchPages("hello"), []);
+  assert.deepEqual(matchPages("the and for you"), []);
+});
+
+test("chat sends matchPages hints, caps replies at 500 characters, and uses max_tokens 400", async () => {
+  let seen;
+  const env = {
+    CHAT_RATE_LIMITER: {
+      async limit() {
+        return { success: true };
+      },
+    },
+    AI: {
+      async run(_model, payload) {
+        seen = payload;
+        return {
+          response: JSON.stringify({
+            reply: "A".repeat(520),
+            links: [{ title: "Advertise with us", url: `${SITE_ORIGIN}/advertise.html` }],
+          }),
+        };
+      },
+    },
+  };
+  const res = await handleChat(
+    req("/api/chat", { body: { question: "How much is a sponsored post?" }, ip: "203.0.113.70" }),
+    env,
+  );
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.equal(data.reply.length, 500);
+  assert.equal(seen.max_tokens, 400);
+  assert.equal(seen.messages.length, 3);
+  assert.equal(seen.messages[1].role, "system");
+  assert.match(seen.messages[1].content, /Likely best matches for this question/);
+  assert.match(seen.messages[1].content, /\/advertise\.html/);
+  assert.equal(seen.messages[2].role, "user");
+  assert.equal(seen.messages[2].content, "How much is a sponsored post?");
+});
+
+test("chat uses the keyword match as a link safety net when the model returns no valid links", async () => {
+  const env = {
+    CHAT_RATE_LIMITER: {
+      async limit() {
+        return { success: true };
+      },
+    },
+    AI: {
+      async run() {
+        return {
+          response: JSON.stringify({
+            reply: "The marketing guide covers Spam Act consent for email.",
+            links: [{ title: "Made up", url: "https://australianbusinessstartup.com.au/not-a-real-page.html" }],
+          }),
+        };
+      },
+    },
+  };
+  const res = await handleChat(
+    req("/api/chat", { body: { question: "Spam Act email marketing" }, ip: "203.0.113.80" }),
+    env,
+  );
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.equal(data.reply, "The marketing guide covers Spam Act consent for email.");
+  assert.equal(data.links.length >= 1, true);
+  assert.equal(data.links[0].url, `${SITE_ORIGIN}/guides/marketing-your-business-australia.html`);
 });
 
 function topicDb({ calls = [], writeError = false } = {}) {
