@@ -146,6 +146,12 @@ export const PAGES = [
     keywords: ["christmas", "shutdown", "christmas shutdown", "holiday", "holidays", "public holiday", "new year", "closing for christmas", "festive", "boxing day", "checklist", "payday super", "bas dates", "staff leave"],
   },
   {
+    path: "/handbook.html",
+    title: "Complete Starter Guides Handbook",
+    summary: "All 12 Australian Business Startup website guides compiled in step-by-step launch order (59 A4 pages, checked December 2026) plus a 3-page Printable Bonus Toolkit: 4-Week Start Your Business Launch Checklist, Startup Costs and Break-Even Worksheet, and Official Australian Portals and First-Meeting Adviser Questions. Sent by email after sign-up. General information, not advice.",
+    keywords: ["handbook", "complete starter guides handbook", "starter guides", "printable toolkit", "launch checklist", "break-even worksheet", "all 12 guides", "pdf handbook"],
+  },
+  {
     path: "/advertise.html",
     title: "Advertise with us",
     summary: "Advertising options and prices (Australian dollars, all inc GST): Sponsored post in the group $55; Sponsored post pinned to the top of the group for 7 days $110; Paid job post $55 (Australian businesses with an ABN, pay rate or range required, no commission-only roles, labelled as a paid job post, up for at least 30 days); Member Spotlight $110 (short Q&A, labelled Sponsored, pinned for 7 days); Sponsored website article $220 per article (1,000+ words, up to 2 links with rel=\"sponsored\", labelled sponsored, published within 5 business days of approval and payment); Boosted sponsored website article $330 (the article plus one labelled Facebook group post, one mention in the next newsletter labelled 'Sponsored by', and a report about 7 days after the post); Monthly sponsorship in Bronze, Silver and Gold levels (email for what is included and prices). A report on views or reach, engagement and tracked link clicks is emailed about a week after a group post. Book with Buy now (pay with PayPal or send for review first) or email for an invoice. Every paid post is labelled Sponsored; scams, get-rich-quick offers and misleading claims are not accepted; no results are guaranteed. The page also shows recent audience figures with dates.",

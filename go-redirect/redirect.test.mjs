@@ -232,6 +232,40 @@ test("bio links return 302 with their own utm_medium=bio, not facebook_group", a
   }
 });
 
+test("handbook go-links keep their destinations, and the newsletter link keeps email UTMs", async () => {
+  const text = readFileSync(new URL("./links.txt", import.meta.url), "utf8");
+  const depsFor = () => {
+    const deps = memory();
+    deps.loadLinks = async () => text;
+    return deps;
+  };
+
+  const handbook = await go("/handbook", { deps: depsFor() });
+  assert.equal(handbook.response.status, 302);
+  assert.equal(
+    handbook.response.headers.get("location"),
+    "https://australianbusinessstartup.com.au/handbook.html?utm_source=abs&utm_medium=facebook_group&utm_campaign=handbook"
+  );
+
+  const newsletter = await go("/handbook-newsletter", { deps: depsFor() });
+  assert.equal(newsletter.response.status, 302);
+  const location = newsletter.response.headers.get("location");
+  assert.equal(
+    location,
+    "https://australianbusinessstartup.com.au/handbook.html?utm_source=newsletter&utm_medium=email&utm_campaign=handbook-newsletter"
+  );
+  const url = new URL(location);
+  assert.equal(url.searchParams.get("utm_medium"), "email");
+  assert.notEqual(url.searchParams.get("utm_medium"), "facebook_group");
+
+  const group = await go("/handbook-group", { deps: depsFor() });
+  assert.equal(group.response.status, 302);
+  assert.equal(
+    group.response.headers.get("location"),
+    "https://www.facebook.com/groups/AusBusStart?utm_source=abs&utm_medium=facebook_group&utm_campaign=handbook-group"
+  );
+});
+
 test("preview bots are redirected to the same place and are not counted as clicks", async () => {
   const human = await go("/acme", { ua: "Mozilla/5.0" });
   const bot = await go("/acme", {

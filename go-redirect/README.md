@@ -157,7 +157,7 @@ The sign-up forms on the website post to:
 
 https://go.australianbusinessstartup.com.au/signup
 
-That address is this same Worker. It checks the form, then passes the details to the existing Sender form: Scam Watch (`aM83XG`, form key `scam-watch`) or the Christmas checklist (`erkQzp`, form key `christmas-checklist`). Sign-up is single opt-in. Sender adds the person to that form's group and can send the guide or checklist straight away. There is no API token to add.
+That address is this same Worker. It checks the form, then passes the details to the existing Sender form: Scam Watch (`aM83XG`, form key `scam-watch`), the Christmas checklist (`erkQzp`, form key `christmas-checklist`), or the Complete Starter Guides Handbook (`bk584X`, form key `handbook`). Sign-up is single opt-in. Sender adds the person to that form's group and can send the guide, checklist or handbook straight away. There is no API token to add.
 
 Before the details are sent to Sender, the Worker:
 
@@ -192,7 +192,7 @@ npx --yes wrangler@4 deploy
 npx --yes wrangler@4 d1 execute abs-signup-consent --remote --file=schema.sql
 ```
 
-3. In Sender, turn `double_opt_in` off on forms `aM83XG` (Scam Watch) and `erkQzp` (Christmas checklist). In Sender's public form JSON, both forms should show `double_opt_in` as `false`. Then run a live test sign-up on each form. Until that toggle, Sender may still send a confirmation email even though the website says the person is subscribed.
+3. In Sender, turn `double_opt_in` off on forms `aM83XG` (Scam Watch), `erkQzp` (Christmas checklist) and `bk584X` (Complete Starter Guides Handbook). In Sender's public form JSON, those forms should show `double_opt_in` as `false`. Then run a live test sign-up on each form. Until that toggle, Sender may still send a confirmation email even though the website says the person is subscribed.
 
 The call to Sender uses `redirect: "manual"`. Cloudflare Workers reject `redirect: "error"` unless the compatibility flag `fetch_redirect_error` is turned on. This Worker's compatibility date does not turn that flag on. A redirect response from Sender is still treated as a failure.
 

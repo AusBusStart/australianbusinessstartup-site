@@ -2,10 +2,11 @@
 // then forwards it to the existing Sender form. That form applies the group and
 // the welcome automation.
 //
-// Sign-up is single opt-in. Sender forms aM83XG (Scam Watch) and erkQzp
-// (Christmas checklist) are switched to single opt-in in Sender after this
-// Worker is deployed. This route does not call POST /v2/subscribers, does not
-// create an active subscriber itself, and does not need SENDER_API_TOKEN.
+// Sign-up is single opt-in. Sender forms aM83XG (Scam Watch), erkQzp
+// (Christmas checklist) and bk584X (Complete Starter Guides Handbook) are
+// switched to single opt-in in Sender after this Worker is deployed. This
+// route does not call POST /v2/subscribers, does not create an active
+// subscriber itself, and does not need SENDER_API_TOKEN.
 //
 // When TURNSTILE_SECRET_KEY is set, a missing or invalid Turnstile token is
 // rejected. Disposable domains are rejected. The email domain is checked with
@@ -32,6 +33,13 @@ export const FORMS = {
     requireFirstName: false,
     state: false,
     success: "You're subscribed! Your Christmas shutdown checklist is on its way to your inbox.",
+  },
+  "handbook": {
+    senderFormId: "bk584X",
+    subscribeUrl: "https://stats.sender.net/forms/bk584X/subscribe",
+    requireFirstName: false,
+    state: false,
+    success: "You're subscribed! Your Complete Starter Guides Handbook is on its way to your inbox.",
   },
 };
 

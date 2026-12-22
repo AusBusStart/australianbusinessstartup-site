@@ -150,19 +150,20 @@ test("allowlist accepts every verified site path and the Facebook group", () => 
   );
 });
 
-test("catalog lists all 26 live sitemap URLs plus the newsletter signup anchor", () => {
+test("catalog lists all 27 live sitemap URLs plus the newsletter signup anchor", () => {
   const sitemap = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
   const sitemapPaths = [...sitemap.matchAll(/<loc>https:\/\/australianbusinessstartup\.com\.au([^<]*)<\/loc>/g)].map(
     (match) => match[1] || "/",
   );
-  assert.equal(sitemapPaths.length, 26);
-  assert.equal(PAGES.length, 27);
+  assert.equal(sitemapPaths.length, 27);
+  assert.equal(PAGES.length, 28);
   assert.deepEqual(
     [...ALLOWED_PATHS].sort(),
     [...sitemapPaths, "/#signup"].sort(),
   );
   for (const path of [
     "/guides/marketing-your-business-australia.html",
+    "/handbook.html",
     "/advertise.html",
     "/advertising-terms.html",
     "/#signup",
@@ -175,6 +176,8 @@ test("catalog lists all 26 live sitemap URLs plus the newsletter signup anchor",
   assert.match(catalog, /\/advertise\.html/);
   assert.match(catalog, /\/advertising-terms\.html/);
   assert.match(catalog, /Marketing your new business in Australia/);
+  assert.match(catalog, /\/handbook\.html/);
+  assert.match(catalog, /Complete Starter Guides Handbook/);
   assert.match(catalog, /Advertise with us/);
   assert.match(catalog, /Advertising Terms/);
 });

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
@@ -22,7 +23,13 @@ test("each form posts to its own Sender form", () => {
   assert.equal(FORMS["scam-watch"].subscribeUrl, "https://stats.sender.net/forms/aM83XG/subscribe");
   assert.equal(FORMS["christmas-checklist"].senderFormId, "erkQzp");
   assert.equal(FORMS["christmas-checklist"].subscribeUrl, "https://stats.sender.net/forms/erkQzp/subscribe");
+  assert.equal(FORMS["handbook"].senderFormId, "bk584X");
+  assert.equal(FORMS["handbook"].subscribeUrl, "https://stats.sender.net/forms/bk584X/subscribe");
+  assert.equal(FORMS["handbook"].requireFirstName, false);
+  assert.equal(FORMS["handbook"].state, false);
   assert.notEqual(FORMS["scam-watch"].subscribeUrl, FORMS["christmas-checklist"].subscribeUrl);
+  assert.notEqual(FORMS["handbook"].subscribeUrl, FORMS["christmas-checklist"].subscribeUrl);
+  assert.notEqual(FORMS["handbook"].subscribeUrl, FORMS["scam-watch"].subscribeUrl);
 });
 
 test("Scam Watch payload keeps the state field name Sender expects, and the page URL with UTM params", () => {
@@ -53,6 +60,18 @@ test("the checklist form does not send a state, and a blank first name is allowe
   assert.equal(built.body.firstname, undefined);
   assert.equal(built.body["{{state}}"], undefined);
   assert.equal(built.body.url.includes("utm_campaign=christmas_checklist"), true);
+});
+
+test("the handbook form does not send a state, and a blank first name is allowed", () => {
+  const built = buildSignupPayload(
+    "handbook",
+    { email: "ada@example.com", firstname: "  ", state: "QLD" },
+    "https://australianbusinessstartup.com.au/handbook.html?utm_source=newsletter&utm_medium=email&utm_campaign=handbook-newsletter"
+  );
+  assert.equal(built.error, undefined);
+  assert.equal(built.body.firstname, undefined);
+  assert.equal(built.body["{{state}}"], undefined);
+  assert.equal(built.body.url.includes("utm_campaign=handbook-newsletter"), true);
 });
 
 test("a URL that is not our website is not forwarded", () => {
@@ -97,8 +116,13 @@ test("success copy is single opt-in", () => {
     FORMS["christmas-checklist"].success,
     "You're subscribed! Your Christmas shutdown checklist is on its way to your inbox."
   );
+  assert.equal(
+    FORMS["handbook"].success,
+    "You're subscribed! Your Complete Starter Guides Handbook is on its way to your inbox."
+  );
   assert.equal(/confirm/i.test(FORMS["scam-watch"].success), false);
   assert.equal(/confirm/i.test(FORMS["christmas-checklist"].success), false);
+  assert.equal(/confirm/i.test(FORMS["handbook"].success), false);
 });
 
 test("a sign-up is posted to the matching Sender form and the success message is single opt-in", async () => {
@@ -133,6 +157,39 @@ test("a sign-up is posted to the matching Sender form and the success message is
   assert.equal(body.message, "You're subscribed! Your Christmas shutdown checklist is on its way to your inbox.");
   assert.equal(/confirm/i.test(body.message), false);
   assert.equal(JSON.stringify(body).includes("hidden"), false);
+});
+
+test("a handbook sign-up is posted to the handbook Sender form", async () => {
+  const seen = [];
+  const response = await handleSignup(
+    post(
+      "form=handbook&email=ada@example.com&firstname=Ada&page=" +
+        encodeURIComponent(
+          "https://australianbusinessstartup.com.au/handbook.html?utm_source=newsletter&utm_medium=email&utm_campaign=handbook-newsletter"
+        )
+    ),
+    {
+      fetch(url, init) {
+        seen.push({ url, body: JSON.parse(init.body), headers: init.headers });
+        return new Response(JSON.stringify({ success: true, subscriber_id: "hidden" }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      },
+    }
+  );
+  assert.equal(seen.length, 1);
+  assert.equal(seen[0].url, "https://stats.sender.net/forms/bk584X/subscribe");
+  assert.equal(seen[0].body.email, "ada@example.com");
+  assert.equal(seen[0].body.firstname, "Ada");
+  assert.equal(seen[0].body.site_visit, true);
+  assert.equal(seen[0].body["{{state}}"], undefined);
+  assert.equal(seen[0].body.url.includes("utm_campaign=handbook-newsletter"), true);
+  assert.equal(seen[0].headers.Authorization, undefined);
+  const body = await response.json();
+  assert.equal(body.success, true);
+  assert.equal(body.message, "You're subscribed! Your Complete Starter Guides Handbook is on its way to your inbox.");
+  assert.equal(/confirm/i.test(body.message), false);
 });
 
 test("the Sender fetch uses redirect manual, which Workers allow", async () => {
@@ -239,7 +296,8 @@ test("the pages no longer load Sender's embed, and the consent lines are the sho
   const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const show = readFileSync(new URL("../show.html", import.meta.url), "utf8");
   const christmas = readFileSync(new URL("../checklists/christmas-shutdown.html", import.meta.url), "utf8");
-  for (const html of [home, show, christmas]) {
+  const handbook = readFileSync(new URL("../handbook.html", import.meta.url), "utf8");
+  for (const html of [home, show, christmas, handbook]) {
     assert.equal(html.includes("cdn.sender.net"), false);
     assert.equal(html.includes("data-sender-form-id"), false);
     assert.equal(html.includes("stats.sender.net"), false);
@@ -268,10 +326,62 @@ test("the pages no longer load Sender's embed, and the consent lines are the sho
     christmas,
     /receive the Christmas checklist and our free newsletter from Australian Business Startup \(Enviga Pty Ltd\)/
   );
-  assert.equal(christmas.includes("Scam Watch guide"), false);
+  assert.match(
+    handbook,
+    /receive the Complete Starter Guides Handbook and our free newsletter from Australian Business Startup \(Enviga Pty Ltd\)/
+  );
+  assert.match(handbook, /<input type="hidden" name="form" value="handbook">/);
+  assert.match(handbook, /<input type="hidden" name="page" value="\/handbook.html">/);
+  assert.match(handbook, /Send me the handbook/);
+  assert.match(
+    handbook,
+    /Enter your details and we'll send the PDF straight away. You'll also get our free newsletter \(usually fortnightly, with weekly issues during special series\). Unsubscribe any time with one click./
+  );
+  assert.equal(handbook.includes("Scam Watch guide"), false);
+  assert.equal(handbook.includes('name="state"'), false);
+  assert.equal(/\bfree book\b/i.test(handbook), false);
+  assert.equal(/\be-?book\b/i.test(handbook), false);
   assert.equal(home.includes("Sender.net"), false);
   assert.equal(show.includes("Sender.net"), false);
   assert.equal(christmas.includes("Sender.net"), false);
+  assert.equal(handbook.includes("Sender.net"), false);
+});
+
+test("the Complete Starter Guides Handbook PDF path is not linked from public pages or crawl files", () => {
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  const forbidden = [
+    "handbook/9f3c7a2e8b4d1056",
+    "ABS-Complete-Starter-Guides-Handbook.pdf",
+  ];
+  const hits = [];
+  function walk(dir) {
+    for (const name of readdirSync(dir)) {
+      if (name === ".git" || name === "node_modules") continue;
+      const path = join(dir, name);
+      if (statSync(path).isDirectory()) {
+        walk(path);
+        continue;
+      }
+      if (!/\.(html|xml|txt)$/.test(name)) continue;
+      const text = readFileSync(path, "utf8");
+      for (const needle of forbidden) {
+        if (text.includes(needle)) hits.push(path.slice(root.length) + ":" + needle);
+      }
+    }
+  }
+  walk(root);
+  assert.deepEqual(hits, []);
+  const sitemap = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
+  const robots = readFileSync(new URL("../robots.txt", import.meta.url), "utf8");
+  const llms = readFileSync(new URL("../llms.txt", import.meta.url), "utf8");
+  assert.match(sitemap, /https:\/\/australianbusinessstartup\.com\.au\/handbook\.html/);
+  assert.equal(sitemap.includes(".pdf"), false);
+  assert.equal(robots.includes(".pdf"), false);
+  assert.equal(llms.includes(".pdf"), false);
+  assert.match(llms, /Complete Starter Guides Handbook/);
+  const pdf = readFileSync(new URL("../handbook/9f3c7a2e8b4d1056/ABS-Complete-Starter-Guides-Handbook.pdf", import.meta.url));
+  assert.equal(pdf.length, 394882);
+  assert.equal(createHash("sha256").update(pdf).digest("hex"), "097a263a5211d54c0461abdf6cc52b1cd18170ac266451dc75735f006233f892");
 });
 
 test("the privacy policy still says where subscriber details are stored, and still names the APPs", () => {
@@ -290,7 +400,7 @@ test("the privacy policy still says where subscriber details are stored, and sti
   assert.match(html, /IP address/);
   assert.match(html, /wording version/);
   assert.match(html, /page URL/);
-  assert.match(html, /Last updated: 13 December 2026/);
+  assert.match(html, /Last updated: 21 December 2026/);
   assert.match(html, /Cloudflare, Inc\. is based in the United States and may process or store that information outside Australia\./);
   assert.match(html, /Google's public DNS service/);
   assert.match(html, /Cloudflare's DNS service/);
