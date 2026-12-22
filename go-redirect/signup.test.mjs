@@ -42,6 +42,7 @@ test("Scam Watch payload keeps the state field name Sender expects, and the page
   assert.equal(built.body.email, "ada@example.com");
   assert.equal(built.body.firstname, "Ada");
   assert.equal(built.body["{{state}}"], "QLD");
+  assert.equal(built.body["{$state}"], undefined);
   assert.equal(built.body.site_visit, true);
   assert.equal(built.body.url.includes("utm_source=facebook"), true);
   assert.equal(built.body.url.includes("utm_medium=page_post"), true);
@@ -70,7 +71,8 @@ test("the handbook form sends a valid state, and a blank first name is rejected"
   );
   assert.equal(built.error, undefined);
   assert.equal(built.body.firstname, "Ada");
-  assert.equal(built.body["{{state}}"], "QLD");
+  assert.equal(built.body["{$state}"], "QLD");
+  assert.equal(built.body["{{state}}"], undefined);
   assert.equal("state" in built.body, false);
   assert.equal(built.body.url.includes("utm_campaign=handbook-newsletter"), true);
 
@@ -91,6 +93,7 @@ test("the handbook form allows a blank state", () => {
   );
   assert.equal(built.error, undefined);
   assert.equal(built.body.firstname, "Ada");
+  assert.equal(built.body["{$state}"], undefined);
   assert.equal(built.body["{{state}}"], undefined);
 });
 
@@ -102,6 +105,42 @@ test("the handbook form rejects a state that is not on the list", () => {
   );
   assert.equal(built.error, "Choose a state from the list, or leave it blank.");
   assert.equal(built.status, 400);
+});
+
+test("form=scam-watch with a valid state sends {{state}} and not {$state}", async () => {
+  const seen = [];
+  const response = await handleSignup(
+    post("form=scam-watch&email=ada@example.com&firstname=Ada&state=QLD"),
+    {
+      fetch(url, init) {
+        seen.push({ url, body: JSON.parse(init.body) });
+        return new Response(JSON.stringify({ success: true }), { status: 200 });
+      },
+    }
+  );
+  assert.equal(response.status, 200);
+  assert.equal(seen.length, 1);
+  assert.equal(seen[0].url, "https://stats.sender.net/forms/aM83XG/subscribe");
+  assert.equal(seen[0].body["{{state}}"], "QLD");
+  assert.equal(seen[0].body["{$state}"], undefined);
+});
+
+test("form=handbook with a valid state sends {$state} and not {{state}}", async () => {
+  const seen = [];
+  const response = await handleSignup(
+    post("form=handbook&email=ada@example.com&firstname=Ada&state=QLD"),
+    {
+      fetch(url, init) {
+        seen.push({ url, body: JSON.parse(init.body) });
+        return new Response(JSON.stringify({ success: true }), { status: 200 });
+      },
+    }
+  );
+  assert.equal(response.status, 200);
+  assert.equal(seen.length, 1);
+  assert.equal(seen[0].url, "https://stats.sender.net/forms/bk584X/subscribe");
+  assert.equal(seen[0].body["{$state}"], "QLD");
+  assert.equal(seen[0].body["{{state}}"], undefined);
 });
 
 test("a URL that is not our website is not forwarded", () => {
@@ -218,7 +257,8 @@ test("a handbook sign-up is posted to the handbook Sender form", async () => {
   assert.equal(seen[0].body.email, "ada@example.com");
   assert.equal(seen[0].body.firstname, "Ada");
   assert.equal(seen[0].body.site_visit, true);
-  assert.equal(seen[0].body["{{state}}"], "NSW");
+  assert.equal(seen[0].body["{$state}"], "NSW");
+  assert.equal(seen[0].body["{{state}}"], undefined);
   assert.equal(seen[0].body.url.includes("utm_campaign=handbook-newsletter"), true);
   assert.equal(seen[0].headers.Authorization, undefined);
   const body = await response.json();
@@ -242,6 +282,7 @@ test("a handbook sign-up with a blank state is posted without a state field", as
   assert.equal(seen.length, 1);
   assert.equal(seen[0].url, "https://stats.sender.net/forms/bk584X/subscribe");
   assert.equal(seen[0].body.firstname, "Ada");
+  assert.equal(seen[0].body["{$state}"], undefined);
   assert.equal(seen[0].body["{{state}}"], undefined);
 });
 

@@ -25,6 +25,7 @@ export const FORMS = {
     subscribeUrl: "https://stats.sender.net/forms/aM83XG/subscribe",
     requireFirstName: true,
     state: true,
+    stateField: "{{state}}",
     success: "You're subscribed! Your Scam Watch guide is on its way to your inbox.",
   },
   "christmas-checklist": {
@@ -39,6 +40,7 @@ export const FORMS = {
     subscribeUrl: "https://stats.sender.net/forms/bk584X/subscribe",
     requireFirstName: true,
     state: true,
+    stateField: "{$state}",
     success: "You're subscribed! Your Complete Starter Guides Handbook is on its way to your inbox.",
   },
 };
@@ -205,7 +207,7 @@ export function buildSignupPayload(formKey, fields, sourceUrl) {
       if (!STATES.includes(state)) {
         return { error: "Choose a state from the list, or leave it blank.", status: 400 };
       }
-      body["{{state}}"] = state;
+      body[form.stateField || "{{state}}"] = state;
     }
   }
   const url = signupSourceUrl(sourceUrl);
