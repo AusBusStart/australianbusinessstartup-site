@@ -242,6 +242,22 @@ nav[aria-label="Main"] a{white-space:nowrap}
             <input id="handbook-signup-name" type="text" name="firstname" maxlength="255" autocomplete="given-name" placeholder="Your first name">
           </div>
           <div class="field">
+            <label for="signup-state">State (or choose Prefer not to say)</label>
+            <select id="signup-state" name="state">
+              <option value="">Select item</option>
+              <option value="Prefer not to say">Prefer not to say</option>
+              <option value="QLD">QLD</option>
+              <option value="NSW">NSW</option>
+              <option value="VIC">VIC</option>
+              <option value="WA">WA</option>
+              <option value="SA">SA</option>
+              <option value="TAS">TAS</option>
+              <option value="ACT">ACT</option>
+              <option value="NT">NT</option>
+              <option value="Outside Australia">Outside Australia</option>
+            </select>
+          </div>
+          <div class="field">
             <label for="handbook-signup-email">Email address</label>
             <input id="handbook-signup-email" type="email" name="email" required maxlength="320" autocomplete="email" placeholder="you@example.com" inputmode="email">
           </div>
