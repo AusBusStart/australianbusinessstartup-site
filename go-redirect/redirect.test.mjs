@@ -191,6 +191,24 @@ test("ep5-youtube redirects to the YouTube video with the same tags as ep4-youtu
   assert.equal(ep5.deps.events[0].kind, "click");
 });
 
+test("home redirects to the homepage and adds Facebook group UTM tags", async () => {
+  const text = readFileSync(new URL("./links.txt", import.meta.url), "utf8");
+  const deps = memory();
+  deps.loadLinks = async () => text;
+  const { response } = await go("/home", { deps });
+  assert.equal(response.status, 302);
+  const location = response.headers.get("location");
+  assert.equal(
+    location,
+    "https://australianbusinessstartup.com.au/?utm_source=abs&utm_medium=facebook_group&utm_campaign=home"
+  );
+  const url = new URL(location);
+  assert.equal(url.searchParams.get("utm_source"), "abs");
+  assert.equal(url.searchParams.get("utm_medium"), "facebook_group");
+  assert.equal(url.searchParams.get("utm_campaign"), "home");
+  assert.equal(deps.events[0].kind, "click");
+});
+
 test("advertise-promo-friday redirects to the advertise page with Facebook group post tags", async () => {
   const text = readFileSync(new URL("./links.txt", import.meta.url), "utf8");
   const deps = memory();
