@@ -95,3 +95,6 @@ youtube https://australianbusinessstartup.com.au/?utm_source=youtube&utm_medium=
 home https://australianbusinessstartup.com.au/ active
 # ABS guides index, Facebook group description
 guides https://australianbusinessstartup.com.au/guides/ active
+# Pinned Facebook Group Guide post (15 Oct)
+scamwatch-guide https://australianbusinessstartup.com.au/#signup active
+advertise-guide https://australianbusinessstartup.com.au/advertise.html active
