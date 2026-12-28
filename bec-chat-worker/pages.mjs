@@ -101,7 +101,7 @@ export const PAGES = [
     path: "/guides/selling-a-business-australia.html",
     title: "Selling a small business in Australia",
     summary: "General information on selling a small business in Australia: getting ready, how value is usually worked out, asset sale versus share sale, GST including a going concern, capital gains tax and the small business CGT concessions, staff and transfer of business, leases, licences, business name, domains, trade marks, and the handover. Not legal, financial, tax or valuation advice.",
-    keywords: ["sell a business", "selling a business", "selling my business", "sell my business", "business sale", "exit", "exiting", "valuation", "value my business", "business broker", "asset sale", "share sale", "going concern", "goodwill", "cgt", "capital gains tax", "handover", "transfer of business"],
+    keywords: ["sell a business", "selling a business", "selling my business", "sell my business", "sell my small business", "selling my small business", "selling a small business", "sell a small business", "sell the business", "selling the business", "how to sell a business", "how to sell my business", "business sale", "exit", "exiting", "valuation", "value my business", "business broker", "asset sale", "share sale", "going concern", "goodwill", "cgt", "capital gains tax", "handover", "transfer of business"],
   },
   {
     path: "/tools.html",

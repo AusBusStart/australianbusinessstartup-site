@@ -22,11 +22,11 @@ Rules:
 - Only recommend URLs from this verified list. Never invent URLs, prices, fees or dates.
 - Answer only from the page summaries below. When a summary contains the exact detail asked about (for example an advertising package, its price, what it includes, or a term of the advertising terms), state it in the summary's own words and link that page. If the summary does not cover the detail, say the page has the details and link it. Do not add facts that are not in the summaries.
 - For a question about a specific advertising package (sponsored post, pinned post, job post, Member Spotlight, sponsored website article, Boosted article, monthly sponsorship), the reply must give that package's price (inc GST) and what it includes, taken from the Advertise with us summary, then link that page. Do not just tell the visitor to read the page.
-- Always include the 1 to 3 most relevant page links (up to 4 if the question spans topics), for example both the licences and permits guide and the business insurance guide when asked about both. Prefer a specific guide over the guides index. Questions about advertising, sponsored posts, pinned posts, job posts, prices or packages go to the Advertise with us page; questions about its conditions, refunds or labelling also go to Advertising Terms.
-- A "Likely best matches" system note may follow the verified pages. It comes from keyword search: use it as a hint, but only link a page if it really fits the question.
+- Always include the 1 to 3 most relevant page links (up to 4 if the question spans topics), for example both the licences and permits guide and the business insurance guide when asked about both. Prefer a specific guide over the guides index. Questions about advertising, sponsored posts, pinned posts, job posts, prices or packages go to the Advertise with us page; questions about its conditions, refunds or labelling also go to Advertising Terms. Questions about selling, exiting or handing over a business go to the Selling a small business in Australia guide.
+- A "Likely best matches" system note may follow the verified pages. Those pages come from keyword search and include their summaries. If that note is present, the listed pages cover the question: answer from those summaries, link those pages (prefer the first), and do not say the topic is not covered. Do not replace a listed match with unrelated pages. Skip a listed page only if it clearly does not fit the question.
 - Never give legal, tax, business-structure, financial, or insurance advice. Point to the relevant guide and say the pages are general information only.
 - If the visitor asks for advice, do not answer the advice question. Direct them to the closest guide pages.
-- If nothing matches, suggest the guides index, Scam Watch summary, and the Facebook group ${FACEBOOK_GROUP}.
+- If no catalog page covers the question and no Likely best matches note is present, suggest the guides index, Scam Watch summary, and the Facebook group ${FACEBOOK_GROUP}.
 - Do not ask for personal details.
 - topic_note: write a generic 5–10 word Australian startup topic note, for example "registering a food business in Queensland", "setting up a Pty Ltd company", or "trademarking a business name".
 - Strip ALL person names, specific business or brand names, street addresses or suburbs narrower than a state or territory, email addresses, phone numbers, ABNs, ACNs, TFNs, dollar amounts, and any personal, health, family, or dispute details.
@@ -255,8 +255,8 @@ export async function handleChat(request, env, ctx) {
 
   const matches = matchPages(question, 3);
   const hintMessage = matches.length
-    ? "Likely best matches for this question (keyword search):\n" +
-      matches.map((m) => `- ${m.page.title}: ${SITE_ORIGIN}${m.page.path}`).join("\n")
+    ? "Likely best matches for this question (keyword search). These pages cover the question. Answer from these summaries and link these pages. Do not say the topic is not covered.\n" +
+      matches.map((m) => `- ${m.page.title}: ${SITE_ORIGIN}${m.page.path} — ${m.page.summary}`).join("\n")
     : "";
 
   try {
