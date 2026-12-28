@@ -98,3 +98,5 @@ guides https://australianbusinessstartup.com.au/guides/ active
 # Pinned Facebook Group Guide post (15 Oct)
 scamwatch-guide https://australianbusinessstartup.com.au/#signup active
 advertise-guide https://australianbusinessstartup.com.au/advertise.html active
+# The Australian Business Startup Show page
+podcast https://australianbusinessstartup.com.au/show.html active
