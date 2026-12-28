@@ -124,14 +124,14 @@ export const PAGES = [
   {
     path: "/show.html",
     title: "The Australian Business Startup Show",
-    summary: "Weekly video series (about 5 minutes) where two AI-generated cartoon hosts, Bootstrap Bec and Venture Vinny, argue both sides of the week's startup news for Australian founders; each headline ends with a practical tip and each episode includes a scam red flag. Episodes are on YouTube with a show playlist. The hosts are AI-generated characters, not real people.",
-    keywords: ["show", "startup show", "the show", "video", "youtube", "episode", "episodes", "bootstrap bec", "venture vinny", "bec", "vinny", "weekly news", "podcast", "watch"],
+    summary: "The Australian Business Startup Show is a weekly video series, usually about five minutes, with a new episode each week. Tagline: Real news, plain English, no hype. The hosts, Bootstrap Bec and Venture Vinny, are AI-generated cartoon characters, not real people. Bootstrap Bec is a Queensland bootstrapper who runs a coffee van; her line is \"Show me the first sale\". Venture Vinny is a Sydney seed-funded tech founder; his line is \"But does it scale?\". They argue both sides of Australian startup and small-business news, each headline ends with a short practical tip, and sources are listed in the YouTube description. Latest episode: Episode 7, \"Government portals offline, AI vs cyber security & free Australian Standards\", published 27 December 2026, 5 minutes 33 seconds. Earlier episodes: Episode 6, \"Sole traders lead new businesses, late payments double & retail crime\", 20 December 2026, 5 minutes 29 seconds; Episode 5, \"Australia Post data breach, new privacy rule & small-business productivity\", 13 December 2026, 5 minutes 14 seconds; Episode 4, \"TikTok Shop is coming, founders bankroll their startups & the EU trade deal\", 6 December 2026, 5 minutes 1 second; Episode 3, \"Inflation hits 4.9%, me&u's reported $450m deal & founders grade governments\", 29 November 2026, 5 minutes 12 seconds; Episode 2, \"Black Friday on credit, ChatGPT listings & a comeback seed round\", 22 November 2026, 5 minutes 16 seconds; Episode 1, \"Solo founders, AI rules and getting paid\", 15 November 2026, 5 minutes 1 second. Watch on this page or the YouTube playlist. Listen on Spotify, Apple Podcasts, or https://go.australianbusinessstartup.com.au/podcast. 5 in 25 is a separate interview series. General information, not advice.",
+    keywords: ["show", "startup show", "the show", "australian business startup show", "video", "youtube", "episode", "episodes", "episode 7", "episode 6", "bootstrap bec", "venture vinny", "bec", "vinny", "weekly news", "podcast", "spotify", "apple podcasts", "listen", "watch", "hosts"],
   },
   {
     path: "/5-in-25.html",
     title: "5 in 25",
-    summary: "Short interview series with Australian business owners: five questions in about 25 minutes about why they took the leap, the first year, how they win customers, and lessons and money mistakes. The current featured episode is with Ray Griffin (Talking Returns). On YouTube; general information, not personal financial advice.",
-    keywords: ["5 in 25", "five in 25", "interview", "interviews", "founder story", "founder stories", "ray griffin", "talking returns", "business owner story", "guest"],
+    summary: "5 in 25 is a short interview series at https://australianbusinessstartup.com.au/5-in-25.html. Tagline: Five questions, one founder's story. Short interviews with Australian business owners: five questions in about 25 minutes about why they took the leap, how the first year really went, how they win customers, and the lessons and money mistakes they'd pass on. A couple of questions change from guest to guest, so every story is a bit different. Published episode: Ray Griffin, \"Built It. Sold It. (Then Bought It Back): Ray Griffin's Business Lessons\", 25 November 2026, 30 minutes 7 seconds, recorded 21 November 2026. Ray left a job at 27, built a practice from scratch in a town of about 10,000 people, sold it, and a few years later bought it back. He talks through the leap, a first year when cashflow was terrible, winning clients without a big marketing budget, what buyers valued, and a one-page SWOT he still recommends. Ray Griffin: Talking Returns. General information only, not personal financial advice. Australian founders and business owners can apply to be a guest from the Be a guest section on the page; the application is a Google Form. 5 in 25 is a separate series from the weekly Startup Show. Page last updated 30 November 2026.",
+    keywords: ["5 in 25", "5-in-25", "five in 25", "interview", "interviews", "founder story", "founder stories", "ray griffin", "talking returns", "business owner story", "guest", "be a guest", "apply to be a guest", "apply as a guest"],
   },
   {
     path: "/articles/",
@@ -166,8 +166,8 @@ export const PAGES = [
   {
     path: "/handbook.html",
     title: "Complete Starter Guides Handbook",
-    summary: "All 13 Australian Business Startup website guides compiled in step-by-step launch order (71 A4 pages, checked 28 December 2026) plus a 3-page Printable Bonus Toolkit: 4-Week Start Your Business Launch Checklist, Startup Costs and Break-Even Worksheet, and Official Australian Portals and First-Meeting Adviser Questions. Sent by email after sign-up. General information, not advice.",
-    keywords: ["handbook", "complete starter guides handbook", "starter guides", "printable toolkit", "launch checklist", "break-even worksheet", "all 13 guides", "pdf handbook"],
+    summary: "All 15 Australian Business Startup website guides compiled in step-by-step launch order (90 A4 pages, checked 29 December 2026) plus a 3-page Printable Bonus Toolkit: 4-Week Start Your Business Launch Checklist, Startup Costs and Break-Even Worksheet, and Official Australian Portals and First-Meeting Adviser Questions. Sent by email after sign-up. General information, not advice.",
+    keywords: ["handbook", "complete starter guides handbook", "starter guides", "printable toolkit", "launch checklist", "break-even worksheet", "all 15 guides", "pdf handbook"],
   },
   {
     path: "/advertise.html",
@@ -203,7 +203,7 @@ export function catalogForPrompt() {
   ).join("\n");
 }
 
-const STOPWORDS = new Set(["the", "and", "for", "you", "are", "can", "how", "what", "who", "does", "have", "has", "with", "about", "your", "from", "this", "that", "any", "all", "get", "need", "want", "tell", "more", "detail", "details", "info", "information", "please", "there", "page", "site", "website", "guide", "guides", "business", "australia", "australian", "my", "do", "i", "a", "an", "of", "to", "in", "on", "is", "it", "me", "we", "or", "be", "if", "up", "out", "know", "show", "should"]);
+const STOPWORDS = new Set(["the", "and", "for", "you", "are", "can", "how", "what", "who", "does", "have", "has", "with", "about", "your", "from", "this", "that", "any", "all", "get", "need", "want", "tell", "more", "detail", "details", "info", "information", "please", "there", "page", "site", "website", "guide", "guides", "business", "australia", "australian", "my", "do", "i", "a", "an", "of", "to", "in", "on", "is", "it", "me", "we", "or", "be", "if", "up", "out", "know", "should"]);
 
 function stem(word) {
   return word.length > 4 ? word.replace(/(ing|ed|es|s)$/, "") : word.replace(/s$/, "");
@@ -248,6 +248,9 @@ export function matchPages(question, limit = 3) {
 export function isAllowedUrl(url) {
   if (typeof url !== "string") return false;
   if (url === FACEBOOK_GROUP) return true;
+  if (url === "https://go.australianbusinessstartup.com.au/podcast") return true;
+  if (url === "https://open.spotify.com/show/7nMv8UmVLbkzjHWpqrYC45") return true;
+  if (url === "https://podcasts.apple.com/au/podcast/the-australian-business-startup-show/id6853056683") return true;
   try {
     const parsed = new URL(url, SITE_ORIGIN);
     if (parsed.origin !== SITE_ORIGIN && parsed.origin !== "https://www.australianbusinessstartup.com.au") {
