@@ -196,6 +196,7 @@ test("matchPages ranks the marketing, advertising and terms pages for matching q
 
   const selling = matchPages("How do I sell my small business?");
   assert.equal(selling[0].page.path, "/guides/selling-a-business-australia.html");
+  assert.equal(selling[0].score >= 6, true);
 
   const advertise = matchPages("How much is a sponsored post?");
   assert.equal(advertise[0].page.path, "/advertise.html");
@@ -223,6 +224,67 @@ test("matchPages returns the ABN guide, respects the limit, and ignores empty or
   assert.deepEqual(matchPages(""), []);
   assert.deepEqual(matchPages("hello"), []);
   assert.deepEqual(matchPages("the and for you"), []);
+});
+
+test("matchPages ranks the selling guide first for broad selling-a-business questions", () => {
+  for (const question of [
+    "How do I sell my small business in Australia?",
+    "How do I sell my small business?",
+    "How do I sell my business?",
+    "selling a small business",
+    "sell my business",
+    "What is involved in selling a business, like an asset sale versus a share sale?",
+  ]) {
+    const matches = matchPages(question, 3);
+    assert.equal(matches.length >= 1, true, question);
+    assert.equal(matches[0].page.path, "/guides/selling-a-business-australia.html", question);
+    assert.equal(matches[0].score >= 6, true, question);
+  }
+});
+
+test("chat prompt tells the model to use a matched selling guide for a broad selling question", async () => {
+  let seen;
+  const env = {
+    CHAT_RATE_LIMITER: {
+      async limit() {
+        return { success: true };
+      },
+    },
+    AI: {
+      async run(_model, payload) {
+        seen = payload;
+        return {
+          response: JSON.stringify({
+            reply: "The selling a small business guide covers getting ready, value, and the handover.",
+            links: [
+              {
+                title: "Selling a small business in Australia",
+                url: `${SITE_ORIGIN}/guides/selling-a-business-australia.html`,
+              },
+            ],
+          }),
+        };
+      },
+    },
+  };
+  const question = "How do I sell my small business in Australia?";
+  const res = await handleChat(req("/api/chat", { body: { question }, ip: "203.0.113.90" }), env);
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.equal(data.links[0].url, `${SITE_ORIGIN}/guides/selling-a-business-australia.html`);
+  assert.equal(seen.messages.length, 3);
+  assert.match(seen.messages[0].content, /do not say the topic is not covered/);
+  assert.match(seen.messages[0].content, /Selling a small business in Australia guide/);
+  assert.match(seen.messages[0].content, /selling-a-business-australia\.html/);
+  assert.equal(seen.messages[1].role, "system");
+  assert.match(seen.messages[1].content, /Likely best matches for this question/);
+  assert.match(seen.messages[1].content, /These pages cover the question/);
+  assert.match(seen.messages[1].content, /Do not say the topic is not covered/);
+  assert.match(seen.messages[1].content, /\/guides\/selling-a-business-australia\.html/);
+  assert.match(seen.messages[1].content, /asset sale versus share sale/);
+  assert.equal(seen.messages[1].content.includes("/guides/business-insurance-australia.html"), false);
+  assert.equal(seen.messages[1].content.includes("/guides/business-licences-and-permits-australia.html"), false);
+  assert.equal(seen.messages[2].content, question);
 });
 
 test("chat sends matchPages hints, caps replies at 500 characters, and uses max_tokens 400", async () => {
