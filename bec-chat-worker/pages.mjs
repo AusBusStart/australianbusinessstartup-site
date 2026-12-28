@@ -22,7 +22,7 @@ export const PAGES = [
   {
     path: "/guides/",
     title: "Startup guides",
-    summary: "Index of the twelve practical Australian start-up guides: business idea viability, how to start, ABN, business name, trade marks, structure, grants, GST, bookkeeping, licences and permits, insurance, and marketing.",
+    summary: "Index of the thirteen practical Australian start-up guides: business idea viability, how to start, ABN, business name, trade marks, structure, grants, GST, bookkeeping, licences and permits, insurance, marketing, and selling a small business.",
     keywords: ["guides", "all guides", "list of guides", "start up guides", "startup guides", "where do i start", "getting started"],
   },
   {
@@ -96,6 +96,12 @@ export const PAGES = [
     title: "Marketing your new business in Australia",
     summary: "General information on marketing a new business on a tight budget: pick one customer and one offer, say why you exist and what changes for your customer (draws on Simon Sinek's Start With Why and Lisa Earle McLeod's Selling with Noble Purpose), free and low-cost foundations (Google Business Profile, simple website, one or two social channels, email capture), getting first customers, what not to spend on in month one, and Australian rules: Spam Act 2003 (email and SMS consent), Australian Consumer Law (honest claims, prices including GST, online reviews and Google reviews, incentives for reviews), state and territory giveaway and competition permits, privacy, plus budget and tax-deduction basics. Not advice.",
     keywords: ["marketing", "market my business", "advertising my business", "promote my business", "promotion", "customers", "first customers", "find customers", "get customers", "branding", "why", "start with why", "simon sinek", "sinek", "lisa earle mcleod", "mcleod", "noble purpose", "selling with noble purpose", "spam act", "spam", "email marketing", "sms", "google business profile", "google reviews", "reviews", "testimonials", "giveaway", "giveaways", "competition", "competitions", "permit for giveaway", "social media marketing", "marketing budget", "marketing tax deduction", "acl", "consumer law", "misleading"],
+  },
+  {
+    path: "/guides/selling-a-business-australia.html",
+    title: "Selling a small business in Australia",
+    summary: "General information on selling a small business in Australia: getting ready, how value is usually worked out, asset sale versus share sale, GST including a going concern, capital gains tax and the small business CGT concessions, staff and transfer of business, leases, licences, business name, domains, trade marks, and the handover. Not legal, financial, tax or valuation advice.",
+    keywords: ["sell a business", "selling a business", "selling my business", "sell my business", "business sale", "exit", "exiting", "valuation", "value my business", "business broker", "asset sale", "share sale", "going concern", "goodwill", "cgt", "capital gains tax", "handover", "transfer of business"],
   },
   {
     path: "/tools.html",

@@ -17,7 +17,7 @@
   var PAGES = [
     { path: "/", title: "Home", summary: "Start-a-business guides, the newsletter, and the free Scam Watch offer.", keywords: "home start business australia founder newsletter community" },
     { path: "/#signup", title: "Newsletter and free Scam Watch guide", summary: "Sign up for the newsletter and we will send the free Scam Watch guide.", keywords: "newsletter signup sign up subscribe email scam watch guide free guide" },
-    { path: "/guides/", title: "Startup guides", summary: "Practical Australian guides for idea viability, ABN, business name, trade marks, structure, GST, bookkeeping, licences, insurance and grants.", keywords: "guides startup start-up how to start trade mark trademark bookkeeping viable idea licences permits insurance" },
+    { path: "/guides/", title: "Startup guides", summary: "Practical Australian guides for idea viability, ABN, business name, trade marks, structure, GST, bookkeeping, licences, insurance, marketing, grants and selling a small business.", keywords: "guides startup start-up how to start trade mark trademark bookkeeping viable idea licences permits insurance marketing selling" },
     { path: "/guides/is-my-business-idea-viable.html", title: "Is my business idea viable?", summary: "A short check before you register: business.gov.au's three questions, talking to customers, a small test sale and a rough break-even. General information, not advice.", keywords: "viable viability business idea feasibility market research customers test sale break-even validate" },
     { path: "/guides/how-to-start-a-business-in-australia.html", title: "How to start a business in Australia", summary: "The usual order, from structure and an ABN through to tax, licences and records.", keywords: "start a business starting business steps licences insurance records hobby" },
     { path: "/guides/how-to-apply-for-an-abn.html", title: "How to apply for an ABN", summary: "Who can get an ABN, how to apply for free, and why there is no renewal fee.", keywords: "abn australian business number apply register renewal expire invoice abr" },
@@ -29,6 +29,8 @@
     { path: "/guides/bookkeeping-basics-australia.html", title: "Bookkeeping basics", summary: "General information on what records to keep, for how long, a simple weekly routine, and when a BAS agent or accountant may help. Not tax advice.", keywords: "bookkeeping receipts records 5 years tax invoice BAS agent bookkeeper Payday Super STP cash vs accrual" },
     { path: "/guides/business-licences-and-permits-australia.html", title: "Business licences and permits in Australia", summary: "General information on finding licences and permits: start with ABLIS, then check council, state and federal rules. This page does not say which licence a particular business needs.", keywords: "licence license permit ABLIS council approval food business home-based zoning" },
     { path: "/guides/business-insurance-australia.html", title: "Business insurance in Australia", summary: "General information on insurance the law may require, cover that leases and councils often ask for, and how to check a policy. Not insurance advice.", keywords: "insurance public liability workers compensation CTP professional indemnity PDS TMD broker" },
+    { path: "/guides/marketing-your-business-australia.html", title: "Marketing your new business in Australia", summary: "General information on marketing a new business on a tight budget: one customer, a Google profile, honest claims and Spam Act consent. Not advice.", keywords: "marketing customers first customers google business profile spam act reviews giveaway" },
+    { path: "/guides/selling-a-business-australia.html", title: "Selling a small business in Australia", summary: "General information on preparing, valuing, selling and handing over a small business, including asset sale vs share sale, GST, CGT, staff and leases. Not advice.", keywords: "sell selling business sale valuation broker asset sale share sale going concern goodwill cgt handover" },
     { path: "/tools.html", title: "Recommended tools", summary: "Official registers and a few labelled tools. Some links are affiliate links.", keywords: "tools recommend software shopify domain hosting accounting invoice paid on time" },
     { path: "/show.html", title: "The Startup Show", summary: "Weekly video series with Bootstrap Bec and Venture Vinny.", keywords: "show startup show video youtube episode bec bootstrap vinny hosts" },
     { path: "/5-in-25.html", title: "5 in 25", summary: "Short interviews with Australian business owners. Five questions, one founder story.", keywords: "5 in 25 interview guest ray griffin founder story" },
@@ -65,6 +67,7 @@
     gift: ["gift card", "gift cards", "boss"],
     privacy: ["privacy", "personal information"],
     customers: ["customers", "clients", "marketing", "sales"],
+    selling: ["sell a business", "selling a business", "selling my business", "business sale", "valuation", "business broker", "going concern"],
     interview: ["5 in 25", "interview", "guest"]
   };
 
