@@ -515,8 +515,8 @@ test("the Complete Starter Guides Handbook PDF path is not linked from public pa
   assert.equal(llms.includes(".pdf"), false);
   assert.match(llms, /Complete Starter Guides Handbook/);
   const pdf = readFileSync(new URL("../handbook/9f3c7a2e8b4d1056/ABS-Complete-Starter-Guides-Handbook.pdf", import.meta.url));
-  assert.equal(pdf.length, 394882);
-  assert.equal(createHash("sha256").update(pdf).digest("hex"), "097a263a5211d54c0461abdf6cc52b1cd18170ac266451dc75735f006233f892");
+  assert.equal(pdf.length, 447234);
+  assert.equal(createHash("sha256").update(pdf).digest("hex"), "661d63da1c94adce12fee6f17938f7e26c5139d97563b0ae014087b53e06821b");
 });
 
 test("the privacy policy still says where subscriber details are stored, and still names the APPs", () => {
