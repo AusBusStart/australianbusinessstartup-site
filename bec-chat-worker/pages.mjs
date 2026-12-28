@@ -154,8 +154,8 @@ export const PAGES = [
   {
     path: "/handbook.html",
     title: "Complete Starter Guides Handbook",
-    summary: "All 12 Australian Business Startup website guides compiled in step-by-step launch order (59 A4 pages, checked December 2026) plus a 3-page Printable Bonus Toolkit: 4-Week Start Your Business Launch Checklist, Startup Costs and Break-Even Worksheet, and Official Australian Portals and First-Meeting Adviser Questions. Sent by email after sign-up. General information, not advice.",
-    keywords: ["handbook", "complete starter guides handbook", "starter guides", "printable toolkit", "launch checklist", "break-even worksheet", "all 12 guides", "pdf handbook"],
+    summary: "All 13 Australian Business Startup website guides compiled in step-by-step launch order (71 A4 pages, checked 28 December 2026) plus a 3-page Printable Bonus Toolkit: 4-Week Start Your Business Launch Checklist, Startup Costs and Break-Even Worksheet, and Official Australian Portals and First-Meeting Adviser Questions. Sent by email after sign-up. General information, not advice.",
+    keywords: ["handbook", "complete starter guides handbook", "starter guides", "printable toolkit", "launch checklist", "break-even worksheet", "all 13 guides", "pdf handbook"],
   },
   {
     path: "/advertise.html",
