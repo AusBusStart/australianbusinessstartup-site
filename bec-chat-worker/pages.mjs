@@ -22,7 +22,7 @@ export const PAGES = [
   {
     path: "/guides/",
     title: "Startup guides",
-    summary: "Index of the thirteen practical Australian start-up guides: business idea viability, how to start, ABN, business name, trade marks, structure, grants, GST, bookkeeping, licences and permits, insurance, marketing, and selling a small business.",
+    summary: "Index of the fifteen practical Australian start-up guides: business idea viability, how to start, start from scratch vs buy a business vs buy a franchise, ABN, business name, trade marks, structure, grants, GST, bookkeeping, licences and permits, insurance, marketing, selling a small business, and turning a business into a franchise.",
     keywords: ["guides", "all guides", "list of guides", "start up guides", "startup guides", "where do i start", "getting started"],
   },
   {
@@ -102,6 +102,18 @@ export const PAGES = [
     title: "Selling a small business in Australia",
     summary: "General information on selling a small business in Australia: getting ready, how value is usually worked out, asset sale versus share sale, GST including a going concern, capital gains tax and the small business CGT concessions, staff and transfer of business, leases, licences, business name, domains, trade marks, and the handover. Not legal, financial, tax or valuation advice.",
     keywords: ["sell a business", "selling a business", "selling my business", "sell my business", "sell my small business", "selling my small business", "selling a small business", "sell a small business", "sell the business", "selling the business", "how to sell a business", "how to sell my business", "business sale", "exit", "exiting", "valuation", "value my business", "business broker", "asset sale", "share sale", "going concern", "goodwill", "cgt", "capital gains tax", "handover", "transfer of business"],
+  },
+  {
+    path: "/guides/buy-build-or-franchise-australia.html",
+    title: "Should you start from scratch, buy a business or buy a franchise?",
+    summary: "General information comparing starting from scratch, buying an existing business and buying a franchise in Australia: control, cost, speed and risk, plus due diligence, asset purchase versus share purchase, GST on a going concern, transfer duty, staff and the Franchising Code of Conduct. Not legal, financial, tax or valuation advice.",
+    keywords: ["buy a business", "buying a business", "buy an existing business", "buy a franchise", "buying a franchise", "franchisee", "start from scratch", "build or buy", "franchise or independent", "due diligence", "going concern", "franchise disclosure"],
+  },
+  {
+    path: "/guides/turning-your-business-into-a-franchise-australia.html",
+    title: "Turning your business into a franchise in Australia",
+    summary: "General information on franchising a proven Australian business: readiness, franchising versus licensing, protecting the brand, and what the Franchising Code of Conduct asks of a franchisor, including disclosure, the Franchise Disclosure Register and recruiting franchisees. Not legal, financial or tax advice.",
+    keywords: ["franchise my business", "franchising", "franchisor", "turn into a franchise", "franchise agreement", "franchising code", "franchise disclosure register", "operations manual", "licensing vs franchise"],
   },
   {
     path: "/tools.html",

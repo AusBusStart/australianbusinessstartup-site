@@ -140,6 +140,8 @@ test("allowlist accepts every verified site path and the Facebook group", () => 
   assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/business-insurance-australia.html"), true);
   assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/marketing-your-business-australia.html"), true);
   assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/selling-a-business-australia.html"), true);
+  assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/buy-build-or-franchise-australia.html"), true);
+  assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/turning-your-business-into-a-franchise-australia.html"), true);
   assert.equal(isAllowedUrl("/advertise.html"), true);
   assert.equal(isAllowedUrl("/advertising-terms.html"), true);
   assert.equal(isAllowedUrl("/privacy.html"), true);
@@ -151,13 +153,13 @@ test("allowlist accepts every verified site path and the Facebook group", () => 
   );
 });
 
-test("catalog lists all 28 live sitemap URLs plus the newsletter signup anchor", () => {
+test("catalog lists all 30 live sitemap URLs plus the newsletter signup anchor", () => {
   const sitemap = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
   const sitemapPaths = [...sitemap.matchAll(/<loc>https:\/\/australianbusinessstartup\.com\.au([^<]*)<\/loc>/g)].map(
     (match) => match[1] || "/",
   );
-  assert.equal(sitemapPaths.length, 28);
-  assert.equal(PAGES.length, 29);
+  assert.equal(sitemapPaths.length, 30);
+  assert.equal(PAGES.length, 31);
   assert.deepEqual(
     [...ALLOWED_PATHS].sort(),
     [...sitemapPaths, "/#signup"].sort(),
@@ -165,6 +167,8 @@ test("catalog lists all 28 live sitemap URLs plus the newsletter signup anchor",
   for (const path of [
     "/guides/marketing-your-business-australia.html",
     "/guides/selling-a-business-australia.html",
+    "/guides/buy-build-or-franchise-australia.html",
+    "/guides/turning-your-business-into-a-franchise-australia.html",
     "/handbook.html",
     "/advertise.html",
     "/advertising-terms.html",
@@ -177,6 +181,8 @@ test("catalog lists all 28 live sitemap URLs plus the newsletter signup anchor",
   assert.match(catalog, /marketing-your-business-australia\.html/);
   assert.match(catalog, /selling-a-business-australia\.html/);
   assert.match(catalog, /Selling a small business in Australia/);
+  assert.match(catalog, /buy-build-or-franchise-australia\.html/);
+  assert.match(catalog, /turning-your-business-into-a-franchise-australia\.html/);
   assert.match(catalog, /\/advertise\.html/);
   assert.match(catalog, /\/advertising-terms\.html/);
   assert.match(catalog, /Marketing your new business in Australia/);

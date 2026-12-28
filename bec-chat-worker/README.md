@@ -88,4 +88,4 @@ From `bec-chat-worker`:
 node --test
 ```
 
-That does not call Cloudflare or Workers AI. It checks CORS, validation, rate limiting, invented URLs, the 28-entry page catalog (every live sitemap URL plus `/#signup`), `matchPages` keyword matching, the topic-note sanitiser, Brisbane dates, D1 insert and 90-day purge, the scheduled purge, and the unbound-D1 no-op.
+That does not call Cloudflare or Workers AI. It checks CORS, validation, rate limiting, invented URLs, the 31-entry page catalog (every live sitemap URL plus `/#signup`), `matchPages` keyword matching, the topic-note sanitiser, Brisbane dates, D1 insert and 90-day purge, the scheduled purge, and the unbound-D1 no-op.
