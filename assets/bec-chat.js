@@ -34,14 +34,14 @@
     { path: "/guides/buy-build-or-franchise-australia.html", title: "Should you start from scratch, buy a business or buy a franchise?", summary: "General information comparing starting from scratch, buying an existing business and buying a franchise, including due diligence, GST, staff and the Franchising Code. Not advice.", keywords: "buy a business buying a franchise franchisee start from scratch due diligence going concern" },
     { path: "/guides/turning-your-business-into-a-franchise-australia.html", title: "Turning your business into a franchise in Australia", summary: "General information on franchising a proven business: readiness, licensing, brand protection and the Franchising Code. Not advice.", keywords: "franchise my business franchisor franchising code franchise disclosure register" },
     { path: "/tools.html", title: "Recommended tools", summary: "Official registers and a few labelled tools. Some links are affiliate links.", keywords: "tools recommend software shopify domain hosting accounting invoice paid on time" },
-    { path: "/show.html", title: "The Startup Show", summary: "Weekly video series with Bootstrap Bec and Venture Vinny.", keywords: "show startup show video youtube episode bec bootstrap vinny hosts" },
-    { path: "/5-in-25.html", title: "5 in 25", summary: "Short interviews with Australian business owners. Five questions, one founder story.", keywords: "5 in 25 interview guest ray griffin founder story" },
+    { path: "/show.html", title: "The Australian Business Startup Show", summary: "Weekly video series, usually about five minutes. AI-generated hosts Bootstrap Bec and Venture Vinny. Latest is Episode 7, published 27 December 2026. Watch on the show page or YouTube, or listen on Spotify, Apple Podcasts, or go.australianbusinessstartup.com.au/podcast.", keywords: "show startup show video youtube episode episode 7 bootstrap bec venture vinny hosts podcast spotify apple podcasts listen" },
+    { path: "/5-in-25.html", title: "5 in 25", summary: "Short interviews with Australian business owners. Five questions in about 25 minutes. Published episode: Ray Griffin, 25 November 2026. Apply to be a guest from the 5 in 25 page. Separate from the weekly Show.", keywords: "5 in 25 five in 25 interview guest ray griffin founder story apply to be a guest" },
     { path: "/articles/", title: "Articles", summary: "Articles from Australian Business Startup and, when booked, sponsored partners.", keywords: "articles blog posts sponsored" },
     { path: "/articles/first-10-customers.html", title: "How to get your first 10 customers", summary: "Finding early customers without a big ad budget.", keywords: "customers marketing first 10 sales google business profile" },
     { path: "/scam-watch-summary.html", title: "Scam Watch summary", summary: "Scams that follow an ABN or business name registration, and where to report them.", keywords: "scam scams fraud ato asic renewal invoice phishing report scamwatch" },
     { path: "/gift-card-scam-from-the-boss.html", title: "Gift card scam from the boss", summary: "What to do if a message from your boss asks you to buy gift cards.", keywords: "gift card boss manager facebook page disabled scam" },
     { path: "/checklists/christmas-shutdown.html", title: "Christmas shutdown checklist", summary: "Free Christmas and New Year shutdown checklist for Australian small businesses.", keywords: "christmas shutdown checklist holiday pay bas super january" },
-    { path: "/handbook.html", title: "Complete Starter Guides Handbook", summary: "All 13 Australian startup guides in launch order, plus a 3-page printable toolkit, sent by email after sign-up.", keywords: "handbook complete starter guides handbook printable pdf toolkit launch checklist" },
+    { path: "/handbook.html", title: "Complete Starter Guides Handbook", summary: "All 15 Australian startup guides in launch order, plus a 3-page printable toolkit, sent by email after sign-up.", keywords: "handbook complete starter guides handbook printable pdf toolkit launch checklist" },
     { path: "/advertise.html", title: "Advertise with us", summary: "Sponsored posts in the Facebook group, job posts and website articles.", keywords: "advertise advertising sponsor sponsored post job ad booking paypal" },
     { path: "/advertising-terms.html", title: "Advertising Terms", summary: "Terms for advertising and sponsorship with Australian Business Startup.", keywords: "advertising terms sponsorship conditions refund" },
     { path: "/about.html", title: "About", summary: "Who runs Australian Business Startup, and how to contact them.", keywords: "about who runs enviga contact james facebook group" },
@@ -56,7 +56,7 @@
     newsletter: ["newsletter", "subscribe", "signup", "sign up", "email list"],
     facebook: ["facebook", "fb", "group", "community"],
     advertise: ["advertise", "advertising", "sponsor", "sponsorship", "promoted"],
-    show: ["show", "podcast", "youtube", "episode", "bec", "vinny"],
+    show: ["show", "podcast", "youtube", "episode", "bec", "vinny", "spotify", "apple podcasts"],
     tools: ["tools", "software", "recommend", "recommended"],
     grant: ["grant", "grants", "funding"],
     name: ["business name", "trading name", "asic"],
@@ -70,7 +70,7 @@
     privacy: ["privacy", "personal information"],
     customers: ["customers", "clients", "marketing", "sales"],
     selling: ["sell a business", "selling a business", "selling my business", "business sale", "valuation", "business broker", "going concern"],
-    interview: ["5 in 25", "interview", "guest"]
+    interview: ["5 in 25", "interview", "guest", "apply to be a guest", "ray griffin"]
   };
 
   var QUICK = [
@@ -82,7 +82,7 @@
     { id: "tools", label: "Recommended tools", reply: "Here are the tools and official registers we list for getting set up.", links: [
       { title: "Tools we recommend", url: "/tools.html" }
     ]},
-    { id: "show", label: "Startup Show", reply: "The Australian Business Startup Show is the weekly video series with Bootstrap Bec and Venture Vinny.", links: [
+    { id: "show", label: "Startup Show", reply: "The Australian Business Startup Show is the weekly video series with Bootstrap Bec and Venture Vinny. The latest episode is Episode 7. 5 in 25 is the separate interview series.", links: [
       { title: "The Startup Show", url: "/show.html" },
       { title: "5 in 25 interviews", url: "/5-in-25.html" }
     ]},

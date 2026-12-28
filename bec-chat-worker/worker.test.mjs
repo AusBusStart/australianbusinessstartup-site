@@ -146,6 +146,9 @@ test("allowlist accepts every verified site path and the Facebook group", () => 
   assert.equal(isAllowedUrl("/advertising-terms.html"), true);
   assert.equal(isAllowedUrl("/privacy.html"), true);
   assert.equal(isAllowedUrl("https://www.facebook.com/groups/AusBusStart"), true);
+  assert.equal(isAllowedUrl("https://go.australianbusinessstartup.com.au/podcast"), true);
+  assert.equal(isAllowedUrl("https://open.spotify.com/show/7nMv8UmVLbkzjHWpqrYC45"), true);
+  assert.equal(isAllowedUrl("https://podcasts.apple.com/au/podcast/the-australian-business-startup-show/id6853056683"), true);
   assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/made-up.html"), false);
   assert.deepEqual(
     sanitizeLinks([{ title: "Guides", url: "/guides/" }]),
@@ -230,6 +233,78 @@ test("matchPages returns the ABN guide, respects the limit, and ignores empty or
   assert.deepEqual(matchPages(""), []);
   assert.deepEqual(matchPages("hello"), []);
   assert.deepEqual(matchPages("the and for you"), []);
+});
+
+test("catalog covers the Show, podcast links, Episode 7, and 5 in 25 from the live pages", () => {
+  const catalog = catalogForPrompt();
+  assert.match(catalog, /Episode 7/);
+  assert.match(catalog, /27 December 2026/);
+  assert.match(catalog, /Bootstrap Bec/);
+  assert.match(catalog, /Venture Vinny/);
+  assert.match(catalog, /Spotify/);
+  assert.match(catalog, /Apple Podcasts/);
+  assert.match(catalog, /go\.australianbusinessstartup\.com\.au\/podcast/);
+  assert.match(catalog, /5 in 25/);
+  assert.match(catalog, /Ray Griffin/);
+  assert.match(catalog, /apply to be a guest/i);
+  assert.match(catalog, /All 15 Australian Business Startup website guides/);
+  assert.match(catalog, /90 A4 pages/);
+});
+
+test("matchPages ranks the Show and 5 in 25 pages for matching questions", () => {
+  for (const question of [
+    "Where can I watch the Startup Show?",
+    "What is Episode 7 of the show about?",
+    "Who are Bootstrap Bec and Venture Vinny?",
+    "Can I listen to the podcast on Spotify?",
+    "Where is the Apple Podcasts link for the show?",
+  ]) {
+    const matches = matchPages(question, 3);
+    assert.equal(matches.length >= 1, true, question);
+    assert.equal(matches[0].page.path, "/show.html", question);
+  }
+
+  for (const question of [
+    "What is 5 in 25?",
+    "How do I apply to be a guest on 5 in 25?",
+    "Tell me about the Ray Griffin interview",
+    "five in 25 founder interview",
+  ]) {
+    const matches = matchPages(question, 3);
+    assert.equal(matches.length >= 1, true, question);
+    assert.equal(matches[0].page.path, "/5-in-25.html", question);
+  }
+});
+
+test("chat prompt tells the model to use the Show and 5 in 25 pages", async () => {
+  let seen;
+  const env = {
+    CHAT_RATE_LIMITER: {
+      async limit() {
+        return { success: true };
+      },
+    },
+    AI: {
+      async run(_model, payload) {
+        seen = payload;
+        return {
+          response: JSON.stringify({
+            reply: "The Australian Business Startup Show is the weekly video series. Episode 7 was published on 27 December 2026.",
+            links: [{ title: "The Australian Business Startup Show", url: `${SITE_ORIGIN}/show.html` }],
+          }),
+        };
+      },
+    },
+  };
+  const question = "Where can I watch Episode 7 of the Startup Show?";
+  const res = await handleChat(req("/api/chat", { body: { question }, ip: "203.0.113.91" }), env);
+  assert.equal(res.status, 200);
+  const data = await res.json();
+  assert.equal(data.links[0].url, `${SITE_ORIGIN}/show.html`);
+  assert.match(seen.messages[0].content, /Startup Show/);
+  assert.match(seen.messages[0].content, /5 in 25/);
+  assert.match(seen.messages[1].content, /\/show\.html/);
+  assert.match(seen.messages[1].content, /Episode 7/);
 });
 
 test("matchPages ranks the selling guide first for broad selling-a-business questions", () => {
