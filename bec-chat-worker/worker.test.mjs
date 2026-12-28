@@ -139,6 +139,7 @@ test("allowlist accepts every verified site path and the Facebook group", () => 
   assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/business-licences-and-permits-australia.html"), true);
   assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/business-insurance-australia.html"), true);
   assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/marketing-your-business-australia.html"), true);
+  assert.equal(isAllowedUrl("https://australianbusinessstartup.com.au/guides/selling-a-business-australia.html"), true);
   assert.equal(isAllowedUrl("/advertise.html"), true);
   assert.equal(isAllowedUrl("/advertising-terms.html"), true);
   assert.equal(isAllowedUrl("/privacy.html"), true);
@@ -150,19 +151,20 @@ test("allowlist accepts every verified site path and the Facebook group", () => 
   );
 });
 
-test("catalog lists all 27 live sitemap URLs plus the newsletter signup anchor", () => {
+test("catalog lists all 28 live sitemap URLs plus the newsletter signup anchor", () => {
   const sitemap = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
   const sitemapPaths = [...sitemap.matchAll(/<loc>https:\/\/australianbusinessstartup\.com\.au([^<]*)<\/loc>/g)].map(
     (match) => match[1] || "/",
   );
-  assert.equal(sitemapPaths.length, 27);
-  assert.equal(PAGES.length, 28);
+  assert.equal(sitemapPaths.length, 28);
+  assert.equal(PAGES.length, 29);
   assert.deepEqual(
     [...ALLOWED_PATHS].sort(),
     [...sitemapPaths, "/#signup"].sort(),
   );
   for (const path of [
     "/guides/marketing-your-business-australia.html",
+    "/guides/selling-a-business-australia.html",
     "/handbook.html",
     "/advertise.html",
     "/advertising-terms.html",
@@ -173,6 +175,8 @@ test("catalog lists all 27 live sitemap URLs plus the newsletter signup anchor",
   }
   const catalog = catalogForPrompt();
   assert.match(catalog, /marketing-your-business-australia\.html/);
+  assert.match(catalog, /selling-a-business-australia\.html/);
+  assert.match(catalog, /Selling a small business in Australia/);
   assert.match(catalog, /\/advertise\.html/);
   assert.match(catalog, /\/advertising-terms\.html/);
   assert.match(catalog, /Marketing your new business in Australia/);
@@ -189,6 +193,9 @@ test("matchPages ranks the marketing, advertising and terms pages for matching q
 
   const sinek = matchPages("Simon Sinek start with why");
   assert.equal(sinek[0].page.path, "/guides/marketing-your-business-australia.html");
+
+  const selling = matchPages("How do I sell my small business?");
+  assert.equal(selling[0].page.path, "/guides/selling-a-business-australia.html");
 
   const advertise = matchPages("How much is a sponsored post?");
   assert.equal(advertise[0].page.path, "/advertise.html");

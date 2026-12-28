@@ -121,6 +121,14 @@ GST turnover is business income, not profit. The ATO's more specific sharing-eco
 
 On a GST-inclusive price, GST is one-eleventh of the price, not one-tenth.
 
+## Selling a small business in Australia
+
+https://australianbusinessstartup.com.au/guides/selling-a-business-australia.html
+
+Selling a business usually goes better when you start early. The guide covers getting the business ready, how a small business's value is usually worked out, asset sale versus share sale, GST and capital gains tax basics, staff, leases, licences and the handover. It draws on business.gov.au, the ATO, the Fair Work Ombudsman, ASIC and state small business commissioners, checked in December 2026. It is general information, not advice.
+
+There is no single official valuation method. Value depends on profit, assets, goodwill and what a buyer will pay. An ABN cannot be transferred. GST may be GST-free on the sale of a going concern if the ATO conditions are met. Small business CGT concessions may reduce, disregard or defer a capital gain if the conditions are met. Licence transfers can take up to 12 months. The downloadable Complete Starter Guides Handbook still contains 12 guides.
+
 ## Christmas shutdown checklist
 
 https://australianbusinessstartup.com.au/checklists/christmas-shutdown.html
