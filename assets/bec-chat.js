@@ -90,7 +90,7 @@
       { title: "Newsletter sign-up", url: "/#signup" },
       { title: "Scam Watch summary", url: "/scam-watch-summary.html" }
     ]},
-    { id: "advertise", label: "Advertise with us", reply: "You can book a sponsored post, a paid job post, or a website article.", links: [
+    { id: "advertise", label: "Advertise with us", reply: "You can book a sponsored post, a paid job post, a website article, or a monthly Bronze, Silver or Gold sponsorship.", links: [
       { title: "Advertise with us", url: "/advertise.html" },
       { title: "Advertising Terms", url: "/advertising-terms.html" }
     ]},
