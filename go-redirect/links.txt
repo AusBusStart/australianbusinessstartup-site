@@ -102,3 +102,5 @@ advertise-guide https://australianbusinessstartup.com.au/advertise.html active
 podcast https://australianbusinessstartup.com.au/show.html active
 # Sunshine Coast Small Business Network, bookkeeping basics guide
 guide-bookkeeping-scsbn https://australianbusinessstartup.com.au/guides/bookkeeping-basics-australia.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_bookkeeping_scsbn active
+# Queensland Small Business weekly promo thread, guides hub
+guides-qsb https://australianbusinessstartup.com.au/guides/?utm_source=facebook&utm_medium=external_group&utm_campaign=guides_qsb active
