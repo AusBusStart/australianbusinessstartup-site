@@ -100,3 +100,5 @@ scamwatch-guide https://australianbusinessstartup.com.au/#signup active
 advertise-guide https://australianbusinessstartup.com.au/advertise.html active
 # The Australian Business Startup Show page
 podcast https://australianbusinessstartup.com.au/show.html active
+# Sunshine Coast Small Business Network, bookkeeping basics guide
+guide-bookkeeping-scsbn https://australianbusinessstartup.com.au/guides/bookkeeping-basics-australia.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_bookkeeping_scsbn active
