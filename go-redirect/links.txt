@@ -111,3 +111,12 @@ guides-qsb https://australianbusinessstartup.com.au/guides/?utm_source=facebook&
 guides-ilb https://australianbusinessstartup.com.au/guides/?utm_source=facebook&utm_medium=external_group&utm_campaign=guides_ilb active
 # Brisbane Entrepreneurs group intro post (as James), guides hub
 guides-be https://australianbusinessstartup.com.au/guides/?utm_source=facebook&utm_medium=external_group&utm_campaign=guides_be active
+# ABS Page weekly posts in external Facebook groups
+guide-idea-asbn https://australianbusinessstartup.com.au/guides/is-my-business-idea-viable.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_idea_asbn active
+guide-marketing-scsbn https://australianbusinessstartup.com.au/guides/marketing-your-business-australia.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_marketing_scsbn active
+guide-grants-lssab https://australianbusinessstartup.com.au/guides/small-business-grants-australia.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_grants_lssab active
+guide-insurance-sbob https://australianbusinessstartup.com.au/guides/business-insurance-australia.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_insurance_sbob active
+guide-licences-sbbcc https://australianbusinessstartup.com.au/guides/business-licences-and-permits-australia.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_licences_sbbcc active
+guide-bookkeeping-qsb https://australianbusinessstartup.com.au/guides/bookkeeping-basics-australia.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_bookkeeping_qsb active
+guide-trademark-bbc https://australianbusinessstartup.com.au/guides/trade-marks-australia.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_trademark_bbc active
+guide-abn-csbn https://australianbusinessstartup.com.au/guides/how-to-apply-for-an-abn.html?utm_source=facebook&utm_medium=external_group&utm_campaign=guide_abn_csbn active
