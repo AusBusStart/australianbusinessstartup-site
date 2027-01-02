@@ -109,3 +109,5 @@ guide-bookkeeping-scsbn https://australianbusinessstartup.com.au/guides/bookkeep
 guides-qsb https://australianbusinessstartup.com.au/guides/?utm_source=facebook&utm_medium=external_group&utm_campaign=guides_qsb active
 # Ipswich Local Business group, Small Business Saturday comment, guides hub
 guides-ilb https://australianbusinessstartup.com.au/guides/?utm_source=facebook&utm_medium=external_group&utm_campaign=guides_ilb active
+# Brisbane Entrepreneurs group intro post (as James), guides hub
+guides-be https://australianbusinessstartup.com.au/guides/?utm_source=facebook&utm_medium=external_group&utm_campaign=guides_be active
